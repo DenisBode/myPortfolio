@@ -1,0 +1,11 @@
+@use '../abstracts/variables' as *;
+
+:root {
+  --color-bg: #{$color-bg};
+  --color-footer: #{$color-footer};
+  --color-text: #{$color-text};
+  --color-accent-green: #{$color-accent-green};
+  --color-accent-violet: #{$color-accent-violet};
+  --color-surface-neutral: #{$color-surface-neutral};
+  --color-border-muted: #{$color-border-muted};
+}
