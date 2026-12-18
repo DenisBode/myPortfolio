@@ -1,0 +1,128 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ContactErrorKey, ContactField } from '../../core/i18n/translations.model';
+import { ContactService } from '../../core/services/contact.service';
+import { TranslationService } from '../../core/services/translation.service';
+import {
+  validateEmail,
+  validateMessage,
+  validateName,
+  validatePrivacy,
+} from '../../core/validation/contact-validation';
+
+/** Values the visitor entered into the contact form. */
+interface ContactValues {
+  name: string;
+  email: string;
+  message: string;
+  privacy: boolean;
+}
+
+type ContactErrors = Record<ContactField, ContactErrorKey | null>;
+
+/** Where the form stands: waiting, sending, or done with a result. */
+type SendStatus = 'idle' | 'sending' | 'success' | 'error';
+
+const EMPTY_VALUES: ContactValues = { name: '', email: '', message: '', privacy: false };
+const UNTOUCHED: Record<ContactField, boolean> = {
+  name: false,
+  email: false,
+  message: false,
+  privacy: false,
+};
+
+/** Section with the contact form. Errors show up once a field was left. */
+@Component({
+  selector: 'app-contact',
+  imports: [RouterLink],
+  templateUrl: './contact.html',
+  styleUrl: './contact.scss',
+})
+export class Contact {
+  protected readonly texts = inject(TranslationService).texts;
+  protected readonly status = signal<SendStatus>('idle');
+  protected readonly values = signal<ContactValues>(EMPTY_VALUES);
+  protected readonly touched = signal<Record<ContactField, boolean>>(UNTOUCHED);
+  private readonly contactService = inject(ContactService);
+  protected readonly isValid = computed(() =>
+    Object.values(this.currentErrors()).every((error) => error === null),
+  );
+  private readonly currentErrors = computed<ContactErrors>(() => {
+    const { name, email, message, privacy } = this.values();
+    return {
+      name: validateName(name),
+      email: validateEmail(email),
+      message: validateMessage(message),
+      privacy: validatePrivacy(privacy),
+    };
+  });
+
+  /**
+   * Stores what the visitor typed into a text field.
+   * @param field The field that changed.
+   * @param event The input event of the field.
+   */
+  protected onInput(field: 'name' | 'email' | 'message', event: Event): void {
+    const target = event.target as HTMLInputElement | HTMLTextAreaElement;
+    this.values.update((values) => ({ ...values, [field]: target.value }));
+  }
+
+  /**
+   * Stores the state of the privacy checkbox and shows its error right away.
+   * @param event The change event of the checkbox.
+   */
+  protected onPrivacyChange(event: Event): void {
+    const target = event.target as HTMLInputElement;
+    this.values.update((values) => ({ ...values, privacy: target.checked }));
+    this.touch('privacy');
+  }
+
+  /**
+   * Marks a field as visited, so that its error may be shown.
+   * @param field The field that lost the focus.
+   */
+  protected touch(field: ContactField): void {
+    this.touched.update((touched) => ({ ...touched, [field]: true }));
+  }
+
+  /**
+   * Gives the error text of a field, or an empty text while it is fine or not visited yet.
+   * @param field The field to look at.
+   * @returns The translated error text.
+   */
+  protected errorText(field: ContactField): string {
+    const error = this.currentErrors()[field];
+    return this.touched()[field] && error ? this.texts().contact.errors[error] : '';
+  }
+
+  /**
+   * Gives the text that tells the visitor how sending went.
+   * @returns The translated feedback, empty while nothing was sent.
+   */
+  protected feedbackText(): string {
+    const status = this.status();
+    return status === 'idle' ? '' : this.texts().contact.status[status];
+  }
+
+  /**
+   * Sends the message when the form is valid and clears the form after success.
+   * @param event The submit event of the form.
+   */
+  protected async onSubmit(event: Event): Promise<void> {
+    event.preventDefault();
+    if (!this.isValid() || this.status() === 'sending') return;
+    const form = event.target as HTMLFormElement;
+    const website = String(new FormData(form).get('website') ?? '');
+    this.status.set('sending');
+    const { name, email, message } = this.values();
+    const isSent = await this.contactService.send({ name, email, message, website });
+    this.status.set(isSent ? 'success' : 'error');
+    if (isSent) this.resetForm(form);
+  }
+
+  private resetForm(form: HTMLFormElement): void {
+    form.reset();
+    this.values.set(EMPTY_VALUES);
+    this.touched.set(UNTOUCHED);
+  }
+}

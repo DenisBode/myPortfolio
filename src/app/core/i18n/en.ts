@@ -52,6 +52,31 @@ export const EN: Translations = {
       pollApp: 'Create, share and evaluate polls. The data is stored in Supabase.',
     },
   },
+  contact: {
+    heading: 'Contact',
+    intro:
+      'Have a project, a question, or just want to get in touch? Send me a message and I will get back to you.',
+    labels: { name: 'Name', email: 'E-mail', message: 'Message' },
+    privacyBefore: "I've read the ",
+    privacyLink: 'privacy policy',
+    privacyAfter: ' and agree to the processing of my data.',
+    submit: 'Send message',
+    errors: {
+      nameRequired: 'Please enter your name.',
+      nameShort: 'The name needs at least 2 characters.',
+      emailRequired: 'Please enter your e-mail address.',
+      emailInvalid: 'Please enter a valid e-mail address.',
+      messageRequired: 'Please write a message.',
+      messageShort: 'The message needs at least 10 characters.',
+      privacyRequired: 'Please accept the privacy policy.',
+    },
+    status: {
+      sending: 'Sending your message …',
+      success: 'Thank you! Your message has arrived and I will get back to you.',
+      error:
+        'Sorry, that did not work. Please try again later or write to me directly by e-mail.',
+    },
+  },
   footer: {
     legalNavigation: 'Legal',
     legalNotice: 'Legal notice',

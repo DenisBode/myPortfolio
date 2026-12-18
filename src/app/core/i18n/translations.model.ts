@@ -62,6 +62,32 @@ export interface PortfolioTexts {
   descriptions: Record<ProjectKey, string>;
 }
 
+/** Fields of the contact form. */
+export type ContactField = 'name' | 'email' | 'message' | 'privacy';
+
+/** Keys of the validation errors of the contact form. */
+export type ContactErrorKey =
+  | 'nameRequired'
+  | 'nameShort'
+  | 'emailRequired'
+  | 'emailInvalid'
+  | 'messageRequired'
+  | 'messageShort'
+  | 'privacyRequired';
+
+/** Texts used by the contact section. */
+export interface ContactTexts {
+  heading: string;
+  intro: string;
+  labels: Record<Exclude<ContactField, 'privacy'>, string>;
+  privacyBefore: string;
+  privacyLink: string;
+  privacyAfter: string;
+  submit: string;
+  errors: Record<ContactErrorKey, string>;
+  status: Record<'sending' | 'success' | 'error', string>;
+}
+
 /** Texts used by the footer. */
 export interface FooterTexts {
   legalNavigation: string;
@@ -76,5 +102,6 @@ export interface Translations {
   aboutMe: AboutMeTexts;
   skills: SkillsTexts;
   portfolio: PortfolioTexts;
+  contact: ContactTexts;
   footer: FooterTexts;
 }

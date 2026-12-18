@@ -52,6 +52,31 @@ export const DE: Translations = {
       pollApp: 'Umfragen erstellen, teilen und auswerten. Die Daten liegen in Supabase.',
     },
   },
+  contact: {
+    heading: 'Kontakt',
+    intro:
+      'Du hast ein Projekt, eine Frage oder möchtest dich einfach austauschen? Schreib mir eine Nachricht, ich melde mich bei dir.',
+    labels: { name: 'Name', email: 'E-Mail', message: 'Nachricht' },
+    privacyBefore: 'Ich habe die ',
+    privacyLink: 'Datenschutzerklärung',
+    privacyAfter: ' gelesen und bin mit der Verarbeitung meiner Angaben einverstanden.',
+    submit: 'Nachricht senden',
+    errors: {
+      nameRequired: 'Bitte gib deinen Namen ein.',
+      nameShort: 'Der Name braucht mindestens 2 Zeichen.',
+      emailRequired: 'Bitte gib deine E-Mail-Adresse ein.',
+      emailInvalid: 'Bitte gib eine gültige E-Mail-Adresse ein.',
+      messageRequired: 'Bitte schreib eine Nachricht.',
+      messageShort: 'Die Nachricht braucht mindestens 10 Zeichen.',
+      privacyRequired: 'Bitte stimme der Datenschutzerklärung zu.',
+    },
+    status: {
+      sending: 'Deine Nachricht wird gesendet …',
+      success: 'Danke! Deine Nachricht ist angekommen, ich melde mich bei dir.',
+      error:
+        'Das hat leider nicht geklappt. Bitte versuche es später noch einmal oder schreib mir direkt per E-Mail.',
+    },
+  },
   footer: {
     legalNavigation: 'Rechtliches',
     legalNotice: 'Impressum',

@@ -1,5 +1,8 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
+# Mail settings with real addresses, only lives on the server
+/public/send-mail.config.php
+
 # Compiled output
 /dist
 /tmp
