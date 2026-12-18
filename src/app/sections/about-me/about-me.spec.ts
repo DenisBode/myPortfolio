@@ -26,6 +26,11 @@ describe('AboutMe', () => {
     expect(element.querySelectorAll('.about-me__icon').length).toBe(3);
   });
 
+  it('should show the portrait with alt text', () => {
+    const portrait = element.querySelector('.about-me__portrait');
+    expect(portrait?.getAttribute('alt')).toBeTruthy();
+  });
+
   it('should show the heading', () => {
     expect(element.querySelector('h2')?.textContent).toContain('About me');
   });

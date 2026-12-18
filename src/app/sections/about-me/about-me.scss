@@ -7,14 +7,46 @@
   &__inner {
     box-sizing: border-box;
     max-width: $content-max-width;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
     min-height: 100vh;
     margin-inline: auto;
     padding: 5rem $page-padding-inline;
 
     @include mobile {
+      flex-direction: column;
+      align-items: stretch;
       min-height: auto;
       padding-inline: $page-padding-inline-mobile;
     }
+  }
+
+  &__photo {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: min(26rem, 35vw);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 0.25rem solid $color-accent-green;
+    border-radius: 50%;
+
+    @include mobile {
+      align-self: center;
+      width: min(18rem, 100%);
+    }
+  }
+
+  &__portrait {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+    // Nahaufnahme: Platzhalter, bis ein eigenes zweites Foto vorliegt
+    transform: scale(1.7);
+    transform-origin: 50% 12%;
   }
 
   &__heading {
