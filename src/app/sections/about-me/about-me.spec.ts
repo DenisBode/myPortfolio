@@ -17,6 +17,10 @@ describe('AboutMe', () => {
     expect(element.querySelector('#about-me')).toBeTruthy();
   });
 
+  it('should show the intro text', () => {
+    expect(element.querySelector('.about-me__intro')?.textContent).toContain('Denis Bode');
+  });
+
   it('should show the heading', () => {
     expect(element.querySelector('h2')?.textContent).toContain('About me');
   });

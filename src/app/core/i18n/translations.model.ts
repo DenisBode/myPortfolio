@@ -31,6 +31,7 @@ export interface HeroTexts {
 /** Texts used by the about me section. */
 export interface AboutMeTexts {
   heading: string;
+  intro: string;
 }
 
 /** All translatable texts of the portfolio. */

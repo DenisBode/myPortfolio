@@ -20,4 +20,14 @@
   &__heading {
     margin: 0;
   }
+
+  &__intro {
+    max-width: 28rem;
+    margin: 2rem 0 0;
+    font-size: $font-size-body;
+
+    @include mobile {
+      font-size: $font-size-m-body;
+    }
+  }
 }

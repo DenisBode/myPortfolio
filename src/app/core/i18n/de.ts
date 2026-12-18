@@ -25,5 +25,7 @@ export const DE: Translations = {
   },
   aboutMe: {
     heading: 'Über mich',
+    intro:
+      'Ich bin Denis Bode, Frontend Developer mit Praxis aus Betrieb, Projekten und IT. Angefangen habe ich als Kfz-Mechaniker, später kamen Projekte, IT und Informationssicherheit dazu. Mich begeistern digitale Projekte, Logistik, Prozessoptimierung und Automatisierung. Mit Angular und TypeScript baue ich Anwendungen, die Abläufe im Alltag einfacher machen.',
   },
 };
