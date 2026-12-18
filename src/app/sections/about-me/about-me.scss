@@ -30,4 +30,36 @@
       font-size: $font-size-m-body;
     }
   }
+
+  &__points {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 28rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__point {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+  }
+
+  &__point-text {
+    margin: 0;
+    font-size: $font-size-body;
+
+    @include mobile {
+      font-size: $font-size-m-body;
+    }
+  }
 }

@@ -21,6 +21,11 @@ describe('AboutMe', () => {
     expect(element.querySelector('.about-me__intro')?.textContent).toContain('Denis Bode');
   });
 
+  it('should show three points with an icon each', () => {
+    expect(element.querySelectorAll('.about-me__point').length).toBe(3);
+    expect(element.querySelectorAll('.about-me__icon').length).toBe(3);
+  });
+
   it('should show the heading', () => {
     expect(element.querySelector('h2')?.textContent).toContain('About me');
   });

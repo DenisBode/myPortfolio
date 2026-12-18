@@ -27,5 +27,13 @@ export const DE: Translations = {
     heading: 'Über mich',
     intro:
       'Ich bin Denis Bode, Frontend Developer mit Praxis aus Betrieb, Projekten und IT. Angefangen habe ich als Kfz-Mechaniker, später kamen Projekte, IT und Informationssicherheit dazu. Mich begeistern digitale Projekte, Logistik, Prozessoptimierung und Automatisierung. Mit Angular und TypeScript baue ich Anwendungen, die Abläufe im Alltag einfacher machen.',
+    points: {
+      location:
+        'Ich lebe in der Nähe von Ulm. Ein Umzug kommt für mich nicht infrage, remote arbeite ich dafür sehr gern.',
+      openness:
+        'Ich bin absolut offen für Neues, ob Technologien, Werkzeuge oder Arbeitsweisen.',
+      problemSolving:
+        'Ich analysiere und strukturiere ein Problem, verstehe den Prozess dahinter und optimiere ihn Schritt für Schritt.',
+    },
   },
 };

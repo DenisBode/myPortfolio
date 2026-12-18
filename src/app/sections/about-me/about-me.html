@@ -2,5 +2,13 @@
   <div class="about-me__inner">
     <h2 class="about-me__heading">{{ texts().aboutMe.heading }}</h2>
     <p class="about-me__intro">{{ texts().aboutMe.intro }}</p>
+    <ul class="about-me__points">
+      @for (point of points; track point.key) {
+        <li class="about-me__point">
+          <img class="about-me__icon" [src]="point.icon" alt="" width="32" height="32" />
+          <p class="about-me__point-text">{{ texts().aboutMe.points[point.key] }}</p>
+        </li>
+      }
+    </ul>
   </div>
 </section>

@@ -28,10 +28,14 @@ export interface HeroTexts {
   socialLabels: Record<SocialLinkKey, string>;
 }
 
+/** Keys of the short statements shown below the about me intro. */
+export type AboutPointKey = 'location' | 'openness' | 'problemSolving';
+
 /** Texts used by the about me section. */
 export interface AboutMeTexts {
   heading: string;
   intro: string;
+  points: Record<AboutPointKey, string>;
 }
 
 /** All translatable texts of the portfolio. */
