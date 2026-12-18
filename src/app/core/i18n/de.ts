@@ -47,7 +47,7 @@ export const DE: Translations = {
     liveLabel: 'Live-Demo',
     githubLabel: 'GitHub',
     descriptions: {
-      join: 'Aufgabenverwaltung im Kanban-Stil. Aufgaben mit Subtasks anlegen, Kontakten zuweisen und per Drag and Drop durch das Board bewegen. Die Daten liegen in Firebase.',
+      join: 'Teamprojekt: Aufgabenverwaltung im Kanban-Stil mit Subtasks, Kontakten und Drag and Drop. Mein Anteil: Firebase-Anbindung, Login und Kontakte.',
       elPolloLoco: 'Jump-and-Run-Spiel im Browser. Hilf dem Huhn-Jäger, Flaschen zu sammeln und den Endboss zu besiegen.',
       pokedex: 'Pokémon-Datenbank mit Suche und Detailansicht, die ihre Daten live aus der PokéAPI lädt.',
       pollApp: 'Umfragen erstellen, teilen und auswerten. Die Daten liegen in Supabase.',
