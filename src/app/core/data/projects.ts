@@ -18,9 +18,10 @@ export const PROJECTS: Project[] = [
     key: 'join',
     name: 'Join',
     category: 'webApps',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Firebase'],
+    image: 'assets/img/join.webp',
     liveUrl: 'https://join.denis-bode.de',
-    githubUrl: 'https://github.com/DenisBode/join',
+    githubUrl: 'https://github.com/DenisBode/Join',
   },
   {
     key: 'elPolloLoco',

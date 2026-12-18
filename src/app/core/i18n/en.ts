@@ -47,7 +47,7 @@ export const EN: Translations = {
     liveLabel: 'Live demo',
     githubLabel: 'GitHub',
     descriptions: {
-      join: 'Kanban-style task manager. Create and assign tasks and move them across the board with drag and drop.',
+      join: 'Kanban-style task manager. Create tasks with subtasks, assign them to contacts and move them across the board with drag and drop. The data is stored in Firebase.',
       elPolloLoco: 'Jump-and-run game in the browser. Help the chicken hunter collect bottles and defeat the final boss.',
       pokedex: 'Pokémon database with search and detail view that loads its data live from the PokéAPI.',
       pollApp: 'Create, share and evaluate polls. The data is stored in Supabase.',

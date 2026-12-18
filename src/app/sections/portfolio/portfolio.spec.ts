@@ -36,10 +36,11 @@ describe('Portfolio', () => {
     expect(element.querySelectorAll('.portfolio__card').length).toBe(4);
   });
 
-  it('should show the preview image of the PollApp with alt text', () => {
+  it('should show the preview images with alt text', () => {
     const images = element.querySelectorAll<HTMLImageElement>('.portfolio__image');
-    expect(images.length).toBe(1);
-    expect(images[0].alt).toBe('Preview of PollApp');
+    expect(images.length).toBe(2);
+    expect(images[0].alt).toBe('Preview of Join');
+    expect(images[1].alt).toBe('Preview of PollApp');
   });
 
   it('should link every project to live demo and GitHub', () => {
