@@ -1,0 +1,40 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Shared layout of the legal notice and the privacy policy.
+.legal {
+  box-sizing: border-box;
+  max-width: 50rem;
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: ($header-height + 3rem) $page-padding-inline 5rem;
+
+  @include mobile {
+    padding-inline: $page-padding-inline-mobile;
+  }
+
+  &__title {
+    margin: 0 0 2rem;
+    font-size: $font-size-t4;
+    overflow-wrap: anywhere;
+
+    @include mobile {
+      font-size: $font-size-m-name;
+    }
+  }
+
+  &__heading {
+    margin: 2.5rem 0 0.75rem;
+    font-size: $font-size-subtitles;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: $font-size-body;
+    line-height: 1.5;
+  }
+
+  &__link {
+    color: $color-accent-green;
+  }
+}

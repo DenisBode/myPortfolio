@@ -1,0 +1,39 @@
+<!-- TODO: Text vor der Veröffentlichung mit einem Datenschutz-Generator abgleichen und den Abschnitt zum Kontaktformular ergänzen. -->
+<article class="legal">
+  <h1 class="legal__title">Datenschutzerklärung</h1>
+
+  <h2 class="legal__heading">Verantwortlicher</h2>
+  <p class="legal__text">
+    {{ profile.name }}<br />
+    [Straße und Hausnummer], [Postleitzahl und Ort]<br />
+    E-Mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+  </p>
+
+  <h2 class="legal__heading">Hosting</h2>
+  <p class="legal__text">
+    Diese Seite wird bei IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, gehostet. Beim Aufruf
+    speichert der Server automatisch Daten in Logdateien, zum Beispiel die IP-Adresse, Datum und
+    Uhrzeit, die aufgerufene Seite und den verwendeten Browser. Das ist technisch nötig, um die
+    Seite auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO).
+  </p>
+
+  <h2 class="legal__heading">Cookies und Tracking</h2>
+  <p class="legal__text">
+    Diese Seite setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Die
+    Schriftart wird von meinem eigenen Server geladen, nicht von einem externen Anbieter.
+  </p>
+
+  <h2 class="legal__heading">Externe Links</h2>
+  <p class="legal__text">
+    Wenn du einem Link zu GitHub, LinkedIn oder einem meiner Projekte folgst, gilt ab dann die
+    Datenschutzerklärung des jeweiligen Anbieters.
+  </p>
+
+  <h2 class="legal__heading">Deine Rechte</h2>
+  <p class="legal__text">
+    Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung
+    deiner Daten sowie auf Datenübertragbarkeit und Widerspruch. Wende dich dazu an die oben
+    genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde
+    beschweren.
+  </p>
+</article>

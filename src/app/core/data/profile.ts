@@ -6,10 +6,10 @@ export interface Profile {
   linkedinUrl: string;
 }
 
-// E-mail address and LinkedIn URL are placeholders until the real ones exist.
+// The e-mail address is a placeholder until the real one exists.
 export const PROFILE: Profile = {
   name: 'Denis Bode',
   email: 'name@example.com',
   githubUrl: 'https://github.com/DenisBode',
-  linkedinUrl: 'https://www.linkedin.com/in/your-profile',
+  linkedinUrl: 'https://www.linkedin.com/in/denis-sven-bode-981b4223b',
 };

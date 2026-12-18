@@ -52,4 +52,9 @@ export const EN: Translations = {
       pollApp: 'Create, share and evaluate polls. The data is stored in Supabase.',
     },
   },
+  footer: {
+    legalNavigation: 'Legal',
+    legalNotice: 'Legal notice',
+    privacy: 'Privacy policy',
+  },
 };

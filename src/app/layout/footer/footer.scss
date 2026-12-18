@@ -1,0 +1,78 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+$transition: 100ms ease-in-out;
+
+.footer {
+  border-top: 1px solid $color-border-muted;
+  background-color: var(--color-footer);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    box-sizing: border-box;
+    max-width: $content-max-width;
+    margin-inline: auto;
+    padding: 2.5rem $page-padding-inline;
+
+    @include mobile {
+      flex-direction: column;
+      padding-inline: $page-padding-inline-mobile;
+    }
+  }
+
+  &__logo {
+    color: var(--color-text);
+    font-size: $font-size-t5;
+    font-weight: $font-weight-bold;
+    text-decoration: none;
+  }
+
+  &__logo-accent {
+    color: var(--color-accent-green);
+  }
+
+  &__copyright {
+    margin: 0;
+    font-size: $font-size-label;
+  }
+
+  &__legal {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  &__link {
+    color: var(--color-text);
+    font-size: $font-size-body;
+    text-decoration: none;
+    transition: color $transition;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-accent-green);
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__social {
+    display: block;
+    opacity: 1;
+    transition: opacity $transition;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 0.7;
+    }
+  }
+}

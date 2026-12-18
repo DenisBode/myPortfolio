@@ -52,4 +52,9 @@ export const DE: Translations = {
       pollApp: 'Umfragen erstellen, teilen und auswerten. Die Daten liegen in Supabase.',
     },
   },
+  footer: {
+    legalNavigation: 'Rechtliches',
+    legalNotice: 'Impressum',
+    privacy: 'Datenschutz',
+  },
 };

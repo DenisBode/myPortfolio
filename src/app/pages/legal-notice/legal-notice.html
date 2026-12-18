@@ -1,0 +1,39 @@
+<!-- TODO: Anschrift und Telefonnummer eintragen, bevor die Seite online geht. -->
+<article class="legal">
+  <h1 class="legal__title">Impressum</h1>
+
+  <h2 class="legal__heading">Angaben gemäß § 5 DDG</h2>
+  <p class="legal__text">
+    {{ profile.name }}<br />
+    [Straße und Hausnummer]<br />
+    [Postleitzahl und Ort]
+  </p>
+
+  <h2 class="legal__heading">Kontakt</h2>
+  <p class="legal__text">
+    E-Mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a><br />
+    Telefon: [Telefonnummer]
+  </p>
+
+  <h2 class="legal__heading">Haftung für Inhalte</h2>
+  <p class="legal__text">
+    Die Inhalte dieser Seite wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und
+    Aktualität kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich für eigene
+    Inhalte nach den allgemeinen Gesetzen verantwortlich. Werden mir Rechtsverletzungen bekannt,
+    entferne ich die betroffenen Inhalte umgehend.
+  </p>
+
+  <h2 class="legal__heading">Haftung für Links</h2>
+  <p class="legal__text">
+    Diese Seite enthält Links zu externen Webseiten, zum Beispiel zu GitHub, LinkedIn und zu meinen
+    Projekten. Auf deren Inhalte habe ich keinen Einfluss. Für die Inhalte der verlinkten Seiten ist
+    immer der jeweilige Anbieter verantwortlich.
+  </p>
+
+  <h2 class="legal__heading">Urheberrecht</h2>
+  <p class="legal__text">
+    Die Texte, Bilder und der Code dieser Seite unterliegen dem deutschen Urheberrecht. Eine
+    Verwendung außerhalb der Grenzen des Urheberrechts bedarf meiner schriftlichen Zustimmung.
+    Logos von Technologien gehören den jeweiligen Rechteinhabern.
+  </p>
+</article>

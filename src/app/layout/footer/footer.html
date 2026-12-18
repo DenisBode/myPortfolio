@@ -1,0 +1,30 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <a class="footer__logo" routerLink="/" fragment="hero" [attr.aria-label]="name">
+      Deni<span class="footer__logo-accent">s</span>
+    </a>
+
+    <p class="footer__copyright">© {{ year }} {{ name }}</p>
+
+    <nav class="footer__legal" [attr.aria-label]="texts().footer.legalNavigation">
+      <a class="footer__link" routerLink="/impressum">{{ texts().footer.legalNotice }}</a>
+      <a class="footer__link" routerLink="/datenschutz">{{ texts().footer.privacy }}</a>
+    </nav>
+
+    <ul class="footer__socials">
+      @for (social of socials; track social.key) {
+        <li>
+          <a
+            class="footer__social"
+            [href]="social.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="texts().hero.socialLabels[social.key]"
+          >
+            <img [src]="social.icon" alt="" width="30" height="30" />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</footer>

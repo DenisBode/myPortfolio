@@ -62,6 +62,13 @@ export interface PortfolioTexts {
   descriptions: Record<ProjectKey, string>;
 }
 
+/** Texts used by the footer. */
+export interface FooterTexts {
+  legalNavigation: string;
+  legalNotice: string;
+  privacy: string;
+}
+
 /** All translatable texts of the portfolio. */
 export interface Translations {
   navigation: NavigationTexts;
@@ -69,4 +76,5 @@ export interface Translations {
   aboutMe: AboutMeTexts;
   skills: SkillsTexts;
   portfolio: PortfolioTexts;
+  footer: FooterTexts;
 }
