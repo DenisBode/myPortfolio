@@ -1,11 +1,29 @@
 @use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
 
 body {
   font-family: $font-family-base;
+  font-size: $font-size-body;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+}
+
+h1,
+h2 {
+  font-size: $font-size-t2;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-base;
 }
 
 h1 {
-  font-size: $font-size-hero;
-  font-weight: $font-weight-bold;
-  line-height: $line-height-hero;
+  @include mobile {
+    font-size: $font-size-m-name;
+    line-height: $line-height-m-name;
+  }
+}
+
+h2 {
+  @include mobile {
+    font-size: $font-size-m-h2;
+  }
 }

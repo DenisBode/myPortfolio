@@ -9,7 +9,28 @@ $color-border-muted: #414856;
 
 // Typography
 $font-family-base: 'Poppins', sans-serif;
+$font-weight-regular: 400;
 $font-weight-bold: 700;
 
-$font-size-hero: 5.625rem; // 90px
-$line-height-hero: 1.2;
+$line-height-base: 1.2; // 120%
+$line-height-m-name: 1; // 100%
+
+// Font sizes desktop (1rem = 16px)
+$font-size-t: 11.3125rem; // 181px
+$font-size-t1: 8rem; // 128px
+$font-size-t2: 5.625rem; // 90px, Bold: Dominik Roth, About me, My skills
+$font-size-t3: 4rem; // 64px, "I am"
+$font-size-t4: 2.8125rem; // 45px
+$font-size-t5: 2rem; // 32px, Bold: "Looking for another skill"
+$font-size-subtitles: 1.4375rem; // 23px, navigation, buttons, e-mail, scroll down
+$font-size-body: 1rem; // 16px
+$font-size-label: 0.875rem; // 14px
+$font-size-role: 3.625rem; // 58px, Regular: FRONTEND DEVELOPER
+
+// Font sizes mobile
+$font-size-m-name: 2.75rem; // 44px, Bold: Dominik Roth
+$font-size-m-h2: 2.8125rem; // 45px, Bold: About me, My skills
+$font-size-m-body: 1rem; // 16px
+
+// Breakpoints (assumption, to be checked against Figma)
+$breakpoint-mobile: 768px;
