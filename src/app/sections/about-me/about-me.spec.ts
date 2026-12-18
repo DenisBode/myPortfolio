@@ -1,0 +1,23 @@
+import { TestBed } from '@angular/core/testing';
+import { TranslationService } from '../../core/services/translation.service';
+import { AboutMe } from './about-me';
+
+describe('AboutMe', () => {
+  let element: HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [AboutMe] }).compileComponents();
+    TestBed.inject(TranslationService).setLanguage('en');
+    const fixture = TestBed.createComponent(AboutMe);
+    await fixture.whenStable();
+    element = fixture.nativeElement as HTMLElement;
+  });
+
+  it('should use the id the navigation links to', () => {
+    expect(element.querySelector('#about-me')).toBeTruthy();
+  });
+
+  it('should show the heading', () => {
+    expect(element.querySelector('h2')?.textContent).toContain('About me');
+  });
+});

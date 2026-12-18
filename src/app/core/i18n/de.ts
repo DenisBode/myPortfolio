@@ -23,4 +23,7 @@ export const DE: Translations = {
       linkedin: 'LinkedIn-Profil',
     },
   },
+  aboutMe: {
+    heading: 'Über mich',
+  },
 };

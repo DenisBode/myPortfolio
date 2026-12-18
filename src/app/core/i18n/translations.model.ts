@@ -28,8 +28,14 @@ export interface HeroTexts {
   socialLabels: Record<SocialLinkKey, string>;
 }
 
+/** Texts used by the about me section. */
+export interface AboutMeTexts {
+  heading: string;
+}
+
 /** All translatable texts of the portfolio. */
 export interface Translations {
   navigation: NavigationTexts;
   hero: HeroTexts;
+  aboutMe: AboutMeTexts;
 }

@@ -1,0 +1,23 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+.about-me {
+  scroll-margin-top: $header-height;
+
+  &__inner {
+    box-sizing: border-box;
+    max-width: $content-max-width;
+    min-height: 100vh;
+    margin-inline: auto;
+    padding: 5rem $page-padding-inline;
+
+    @include mobile {
+      min-height: auto;
+      padding-inline: $page-padding-inline-mobile;
+    }
+  }
+
+  &__heading {
+    margin: 0;
+  }
+}
