@@ -55,6 +55,33 @@ Für jedes Projekt eine Subdomain anlegen und auf einen eigenen Ordner zeigen la
 Angular-Projekte brauchen in ihrem Ordner ebenfalls eine `.htaccess` mit der Weiterleitung auf `index.html`,
 sonst gibt es beim Neuladen einer Unterseite einen 404-Fehler.
 
+### Join (`join.denis-bode.de`)
+
+Join besteht aus fertigen HTML-Seiten und braucht keinen Build und keine Routen-Weiterleitung. Im Projektordner
+liegt eine `.htaccess` (HTTPS, Header, Cache), die mit hochgeladen wird.
+
+**Hochladen** (alles in den Ordner der Subdomain):
+
+- `index.html`, `addTask.html`, `board.html`, `card.html`, `contacts.html`, `help.html`, `legalNotice.html`,
+  `privacyPolicy.html`, `signUp.html`, `summary_guest.html`
+- die Ordner `assets`, `css`, `scripts` und die Dateien `script.js`, `firebase-config.js`, `robots.txt`
+- die versteckte Datei `.htaccess`
+
+**Nicht hochladen:** `node_modules`, `out` (JSDoc), `.git`, `README.md`, `jsdoc.json`, `up.sh`, `up.bat`,
+`Join Checkliste.pdf`, `Doku.md`.
+
+**Vorher prüfen**
+
+- `firebase-config.js` muss die URL deiner eigenen Realtime Database enthalten. Die Zeile von Nick bleibt
+  auskommentiert.
+- Die Regeln der Realtime Database müssen Lesen und Schreiben erlauben, sonst bleibt das Board leer.
+  Beachte: Wer die Adresse kennt, kann dann Daten ändern. Für ein Demo-Projekt mit Beispieldaten ist das üblich.
+- `robots.txt` mit `Disallow: /` ist Absicht: Übungsprojekte sollen bei Google nicht auftauchen.
+  Die Akademie stellt die Datei sonst wieder her.
+
+**Danach prüfen:** Die Seite lädt über `https://join.denis-bode.de`, das Board zeigt Aufgaben,
+Kontakte lassen sich anlegen, der Gast-Zugang funktioniert, und die Konsole zeigt keine Fehler.
+
 ## 6. Nach dem Hochladen prüfen
 
 - `http://denis-bode.de` und `http://www.denis-bode.de` leiten auf `https://denis-bode.de` weiter.
