@@ -1,0 +1,11 @@
+@use '../abstracts/variables' as *;
+
+body {
+  font-family: $font-family-base;
+}
+
+h1 {
+  font-size: $font-size-hero;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-hero;
+}
