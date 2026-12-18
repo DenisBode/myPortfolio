@@ -43,10 +43,22 @@ export interface SkillsTexts {
   heading: string;
 }
 
+/** Keys of the projects shown in the portfolio section. */
+export type ProjectKey = 'join' | 'elPolloLoco' | 'pokedex' | 'pollApp';
+
+/** Texts used by the portfolio section. */
+export interface PortfolioTexts {
+  heading: string;
+  liveLabel: string;
+  githubLabel: string;
+  descriptions: Record<ProjectKey, string>;
+}
+
 /** All translatable texts of the portfolio. */
 export interface Translations {
   navigation: NavigationTexts;
   hero: HeroTexts;
   aboutMe: AboutMeTexts;
   skills: SkillsTexts;
+  portfolio: PortfolioTexts;
 }
