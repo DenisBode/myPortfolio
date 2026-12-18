@@ -23,7 +23,7 @@ describe('Skills', () => {
 
   it('should show a tile with icon and name for every skill', () => {
     const items = element.querySelectorAll('.skills__item');
-    expect(items.length).toBe(11);
-    expect(element.querySelectorAll('.skills__icon').length).toBe(11);
+    expect(items.length).toBe(14);
+    expect(element.querySelectorAll('.skills__icon').length).toBe(14);
   });
 });
