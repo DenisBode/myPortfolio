@@ -24,5 +24,8 @@ export class Skills {
     { name: 'Git', icon: 'assets/icons/git.svg' },
     { name: 'GitHub', icon: 'assets/icons/github.svg' },
     { name: 'REST-API', icon: 'assets/icons/rest-api.svg' },
+    { name: 'Supabase', icon: 'assets/icons/supabase.svg' },
+    { name: 'Scrum', icon: 'assets/icons/scrum.svg' },
+    { name: 'Material Design', icon: 'assets/icons/material-design.svg' },
   ];
 }
