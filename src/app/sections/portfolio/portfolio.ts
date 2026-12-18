@@ -1,11 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { PROJECTS } from '../../core/data/projects';
+import { Reveal } from '../../core/directives/reveal';
 import { ProjectFilter } from '../../core/i18n/translations.model';
 import { TranslationService } from '../../core/services/translation.service';
 
 /** Section that presents the projects as cards with live and GitHub links. */
 @Component({
   selector: 'app-portfolio',
+  imports: [Reveal],
   templateUrl: './portfolio.html',
   styleUrl: './portfolio.scss',
 })

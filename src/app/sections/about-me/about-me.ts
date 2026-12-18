@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { Reveal } from '../../core/directives/reveal';
 import { AboutPointKey } from '../../core/i18n/translations.model';
 import { TranslationService } from '../../core/services/translation.service';
 
@@ -11,6 +12,7 @@ interface AboutPoint {
 /** Section that introduces the person behind the portfolio. */
 @Component({
   selector: 'app-about-me',
+  imports: [Reveal],
   templateUrl: './about-me.html',
   styleUrl: './about-me.scss',
 })

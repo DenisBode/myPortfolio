@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { Reveal } from '../../core/directives/reveal';
 import { TranslationService } from '../../core/services/translation.service';
 
 /** A technology shown as a tile with its logo. */
@@ -10,6 +11,7 @@ interface Skill {
 /** Section that lists the technologies the developer works with. */
 @Component({
   selector: 'app-skills',
+  imports: [Reveal],
   templateUrl: './skills.html',
   styleUrl: './skills.scss',
 })

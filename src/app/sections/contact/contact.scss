@@ -62,6 +62,15 @@ $transition: 100ms ease-in-out;
       outline: none;
     }
 
+    // Chrome and Safari paint autofilled fields light, so the dark look is painted back on top.
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+      -webkit-text-fill-color: $color-text;
+      box-shadow: 0 0 0 100rem $color-bg inset;
+      caret-color: $color-text;
+    }
+
     &--invalid,
     &--invalid:focus-visible {
       border-color: $color-error;

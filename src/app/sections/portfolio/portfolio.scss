@@ -1,6 +1,25 @@
 @use '../../../styles/abstracts/variables' as *;
 @use '../../../styles/abstracts/mixins' as *;
 
+// The card jumps up and settles a little higher than it started.
+@keyframes portfolio-hop {
+  0% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-1rem);
+  }
+
+  70% {
+    transform: translateY(-0.3rem);
+  }
+
+  100% {
+    transform: translateY(-0.5rem);
+  }
+}
+
 .portfolio {
   scroll-margin-top: $header-height;
 
@@ -60,6 +79,19 @@
     overflow: hidden;
     border: 1px solid $color-border-muted;
     border-radius: 1rem;
+    transition:
+      transform 100ms ease-in-out,
+      border-color 100ms ease-in-out;
+
+    &:hover,
+    &:focus-within {
+      border-color: $color-accent-green;
+      transform: translateY(-0.5rem);
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: portfolio-hop 300ms ease-out;
+      }
+    }
   }
 
   &__preview {

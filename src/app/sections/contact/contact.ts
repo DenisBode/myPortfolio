@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContactErrorKey, ContactField } from '../../core/i18n/translations.model';
+import { Reveal } from '../../core/directives/reveal';
 import { ContactService } from '../../core/services/contact.service';
 import { TranslationService } from '../../core/services/translation.service';
 import {
@@ -34,7 +35,7 @@ const UNTOUCHED: Record<ContactField, boolean> = {
 /** Section with the contact form. Errors show up once a field was left. */
 @Component({
   selector: 'app-contact',
-  imports: [RouterLink],
+  imports: [RouterLink, Reveal],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
