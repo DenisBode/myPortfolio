@@ -16,7 +16,18 @@
     <ul class="portfolio__list">
       @for (project of visibleProjects(); track project.key) {
         <li class="portfolio__card">
-          <div class="portfolio__preview" aria-hidden="true"></div>
+          <div class="portfolio__preview" [attr.aria-hidden]="project.image ? null : 'true'">
+            @if (project.image) {
+              <img
+                class="portfolio__image"
+                [src]="project.image"
+                [alt]="texts().portfolio.previewAlt + ' ' + project.name"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+            }
+          </div>
           <div class="portfolio__body">
             <h3 class="portfolio__title">{{ project.name }}</h3>
             <p class="portfolio__technologies">{{ project.technologies.join(' | ') }}</p>

@@ -56,6 +56,7 @@ export type ProjectFilter = 'all' | ProjectCategory;
 export interface PortfolioTexts {
   heading: string;
   filterLabel: string;
+  previewAlt: string;
   filters: Record<ProjectFilter, string>;
   liveLabel: string;
   githubLabel: string;

@@ -42,6 +42,7 @@ export const EN: Translations = {
   portfolio: {
     heading: 'Portfolio',
     filterLabel: 'Filter projects',
+    previewAlt: 'Preview of',
     filters: { all: 'All', games: 'Games', webApps: 'Web apps' },
     liveLabel: 'Live demo',
     githubLabel: 'GitHub',

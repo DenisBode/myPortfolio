@@ -6,6 +6,8 @@ export interface Project {
   name: string;
   category: ProjectCategory;
   technologies: string[];
+  /** Preview image, projects without one show a colored placeholder. */
+  image?: string;
   liveUrl: string;
   githubUrl: string;
 }
@@ -41,6 +43,7 @@ export const PROJECTS: Project[] = [
     name: 'PollApp',
     category: 'webApps',
     technologies: ['Angular', 'TypeScript', 'Supabase'],
+    image: 'assets/img/pollapp.webp',
     liveUrl: 'https://pollapp.denis-bode.de',
     githubUrl: 'https://github.com/DenisBode/pollapp',
   },
