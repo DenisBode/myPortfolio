@@ -30,7 +30,7 @@
     padding: 5rem $page-padding-inline;
 
     @include mobile {
-      padding-inline: $page-padding-inline-mobile;
+      padding: 3rem $page-padding-inline-mobile;
     }
   }
 
@@ -132,6 +132,7 @@
 
   &__links {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
     margin-top: auto;
     padding-top: 0.5rem;
@@ -144,6 +145,7 @@
     color: $color-text;
     font-size: $font-size-body;
     text-decoration: none;
+    white-space: nowrap;
     transition: background-color 100ms ease-in-out, color 100ms ease-in-out;
 
     &:hover,

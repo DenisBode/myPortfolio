@@ -19,7 +19,7 @@
       flex-direction: column;
       align-items: stretch;
       min-height: auto;
-      padding-inline: $page-padding-inline-mobile;
+      padding: 3rem $page-padding-inline-mobile;
     }
   }
 
@@ -84,6 +84,11 @@
     width: 2rem;
     height: 2rem;
     object-fit: contain;
+    transition: transform 100ms ease-in-out;
+  }
+
+  &__point:hover &__icon {
+    transform: scale(1.3);
   }
 
   &__point-text {

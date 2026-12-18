@@ -30,7 +30,7 @@
     padding: 5rem $page-padding-inline;
 
     @include mobile {
-      padding-inline: $page-padding-inline-mobile;
+      padding: 3rem $page-padding-inline-mobile;
     }
   }
 
