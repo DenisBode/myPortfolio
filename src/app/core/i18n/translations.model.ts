@@ -15,7 +15,21 @@ export interface NavigationTexts {
   closeMenu: string;
 }
 
+/** Keys of the social links shown in the hero. */
+export type SocialLinkKey = 'github' | 'mail' | 'linkedin';
+
+/** Texts used by the hero section. */
+export interface HeroTexts {
+  greeting: string;
+  role: string;
+  button: string;
+  scrollDown: string;
+  portraitAlt: string;
+  socialLabels: Record<SocialLinkKey, string>;
+}
+
 /** All translatable texts of the portfolio. */
 export interface Translations {
   navigation: NavigationTexts;
+  hero: HeroTexts;
 }

@@ -11,4 +11,16 @@ export const DE: Translations = {
     openMenu: 'Menü öffnen',
     closeMenu: 'Menü schließen',
   },
+  hero: {
+    greeting: 'Ich bin',
+    role: 'Frontend Developer',
+    button: 'Lass uns reden!',
+    scrollDown: 'Nach unten',
+    portraitAlt: 'Porträt von Denis Bode',
+    socialLabels: {
+      github: 'GitHub-Profil',
+      mail: 'E-Mail senden',
+      linkedin: 'LinkedIn-Profil',
+    },
+  },
 };

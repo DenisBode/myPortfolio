@@ -1,0 +1,50 @@
+<section class="hero" id="hero">
+  <div class="hero__inner">
+    <div class="hero__main">
+      <div class="hero__portrait">
+        <img
+          class="hero__image"
+          src="assets/img/hero-portrait.webp"
+          width="800"
+          height="1000"
+          [alt]="texts().hero.portraitAlt"
+        />
+      </div>
+
+      <div class="hero__intro">
+        <div class="hero__headline">
+          <span class="hero__greeting">{{ texts().hero.greeting }}</span>
+          <div class="hero__titles">
+            <h1 class="hero__name">{{ profile.name }}</h1>
+            <p class="hero__role">{{ texts().hero.role }}</p>
+          </div>
+        </div>
+        <a class="hero__button" routerLink="/" fragment="contact">{{ texts().hero.button }}</a>
+      </div>
+    </div>
+
+    <div class="hero__contact">
+      <span class="hero__line"></span>
+      <ul class="hero__socials">
+        @for (social of socialLinks; track social.key) {
+          <li>
+            <a
+              class="hero__social"
+              [href]="social.href"
+              [attr.target]="social.isExternal ? '_blank' : null"
+              [attr.rel]="social.isExternal ? 'noopener noreferrer' : null"
+              [attr.aria-label]="texts().hero.socialLabels[social.key]"
+            >
+              <img [src]="social.icon" alt="" width="30" height="30" />
+            </a>
+          </li>
+        }
+      </ul>
+      <a class="hero__email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    </div>
+
+    <a class="hero__scroll" routerLink="/" fragment="about-me">
+      {{ texts().hero.scrollDown }}<span aria-hidden="true"> →</span>
+    </a>
+  </div>
+</section>
