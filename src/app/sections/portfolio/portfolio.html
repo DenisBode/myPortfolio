@@ -1,8 +1,20 @@
 <section class="portfolio" id="portfolio">
   <div class="portfolio__inner">
     <h2 class="portfolio__heading">{{ texts().portfolio.heading }}</h2>
+    <div class="portfolio__filters" role="group" [attr.aria-label]="texts().portfolio.filterLabel">
+      @for (filter of filters; track filter) {
+        <button
+          class="portfolio__filter"
+          type="button"
+          [attr.aria-pressed]="activeFilter() === filter"
+          (click)="setFilter(filter)"
+        >
+          {{ texts().portfolio.filters[filter] }}
+        </button>
+      }
+    </div>
     <ul class="portfolio__list">
-      @for (project of projects; track project.key) {
+      @for (project of visibleProjects(); track project.key) {
         <li class="portfolio__card">
           <div class="portfolio__preview" aria-hidden="true"></div>
           <div class="portfolio__body">

@@ -46,9 +46,17 @@ export interface SkillsTexts {
 /** Keys of the projects shown in the portfolio section. */
 export type ProjectKey = 'join' | 'elPolloLoco' | 'pokedex' | 'pollApp';
 
+/** Topics the projects are grouped by. */
+export type ProjectCategory = 'games' | 'webApps';
+
+/** Filter options of the portfolio section: every project or one topic. */
+export type ProjectFilter = 'all' | ProjectCategory;
+
 /** Texts used by the portfolio section. */
 export interface PortfolioTexts {
   heading: string;
+  filterLabel: string;
+  filters: Record<ProjectFilter, string>;
   liveLabel: string;
   githubLabel: string;
   descriptions: Record<ProjectKey, string>;

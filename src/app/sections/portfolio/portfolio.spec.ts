@@ -1,14 +1,15 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TranslationService } from '../../core/services/translation.service';
 import { Portfolio } from './portfolio';
 
 describe('Portfolio', () => {
+  let fixture: ComponentFixture<Portfolio>;
   let element: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [Portfolio] }).compileComponents();
     TestBed.inject(TranslationService).setLanguage('en');
-    const fixture = TestBed.createComponent(Portfolio);
+    fixture = TestBed.createComponent(Portfolio);
     await fixture.whenStable();
     element = fixture.nativeElement as HTMLElement;
   });
@@ -22,6 +23,16 @@ describe('Portfolio', () => {
   });
 
   it('should show a card for every project', () => {
+    expect(element.querySelectorAll('.portfolio__card').length).toBe(4);
+  });
+
+  it('should filter the cards by topic', async () => {
+    const buttons = element.querySelectorAll<HTMLButtonElement>('.portfolio__filter');
+    buttons[1].click();
+    await fixture.whenStable();
+    expect(element.querySelectorAll('.portfolio__card').length).toBe(1);
+    buttons[0].click();
+    await fixture.whenStable();
     expect(element.querySelectorAll('.portfolio__card').length).toBe(4);
   });
 

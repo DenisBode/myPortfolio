@@ -1,9 +1,10 @@
-import { ProjectKey } from '../i18n/translations.model';
+import { ProjectCategory, ProjectKey } from '../i18n/translations.model';
 
 /** A project shown as a card in the portfolio section. */
 export interface Project {
   key: ProjectKey;
   name: string;
+  category: ProjectCategory;
   technologies: string[];
   liveUrl: string;
   githubUrl: string;
@@ -14,6 +15,7 @@ export const PROJECTS: Project[] = [
   {
     key: 'join',
     name: 'Join',
+    category: 'webApps',
     technologies: ['HTML', 'CSS', 'JavaScript'],
     liveUrl: 'https://join.denis-bode.de',
     githubUrl: 'https://github.com/DenisBode/join',
@@ -21,6 +23,7 @@ export const PROJECTS: Project[] = [
   {
     key: 'elPolloLoco',
     name: 'El Pollo Loco',
+    category: 'games',
     technologies: ['HTML', 'CSS', 'JavaScript'],
     liveUrl: 'https://el-pollo-loco.denis-bode.de',
     githubUrl: 'https://github.com/DenisBode/el-pollo-loco',
@@ -28,6 +31,7 @@ export const PROJECTS: Project[] = [
   {
     key: 'pokedex',
     name: 'Pokédex',
+    category: 'webApps',
     technologies: ['HTML', 'CSS', 'JavaScript', 'REST-API'],
     liveUrl: 'https://pokedex.denis-bode.de',
     githubUrl: 'https://github.com/DenisBode/pokedex',
@@ -35,6 +39,7 @@ export const PROJECTS: Project[] = [
   {
     key: 'pollApp',
     name: 'PollApp',
+    category: 'webApps',
     technologies: ['Angular', 'TypeScript', 'Supabase'],
     liveUrl: 'https://pollapp.denis-bode.de',
     githubUrl: 'https://github.com/DenisBode/pollapp',
