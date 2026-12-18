@@ -1,0 +1,52 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="header__logo" routerLink="/" fragment="hero" aria-label="Denis Bode" (click)="closeMenu()">
+      Deni<span class="header__logo-accent">s</span>
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-controls="main-navigation"
+      [attr.aria-expanded]="isMenuOpen()"
+      [attr.aria-label]="isMenuOpen() ? texts().navigation.closeMenu : texts().navigation.openMenu"
+      (click)="toggleMenu()"
+    >
+      <span class="header__bar"></span>
+      <span class="header__bar"></span>
+      <span class="header__bar"></span>
+    </button>
+
+    <nav
+      id="main-navigation"
+      class="header__nav"
+      [class.header__nav--open]="isMenuOpen()"
+      [attr.aria-label]="texts().navigation.mainNavigation"
+    >
+      <ul class="header__list">
+        @for (link of links; track link.key) {
+          <li>
+            <a class="header__link" routerLink="/" [fragment]="link.fragment" (click)="closeMenu()">
+              {{ texts().navigation[link.key] }}
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="header__languages" role="group" [attr.aria-label]="texts().navigation.languageSwitch">
+        @for (language of languages; track language) {
+          <button
+            class="header__language"
+            type="button"
+            [class.header__language--active]="translation.language() === language"
+            [attr.aria-pressed]="translation.language() === language"
+            [attr.lang]="language"
+            (click)="translation.setLanguage(language)"
+          >
+            {{ language.toUpperCase() }}
+          </button>
+        }
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,151 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+// Values measured roughly in Figma, to be checked in the inspector
+$header-height: 6.25rem;
+$header-padding-inline: 6.25rem;
+$header-padding-inline-mobile: 1.25rem;
+$transition: 100ms ease-in-out;
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    max-width: $content-max-width;
+    height: $header-height;
+    margin-inline: auto;
+    padding-inline: $header-padding-inline;
+
+    @include mobile {
+      padding-inline: $header-padding-inline-mobile;
+    }
+  }
+
+  &__logo {
+    color: var(--color-text);
+    font-size: $font-size-t5;
+    font-weight: $font-weight-bold;
+    text-decoration: none;
+  }
+
+  &__logo-accent {
+    color: var(--color-accent-green);
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+
+    @include mobile {
+      position: fixed;
+      inset: $header-height 0 0 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3rem;
+      background-color: var(--color-surface-neutral);
+      visibility: hidden;
+      transform: translateX(100%);
+      transition:
+        transform $transition,
+        visibility $transition;
+    }
+
+    &--open {
+      @include mobile {
+        visibility: visible;
+        transform: none;
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    gap: 1.875rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &__link {
+    color: var(--color-text);
+    font-size: $font-size-subtitles;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color $transition;
+
+    &:hover {
+      color: var(--color-accent-green);
+    }
+
+    @include mobile {
+      color: var(--color-bg);
+      font-size: $font-size-t5;
+    }
+  }
+
+  &__languages {
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  &__language {
+    min-width: 2.375rem;
+    height: 2rem;
+    border: unset;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 0 0 1px var(--color-accent-green);
+    background-color: transparent;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: $font-size-subtitles;
+    cursor: pointer;
+    transition:
+      background-color $transition,
+      color $transition;
+
+    &:hover,
+    &--active {
+      background-color: var(--color-accent-green);
+      color: var(--color-bg);
+    }
+
+    &--active {
+      font-weight: $font-weight-bold;
+    }
+  }
+
+  &__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.375rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.5rem;
+    border: unset;
+    background-color: transparent;
+    cursor: pointer;
+
+    @include mobile {
+      display: flex;
+    }
+  }
+
+  &__bar {
+    height: 2px;
+    background-color: var(--color-text);
+  }
+}
