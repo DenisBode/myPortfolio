@@ -36,4 +36,7 @@ export const DE: Translations = {
         'Ich analysiere und strukturiere ein Problem, verstehe den Prozess dahinter und optimiere ihn Schritt für Schritt.',
     },
   },
+  skills: {
+    heading: 'Skills',
+  },
 };

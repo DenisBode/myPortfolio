@@ -1,0 +1,13 @@
+<section class="skills" id="skills">
+  <div class="skills__inner">
+    <h2 class="skills__heading">{{ texts().skills.heading }}</h2>
+    <ul class="skills__list">
+      @for (skill of skills; track skill.name) {
+        <li class="skills__item">
+          <img class="skills__icon" [src]="skill.icon" alt="" width="64" height="64" />
+          <span class="skills__name">{{ skill.name }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

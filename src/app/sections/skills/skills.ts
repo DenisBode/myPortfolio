@@ -1,0 +1,28 @@
+import { Component, inject } from '@angular/core';
+import { TranslationService } from '../../core/services/translation.service';
+
+/** A technology shown as a tile with its logo. */
+interface Skill {
+  name: string;
+  icon: string;
+}
+
+/** Section that lists the technologies the developer works with. */
+@Component({
+  selector: 'app-skills',
+  templateUrl: './skills.html',
+  styleUrl: './skills.scss',
+})
+export class Skills {
+  protected readonly texts = inject(TranslationService).texts;
+  protected readonly skills: Skill[] = [
+    { name: 'HTML', icon: 'assets/icons/html.svg' },
+    { name: 'CSS', icon: 'assets/icons/css.svg' },
+    { name: 'JavaScript', icon: 'assets/icons/javascript.svg' },
+    { name: 'TypeScript', icon: 'assets/icons/typescript.svg' },
+    { name: 'Angular', icon: 'assets/icons/angular.svg' },
+    { name: 'Git', icon: 'assets/icons/git.svg' },
+    { name: 'GitHub', icon: 'assets/icons/github.svg' },
+    { name: 'REST-API', icon: 'assets/icons/rest-api.svg' },
+  ];
+}

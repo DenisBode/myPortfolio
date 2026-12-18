@@ -38,9 +38,15 @@ export interface AboutMeTexts {
   points: Record<AboutPointKey, string>;
 }
 
+/** Texts used by the skills section. */
+export interface SkillsTexts {
+  heading: string;
+}
+
 /** All translatable texts of the portfolio. */
 export interface Translations {
   navigation: NavigationTexts;
   hero: HeroTexts;
   aboutMe: AboutMeTexts;
+  skills: SkillsTexts;
 }
