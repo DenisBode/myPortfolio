@@ -23,7 +23,7 @@ describe('Portfolio', () => {
   });
 
   it('should show a card for every project', () => {
-    expect(element.querySelectorAll('.portfolio__card').length).toBe(4);
+    expect(element.querySelectorAll('.portfolio__card').length).toBe(5);
   });
 
   it('should filter the cards by topic', async () => {
@@ -33,7 +33,7 @@ describe('Portfolio', () => {
     expect(element.querySelectorAll('.portfolio__card').length).toBe(1);
     buttons[0].click();
     await fixture.whenStable();
-    expect(element.querySelectorAll('.portfolio__card').length).toBe(4);
+    expect(element.querySelectorAll('.portfolio__card').length).toBe(5);
   });
 
   it('should show the preview images with alt text', () => {
@@ -45,9 +45,15 @@ describe('Portfolio', () => {
     expect(images[3].alt).toBe('Preview of PollApp');
   });
 
+  it('should show a note instead of a GitHub button for projects with private code', () => {
+    const notes = element.querySelectorAll('.portfolio__private');
+    expect(notes.length).toBe(1);
+    expect(notes[0].textContent).toContain('not public');
+  });
+
   it('should link every project to live demo and GitHub', () => {
     const links = element.querySelectorAll<HTMLAnchorElement>('.portfolio__link');
-    expect(links.length).toBe(8);
+    expect(links.length).toBe(9);
     links.forEach((link) => expect(link.href.startsWith('https://')).toBe(true));
   });
 });

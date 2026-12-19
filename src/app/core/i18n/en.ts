@@ -46,7 +46,9 @@ export const EN: Translations = {
     filters: { all: 'All', games: 'Games', webApps: 'Web apps' },
     liveLabel: 'Live demo',
     githubLabel: 'GitHub',
+    privateCodeNote: 'Code is not public',
     descriptions: {
+      goldenBasar: 'Own development: web app built with Angular and Firebase.',
       join: 'Team project: Kanban-style task manager with subtasks, contacts and drag and drop. My part: Firebase connection, login and contacts.',
       elPolloLoco: 'Jump-and-run game in the browser: Pepe takes his hacienda back from the crazy chickens. He collects coins and bottles and faces the giant boss at the end. Playable in three languages.',
       pokedex: 'Pokédex with live data from the PokéAPI: name search, combinable type filters and a detail view with stats, moves and evolutions.',

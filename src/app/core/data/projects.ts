@@ -9,7 +9,8 @@ export interface Project {
   /** Preview image, projects without one show a colored placeholder. */
   image?: string;
   liveUrl: string;
-  githubUrl: string;
+  /** Missing for projects whose code is not public, the card then shows a note instead of the button. */
+  githubUrl?: string;
 }
 
 /** Projects of the portfolio. Links and technologies are placeholders for now. */
@@ -49,5 +50,12 @@ export const PROJECTS: Project[] = [
     image: 'assets/img/pollapp.webp',
     liveUrl: 'https://pollapp.denis-bode.de',
     githubUrl: 'https://github.com/DenisBode/pollapp',
+  },
+  {
+    key: 'goldenBasar',
+    name: 'Golden Basar',
+    category: 'webApps',
+    technologies: ['Angular', 'TypeScript', 'Firebase'],
+    liveUrl: 'https://golden-basar.denis-bode.de',
   },
 ];

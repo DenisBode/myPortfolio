@@ -138,6 +138,12 @@
     padding-top: 0.5rem;
   }
 
+  &__private {
+    align-self: center;
+    color: $color-surface-neutral;
+    font-size: $font-size-label;
+  }
+
   &__link {
     padding: 0.5rem 1.25rem;
     border: 1px solid $color-accent-green;

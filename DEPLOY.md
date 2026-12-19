@@ -112,6 +112,13 @@ und die versteckte Datei `.htaccess`. `LICENSE` darfst du mit hochladen, nötig 
 3 Zeichen und die Typ-Filter funktionieren, der Detail-Dialog zeigt alle Tabs, Impressum und Datenschutz im
 Ordner `legal` öffnen sich, und die Konsole zeigt keine Fehler.
 
+### Golden Basar (`golden-basar.denis-bode.de`)
+
+Hier läuft keine App. Die Subdomain leitet nur auf die echte Seite `golden-basar.de` weiter. Lade dafür die eine
+Datei `golden-basar/.htaccess` (liegt neben dem Ordner `portfolio`) in den Ordner `/golden-basar` bei Ionos.
+Danach muss `https://golden-basar.denis-bode.de` auf `https://golden-basar.de` springen. Die Karte im Portfolio
+hat bewusst keinen GitHub-Button, weil der Code nicht öffentlich ist.
+
 ## 6. Nach dem Hochladen prüfen
 
 - `http://denis-bode.de` und `http://www.denis-bode.de` leiten auf `https://denis-bode.de` weiter.

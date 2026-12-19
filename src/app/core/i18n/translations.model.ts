@@ -44,7 +44,7 @@ export interface SkillsTexts {
 }
 
 /** Keys of the projects shown in the portfolio section. */
-export type ProjectKey = 'join' | 'elPolloLoco' | 'pokedex' | 'pollApp';
+export type ProjectKey = 'join' | 'elPolloLoco' | 'pokedex' | 'pollApp' | 'goldenBasar';
 
 /** Topics the projects are grouped by. */
 export type ProjectCategory = 'games' | 'webApps';
@@ -60,6 +60,7 @@ export interface PortfolioTexts {
   filters: Record<ProjectFilter, string>;
   liveLabel: string;
   githubLabel: string;
+  privateCodeNote: string;
   descriptions: Record<ProjectKey, string>;
 }
 

@@ -42,15 +42,19 @@
               >
                 {{ texts().portfolio.liveLabel }}
               </a>
-              <a
-                class="portfolio__link"
-                [href]="project.githubUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                [attr.aria-label]="texts().portfolio.githubLabel + ': ' + project.name"
-              >
-                {{ texts().portfolio.githubLabel }}
-              </a>
+              @if (project.githubUrl) {
+                <a
+                  class="portfolio__link"
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [attr.aria-label]="texts().portfolio.githubLabel + ': ' + project.name"
+                >
+                  {{ texts().portfolio.githubLabel }}
+                </a>
+              } @else {
+                <span class="portfolio__private">{{ texts().portfolio.privateCodeNote }}</span>
+              }
             </div>
           </div>
         </li>

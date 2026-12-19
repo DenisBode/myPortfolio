@@ -46,7 +46,9 @@ export const DE: Translations = {
     filters: { all: 'Alle', games: 'Spiele', webApps: 'Web-Apps' },
     liveLabel: 'Live-Demo',
     githubLabel: 'GitHub',
+    privateCodeNote: 'Code nicht öffentlich',
     descriptions: {
+      goldenBasar: 'Eigenentwicklung: Web-App mit Angular und Firebase.',
       join: 'Teamprojekt: Aufgabenverwaltung im Kanban-Stil mit Subtasks, Kontakten und Drag and Drop. Mein Anteil: Firebase-Anbindung, Login und Kontakte.',
       elPolloLoco: 'Jump-and-Run im Browser: Pepe holt seine Hacienda von den verrückten Hühnern zurück. Er sammelt Münzen und Flaschen und besiegt am Ende den Endboss. In drei Sprachen spielbar.',
       pokedex: 'Pokédex mit Live-Daten aus der PokéAPI: Namenssuche, kombinierbare Typ-Filter und eine Detailansicht mit Werten, Attacken und Entwicklungen.',
