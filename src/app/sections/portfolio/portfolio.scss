@@ -58,7 +58,8 @@ $transition: 100ms ease-in-out;
     list-style: none;
   }
 
-  // Text on the left (right-aligned), laptop on the right.
+  // Even rows: text on the left (right-aligned), laptop on the right.
+  // Odd rows (desktop only): laptop on the left, text on the right (left-aligned).
   &__card {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -68,6 +69,27 @@ $transition: 100ms ease-in-out;
     @include mobile {
       grid-template-columns: 1fr;
       gap: 1.5rem;
+    }
+
+    @media (min-width: #{$breakpoint-mobile + 1}) {
+      &:nth-child(odd) {
+        .portfolio__preview {
+          grid-column: 1;
+          grid-row: 1;
+          justify-self: end;
+        }
+
+        .portfolio__body {
+          grid-column: 2;
+          grid-row: 1;
+          justify-self: start;
+          text-align: left;
+        }
+
+        .portfolio__links {
+          justify-content: flex-start;
+        }
+      }
     }
   }
 
