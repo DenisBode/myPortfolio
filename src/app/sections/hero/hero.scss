@@ -3,7 +3,7 @@
 
 // Values measured roughly in Figma, to be checked in the inspector
 $transition: 100ms ease-in-out;
-$portrait-width: 31rem;
+$portrait-width: 34rem;
 $glow-blur: 5rem;
 $font-size-m-role: 1.5rem; // 24px, estimated
 $font-size-m-greeting: 1.5rem; // 24px, estimated
@@ -213,7 +213,7 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     width: 50vw;
     height: 2px;
     margin-left: -50vw;
-    background-color: var(--color-accent-violet);
+    background-color: var(--color-accent-green);
 
     @include mobile {
       display: none;

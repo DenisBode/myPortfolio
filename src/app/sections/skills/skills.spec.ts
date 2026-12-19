@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TranslationService } from '../../core/services/translation.service';
 import { Skills } from './skills';
 
@@ -6,7 +7,7 @@ describe('Skills', () => {
   let element: HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [Skills] }).compileComponents();
+    await TestBed.configureTestingModule({ imports: [Skills], providers: [provideRouter([])] }).compileComponents();
     TestBed.inject(TranslationService).setLanguage('en');
     const fixture = TestBed.createComponent(Skills);
     await fixture.whenStable();
@@ -25,5 +26,10 @@ describe('Skills', () => {
     const items = element.querySelectorAll('.skills__item');
     expect(items.length).toBe(14);
     expect(element.querySelectorAll('.skills__icon').length).toBe(14);
+  });
+
+  it('should offer a button that leads to the contact section', () => {
+    const button = element.querySelector('.skills__button');
+    expect(button?.textContent).toContain('Get in touch');
   });
 });

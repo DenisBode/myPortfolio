@@ -1,6 +1,9 @@
 <section class="skills" id="skills">
   <div class="skills__inner" appReveal>
-    <h2 class="skills__heading">{{ texts().skills.heading }}</h2>
+    <div class="skills__intro">
+      <h2 class="skills__heading">{{ texts().skills.heading }}</h2>
+      <p class="skills__text">{{ texts().skills.intro }}</p>
+    </div>
     <ul class="skills__list">
       @for (skill of skills; track skill.name) {
         <li class="skills__item">
@@ -9,5 +12,14 @@
         </li>
       }
     </ul>
+    <div class="skills__cta">
+      <h3 class="skills__cta-title">
+        {{ texts().skills.ctaBefore
+        }}<span class="skills__cta-highlight">{{ texts().skills.ctaHighlight }}</span
+        >{{ texts().skills.ctaAfter }}
+      </h3>
+      <p class="skills__text">{{ texts().skills.ctaText }}</p>
+      <a class="skills__button" routerLink="/" fragment="contact">{{ texts().skills.ctaButton }}</a>
+    </div>
   </div>
 </section>

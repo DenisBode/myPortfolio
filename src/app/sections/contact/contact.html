@@ -1,96 +1,125 @@
 <section class="contact" id="contact">
   <div class="contact__inner" appReveal>
     <h2 class="contact__heading">{{ texts().contact.heading }}</h2>
-    <p class="contact__intro">{{ texts().contact.intro }}</p>
-
-    <form class="contact__form" novalidate (submit)="onSubmit($event)">
-      <div class="contact__field">
-        <label class="contact__label" for="contact-name">{{ texts().contact.labels.name }}</label>
-        <input
-          class="contact__input"
-          id="contact-name"
-          name="name"
-          type="text"
-          autocomplete="name"
-          [class.contact__input--invalid]="errorText('name')"
-          [attr.aria-invalid]="errorText('name') ? 'true' : null"
-          aria-describedby="contact-name-error"
-          (input)="onInput('name', $event)"
-          (blur)="touch('name')"
-        />
-        <p class="contact__error" id="contact-name-error">{{ errorText('name') }}</p>
+    <div class="contact__body">
+      <div class="contact__info">
+        <h3 class="contact__question">{{ texts().contact.question }}</h3>
+        <p class="contact__intro">{{ texts().contact.intro }}</p>
+        <p class="contact__intro">
+          {{ texts().contact.needHelp }}
+          <a class="contact__action" routerLink="/" fragment="contact">{{
+            texts().contact.needHelpAction
+          }}</a>
+        </p>
       </div>
 
-      <div class="contact__field">
-        <label class="contact__label" for="contact-email">{{ texts().contact.labels.email }}</label>
-        <input
-          class="contact__input"
-          id="contact-email"
-          name="email"
-          type="text"
-          inputmode="email"
-          autocomplete="email"
-          [class.contact__input--invalid]="errorText('email')"
-          [attr.aria-invalid]="errorText('email') ? 'true' : null"
-          aria-describedby="contact-email-error"
-          (input)="onInput('email', $event)"
-          (blur)="touch('email')"
-        />
-        <p class="contact__error" id="contact-email-error">{{ errorText('email') }}</p>
-      </div>
-
-      <div class="contact__field">
-        <label class="contact__label" for="contact-message">{{ texts().contact.labels.message }}</label>
-        <textarea
-          class="contact__input contact__input--message"
-          id="contact-message"
-          name="message"
-          rows="5"
-          [class.contact__input--invalid]="errorText('message')"
-          [attr.aria-invalid]="errorText('message') ? 'true' : null"
-          aria-describedby="contact-message-error"
-          (input)="onInput('message', $event)"
-          (blur)="touch('message')"
-        ></textarea>
-        <p class="contact__error" id="contact-message-error">{{ errorText('message') }}</p>
-      </div>
-
-      <div class="contact__field">
-        <div class="contact__privacy">
+      <form class="contact__form" novalidate (submit)="onSubmit($event)">
+        <div class="contact__field">
+          <label class="contact__label" for="contact-name">{{ texts().contact.labels.name }}</label>
           <input
-            class="contact__checkbox"
-            id="contact-privacy"
-            name="privacy"
-            type="checkbox"
-            [attr.aria-invalid]="errorText('privacy') ? 'true' : null"
-            aria-describedby="contact-privacy-error"
-            (change)="onPrivacyChange($event)"
-            (blur)="touch('privacy')"
+            class="contact__input"
+            id="contact-name"
+            name="name"
+            [placeholder]="texts().contact.labels.name"
+            type="text"
+            autocomplete="name"
+            [class.contact__input--invalid]="errorText('name')"
+            [attr.aria-invalid]="errorText('name') ? 'true' : null"
+            aria-describedby="contact-name-error"
+            (input)="onInput('name', $event)"
+            (blur)="touch('name')"
           />
-          <label class="contact__privacy-label" for="contact-privacy">
-            {{ texts().contact.privacyBefore
-            }}<a class="contact__privacy-link" routerLink="/datenschutz" target="_blank">{{
-              texts().contact.privacyLink
-            }}</a
-            >{{ texts().contact.privacyAfter }}
-          </label>
+          <p class="contact__error" id="contact-name-error">{{ errorText('name') }}</p>
         </div>
-        <p class="contact__error" id="contact-privacy-error">{{ errorText('privacy') }}</p>
-      </div>
 
-      <input class="contact__trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="contact__field">
+          <label class="contact__label" for="contact-email">{{
+            texts().contact.labels.email
+          }}</label>
+          <input
+            class="contact__input"
+            id="contact-email"
+            name="email"
+            [placeholder]="texts().contact.labels.email"
+            type="text"
+            inputmode="email"
+            autocomplete="email"
+            [class.contact__input--invalid]="errorText('email')"
+            [attr.aria-invalid]="errorText('email') ? 'true' : null"
+            aria-describedby="contact-email-error"
+            (input)="onInput('email', $event)"
+            (blur)="touch('email')"
+          />
+          <p class="contact__error" id="contact-email-error">{{ errorText('email') }}</p>
+        </div>
 
-      <button class="contact__submit" type="submit" [disabled]="!isValid() || status() === 'sending'">
-        {{ texts().contact.submit }}
-      </button>
-      <p
-        class="contact__feedback"
-        role="status"
-        aria-live="polite"
-        [class.contact__feedback--error]="status() === 'error'"
-      >
-        {{ feedbackText() }}
-      </p>
-    </form>
+        <div class="contact__field">
+          <label class="contact__label" for="contact-message">{{
+            texts().contact.labels.message
+          }}</label>
+          <textarea
+            class="contact__input contact__input--message"
+            id="contact-message"
+            name="message"
+            [placeholder]="texts().contact.labels.message"
+            rows="5"
+            [class.contact__input--invalid]="errorText('message')"
+            [attr.aria-invalid]="errorText('message') ? 'true' : null"
+            aria-describedby="contact-message-error"
+            (input)="onInput('message', $event)"
+            (blur)="touch('message')"
+          ></textarea>
+          <p class="contact__error" id="contact-message-error">{{ errorText('message') }}</p>
+        </div>
+
+        <div class="contact__field">
+          <div class="contact__privacy">
+            <input
+              class="contact__checkbox"
+              id="contact-privacy"
+              name="privacy"
+              type="checkbox"
+              [attr.aria-invalid]="errorText('privacy') ? 'true' : null"
+              aria-describedby="contact-privacy-error"
+              (change)="onPrivacyChange($event)"
+              (blur)="touch('privacy')"
+            />
+            <label class="contact__privacy-label" for="contact-privacy">
+              {{ texts().contact.privacyBefore
+              }}<a class="contact__privacy-link" routerLink="/datenschutz" target="_blank">{{
+                texts().contact.privacyLink
+              }}</a
+              >{{ texts().contact.privacyAfter }}
+            </label>
+          </div>
+          <p class="contact__error" id="contact-privacy-error">{{ errorText('privacy') }}</p>
+        </div>
+
+        <input
+          class="contact__trap"
+          name="website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
+        <button
+          class="contact__submit"
+          type="submit"
+          [disabled]="!isValid() || status() === 'sending'"
+        >
+          {{ texts().contact.submit }}
+        </button>
+        <p
+          class="contact__feedback"
+          role="status"
+          aria-live="polite"
+          [class.contact__feedback--error]="status() === 'error'"
+        >
+          {{ feedbackText() }}
+        </p>
+      </form>
+    </div>
   </div>
 </section>

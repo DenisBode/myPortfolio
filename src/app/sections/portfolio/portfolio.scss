@@ -31,6 +31,13 @@ $transition: 100ms ease-in-out;
     }
   }
 
+  &__subtitle {
+    max-width: 36rem;
+    margin: 1.5rem auto 0;
+    font-size: $font-size-body;
+    text-align: center;
+  }
+
   &__filters {
     display: flex;
     flex-wrap: wrap;

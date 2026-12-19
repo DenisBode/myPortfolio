@@ -38,9 +38,18 @@ export const EN: Translations = {
   },
   skills: {
     heading: 'Skills',
+    intro:
+      'I work on projects with frontend technologies such as HTML, CSS, JavaScript and TypeScript. I am open to learning new things and adapting to new technologies.',
+    ctaBefore: 'Looking for ',
+    ctaHighlight: 'another skill',
+    ctaAfter: '?',
+    ctaText: 'I enjoy learning new technologies and frameworks.',
+    ctaButton: 'Get in touch',
   },
   portfolio: {
     heading: 'Portfolio',
+    subtitle:
+      'A selection of my work. Try out the projects and see my skills in action.',
     filterLabel: 'Filter projects',
     previewAlt: 'Preview of',
     filters: { all: 'All', games: 'Games', webApps: 'Web apps' },
@@ -69,9 +78,12 @@ export const EN: Translations = {
   },
   contact: {
     heading: 'Contact',
+    question: 'Got a problem to solve?',
+    needHelp: 'Need a frontend developer?',
+    needHelpAction: 'Contact me!',
     intro:
       'Have a project, a question, or just want to get in touch? Send me a message and I will get back to you.',
-    labels: { name: 'Name', email: 'E-mail', message: 'Message' },
+    labels: { name: 'Your name', email: 'Your e-mail', message: 'Your message' },
     privacyBefore: "I've read the ",
     privacyLink: 'privacy policy',
     privacyAfter: ' and agree to the processing of my data.',
@@ -96,5 +108,6 @@ export const EN: Translations = {
     legalNavigation: 'Legal',
     legalNotice: 'Legal notice',
     privacy: 'Privacy policy',
+    scrollToTop: 'Back to top',
   },
 };

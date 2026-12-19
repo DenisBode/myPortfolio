@@ -41,6 +41,12 @@ export interface AboutMeTexts {
 /** Texts used by the skills section. */
 export interface SkillsTexts {
   heading: string;
+  intro: string;
+  ctaBefore: string;
+  ctaHighlight: string;
+  ctaAfter: string;
+  ctaText: string;
+  ctaButton: string;
 }
 
 /** Keys of the projects shown in the portfolio section. */
@@ -55,6 +61,7 @@ export type ProjectFilter = 'all' | ProjectCategory;
 /** Texts used by the portfolio section. */
 export interface PortfolioTexts {
   heading: string;
+  subtitle: string;
   filterLabel: string;
   previewAlt: string;
   filters: Record<ProjectFilter, string>;
@@ -100,7 +107,10 @@ export type ContactErrorKey =
 /** Texts used by the contact section. */
 export interface ContactTexts {
   heading: string;
+  question: string;
   intro: string;
+  needHelp: string;
+  needHelpAction: string;
   labels: Record<Exclude<ContactField, 'privacy'>, string>;
   privacyBefore: string;
   privacyLink: string;
@@ -115,6 +125,7 @@ export interface FooterTexts {
   legalNavigation: string;
   legalNotice: string;
   privacy: string;
+  scrollToTop: string;
 }
 
 /** All translatable texts of the portfolio. */

@@ -29,18 +29,41 @@ $transition: 100ms ease-in-out;
     }
   }
 
+  // Desktop: text on the left, form on the right.
+  &__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 3rem 5rem;
+    margin-top: 3rem;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  &__question {
+    margin: 0;
+    font-size: $font-size-t5;
+    font-weight: $font-weight-bold;
+  }
+
   &__intro {
-    max-width: 36rem;
-    margin: 2rem 0 0;
+    max-width: 28rem;
+    margin: 1.5rem 0 0;
     font-size: $font-size-body;
+  }
+
+  &__action {
+    color: $color-text;
+    font-weight: $font-weight-bold;
   }
 
   &__form {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    max-width: 36rem;
-    margin-top: 2.5rem;
   }
 
   &__field {
@@ -49,8 +72,15 @@ $transition: 100ms ease-in-out;
     gap: 0.5rem;
   }
 
+  // The placeholder shows the label, the label itself is only read out by screen readers.
   &__label {
-    font-size: $font-size-body;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   &__input {

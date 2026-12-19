@@ -1,4 +1,14 @@
 <footer class="footer">
+  <div class="footer__top">
+    <a
+      class="footer__top-link"
+      routerLink="/"
+      fragment="hero"
+      [attr.aria-label]="texts().footer.scrollToTop"
+    >
+      &#8593;
+    </a>
+  </div>
   <div class="footer__inner">
     <a class="footer__logo" routerLink="/" fragment="hero" [attr.aria-label]="name">
       <app-logo />

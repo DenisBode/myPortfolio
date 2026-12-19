@@ -1,6 +1,7 @@
 <section class="portfolio" id="portfolio">
   <div class="portfolio__inner" appReveal>
     <h2 class="portfolio__heading">{{ texts().portfolio.heading }}</h2>
+    <p class="portfolio__subtitle">{{ texts().portfolio.subtitle }}</p>
     <div class="portfolio__filters" role="group" [attr.aria-label]="texts().portfolio.filterLabel">
       @for (filter of filters; track filter) {
         <button
