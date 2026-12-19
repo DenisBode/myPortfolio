@@ -168,16 +168,13 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     gap: 1.25rem;
   }
 
+  // Runs from the socials to the left screen edge, also on wide screens.
   &__line {
-    width: $page-padding-inline;
+    flex-shrink: 0;
+    width: 50vw;
     height: 2px;
-    margin-left: -$page-padding-inline;
+    margin-left: -50vw;
     background-color: var(--color-accent-violet);
-
-    @include mobile {
-      width: $page-padding-inline-mobile;
-      margin-left: -$page-padding-inline-mobile;
-    }
   }
 
   &__socials {
