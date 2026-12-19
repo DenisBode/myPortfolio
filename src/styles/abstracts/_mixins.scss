@@ -5,3 +5,32 @@
     @content;
   }
 }
+
+// Centered section heading with violet lines running from it to the page edge.
+// $before / $after: length of the line left / right of the heading (0 = none).
+@mixin section-heading($before: 0, $after: 0) {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+  text-align: center;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 4px;
+    background-color: $color-accent-violet;
+    transform: translateY(-50%);
+  }
+
+  &::before {
+    right: calc(100% + 2rem);
+    width: $before;
+  }
+
+  &::after {
+    left: calc(100% + 2rem);
+    width: $after;
+  }
+}

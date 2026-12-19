@@ -4,6 +4,7 @@
 $transition: 100ms ease-in-out;
 
 .contact {
+  overflow-x: clip;
   scroll-margin-top: $header-height;
 
   &__inner {
@@ -18,7 +19,7 @@ $transition: 100ms ease-in-out;
   }
 
   &__heading {
-    margin: 0;
+    @include section-heading($before: 50vw);
   }
 
   &__intro {

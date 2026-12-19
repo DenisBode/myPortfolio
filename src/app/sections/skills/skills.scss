@@ -21,6 +21,7 @@
 }
 
 .skills {
+  overflow-x: clip;
   scroll-margin-top: $header-height;
 
   &__inner {
@@ -35,7 +36,7 @@
   }
 
   &__heading {
-    margin: 0;
+    @include section-heading($after: 50vw);
   }
 
   &__list {

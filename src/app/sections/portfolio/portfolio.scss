@@ -4,6 +4,7 @@
 $transition: 100ms ease-in-out;
 
 .portfolio {
+  overflow-x: clip;
   scroll-margin-top: $header-height;
 
   &__inner {
@@ -18,7 +19,7 @@ $transition: 100ms ease-in-out;
   }
 
   &__heading {
-    margin: 0;
+    @include section-heading($before: 6.5rem, $after: 50vw);
   }
 
   &__filters {
