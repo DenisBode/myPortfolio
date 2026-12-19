@@ -1,4 +1,4 @@
-# Veröffentlichung bei Ionos
+﻿# Veröffentlichung bei Ionos
 
 Anleitung, um das Portfolio auf `denis-bode.de` zu veröffentlichen.
 
@@ -48,7 +48,7 @@ Für jedes Projekt eine Subdomain anlegen und auf einen eigenen Ordner zeigen la
 | Projekt | Subdomain |
 | --- | --- |
 | Join | `join.denis-bode.de` |
-| El Pollo Loco | `el-pollo-loco.denis-bode.de` |
+| El Pollo Loco | `elpolloloco.denis-bode.de` |
 | Pokédex | `pokedex.denis-bode.de` |
 | PollApp | `pollapp.denis-bode.de` |
 
@@ -82,7 +82,7 @@ liegt eine `.htaccess` (HTTPS, Header, Cache), die mit hochgeladen wird.
 **Danach prüfen:** Die Seite lädt über `https://join.denis-bode.de`, das Board zeigt Aufgaben,
 Kontakte lassen sich anlegen, der Gast-Zugang funktioniert, und die Konsole zeigt keine Fehler.
 
-### El Pollo Loco (`el-pollo-loco.denis-bode.de`)
+### El Pollo Loco (`elpolloloco.denis-bode.de`)
 
 Das Spiel besteht aus fertigen Dateien und braucht keinen Build. Der Ordner `11 El pollo Loco/upload` ist der
 Stand zum Hochladen. Ich habe ihn mit dem Quellordner `El pollo loco` verglichen: Er ist identisch, nur ohne
@@ -94,7 +94,7 @@ Datei `.htaccess`. Das sind etwa 6,5 MB.
 
 **Nicht hochladen:** den Quellordner `El pollo loco` mit `.git`, `docs`, `models`, `jsdoc-theme`, `.vscode`.
 
-**Danach prüfen:** Der Startbildschirm lädt über `https://el-pollo-loco.denis-bode.de`, Start, Pause und
+**Danach prüfen:** Der Startbildschirm lädt über `https://elpolloloco.denis-bode.de`, Start, Pause und
 Sprachwechsel funktionieren, Sound geht (bei Chrome erst nach einem Klick), Info und Story öffnen sich,
 die Konsole zeigt keine Fehler und das Spiel lässt sich bis zum Sieg oder Game Over durchspielen.
 

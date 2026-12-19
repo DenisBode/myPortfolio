@@ -29,7 +29,7 @@ export const PROJECTS: Project[] = [
     category: 'games',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Canvas'],
     image: 'assets/img/el-pollo-loco.webp',
-    liveUrl: 'https://el-pollo-loco.denis-bode.de',
+    liveUrl: 'https://elpolloloco.denis-bode.de',
     githubUrl: 'https://github.com/DenisBode/El-pollo-loco',
   },
   {
