@@ -34,6 +34,13 @@
     line-height: 1.5;
   }
 
+  &__list {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+    font-size: $font-size-body;
+    line-height: 1.5;
+  }
+
   &__link {
     color: $color-accent-green;
   }
