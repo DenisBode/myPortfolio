@@ -18,9 +18,19 @@ describe('Testimonials', () => {
     expect(element.querySelector('h2')?.textContent).toContain('Testimonials');
   });
 
-  it('should show a card with a quote for every recommendation', () => {
-    expect(element.querySelectorAll('.testimonials__card').length).toBe(4);
-    expect(element.querySelectorAll('blockquote').length).toBe(4);
+  it('should show only one recommendation at a time', () => {
+    expect(element.querySelectorAll('.testimonials__card').length).toBe(1);
+  });
+
+  it('should switch with the arrows and wrap around', async () => {
+    const [previous, next] = Array.from(element.querySelectorAll<HTMLButtonElement>('button'));
+    next.click();
+    await fixture.whenStable();
+    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 4');
+    previous.click();
+    previous.click();
+    await fixture.whenStable();
+    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('4 / 4');
   });
 
   it('should show author and role below the quote', () => {

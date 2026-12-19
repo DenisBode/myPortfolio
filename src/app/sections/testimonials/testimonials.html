@@ -1,22 +1,37 @@
 <section class="testimonials" id="testimonials" [attr.aria-label]="texts().testimonials.heading">
   <div class="testimonials__inner" appReveal>
     <h2 class="testimonials__heading">{{ texts().testimonials.heading }}</h2>
-    <ul class="testimonials__list">
-      @for (testimonial of testimonials; track testimonial.key) {
-        <li class="testimonials__item">
-          <figure class="testimonials__card">
-            <blockquote class="testimonials__quote">
-              {{ texts().testimonials.items[testimonial.key].quote }}
-            </blockquote>
-            <figcaption class="testimonials__author">
-              <span class="testimonials__line" aria-hidden="true"></span>
-              {{ texts().testimonials.items[testimonial.key].author }} -
-              {{ texts().testimonials.items[testimonial.key].role }}
-            </figcaption>
-          </figure>
-          <span class="testimonials__avatar" aria-hidden="true">{{ testimonial.initials }}</span>
-        </li>
-      }
-    </ul>
+    <div class="testimonials__item" aria-live="polite">
+      <figure class="testimonials__card">
+        <blockquote class="testimonials__quote">
+          {{ texts().testimonials.items[current().key].quote }}
+        </blockquote>
+        <figcaption class="testimonials__author">
+          <span class="testimonials__line" aria-hidden="true"></span>
+          {{ texts().testimonials.items[current().key].author }} -
+          {{ texts().testimonials.items[current().key].role }}
+        </figcaption>
+      </figure>
+      <span class="testimonials__avatar" aria-hidden="true">{{ current().initials }}</span>
+    </div>
+    <div class="testimonials__controls">
+      <button
+        class="testimonials__arrow"
+        type="button"
+        [attr.aria-label]="texts().testimonials.previous"
+        (click)="previous()"
+      >
+        &#8592;
+      </button>
+      <span class="testimonials__counter">{{ index() + 1 }} / {{ testimonials.length }}</span>
+      <button
+        class="testimonials__arrow"
+        type="button"
+        [attr.aria-label]="texts().testimonials.next"
+        (click)="next()"
+      >
+        &#8594;
+      </button>
+    </div>
   </div>
 </section>

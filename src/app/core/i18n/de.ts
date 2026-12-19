@@ -57,6 +57,8 @@ export const DE: Translations = {
   },
   testimonials: {
     heading: 'Empfehlungen',
+    previous: 'Vorherige Empfehlung',
+    next: 'Nächste Empfehlung',
     items: {
       first: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
       second: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },

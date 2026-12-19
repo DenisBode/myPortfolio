@@ -77,6 +77,8 @@ export interface TestimonialText {
 /** Texts used by the testimonials section. */
 export interface TestimonialsTexts {
   heading: string;
+  previous: string;
+  next: string;
   items: Record<TestimonialKey, TestimonialText>;
 }
 

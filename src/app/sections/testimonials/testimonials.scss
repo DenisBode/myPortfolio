@@ -6,7 +6,7 @@
     box-sizing: border-box;
     max-width: $content-max-width;
     margin-inline: auto;
-    padding: 5rem $page-padding-inline;
+    padding: 6rem $page-padding-inline 5rem;
 
     @include mobile {
       padding: 3rem $page-padding-inline-mobile;
@@ -24,17 +24,41 @@
     white-space: nowrap;
   }
 
-  &__list {
+  &__controls {
     display: flex;
-    flex-direction: column;
-    gap: 4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
 
-    @include mobile {
-      gap: 3rem;
+  &__arrow {
+    width: 3rem;
+    height: 3rem;
+    border: unset;
+    border-radius: 50%;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px $color-accent-green;
+    color: $color-text;
+    font: inherit;
+    font-size: $font-size-subtitles;
+    cursor: pointer;
+    transition:
+      background-color 100ms ease-in-out,
+      color 100ms ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $color-accent-green;
+      color: $color-bg;
     }
+  }
+
+  &__counter {
+    min-width: 3.5rem;
+    color: $color-surface-neutral;
+    font-size: $font-size-label;
+    text-align: center;
   }
 
   &__item {

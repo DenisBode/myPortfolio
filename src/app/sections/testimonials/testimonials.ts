@@ -1,9 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { TESTIMONIALS } from '../../core/data/testimonials';
 import { Reveal } from '../../core/directives/reveal';
 import { TranslationService } from '../../core/services/translation.service';
 
-/** Section with recommendations of people the author worked with. */
+/** Section with recommendations, shown one at a time with arrows to switch. */
 @Component({
   selector: 'app-testimonials',
   imports: [Reveal],
@@ -13,4 +13,21 @@ import { TranslationService } from '../../core/services/translation.service';
 export class Testimonials {
   protected readonly texts = inject(TranslationService).texts;
   protected readonly testimonials = TESTIMONIALS;
+  protected readonly index = signal(0);
+  protected readonly current = computed(() => this.testimonials[this.index()]);
+
+  /** Shows the previous recommendation, wrapping around to the last one. */
+  protected previous(): void {
+    this.move(-1);
+  }
+
+  /** Shows the next recommendation, wrapping around to the first one. */
+  protected next(): void {
+    this.move(1);
+  }
+
+  private move(step: number): void {
+    const count = this.testimonials.length;
+    this.index.update((index) => (index + step + count) % count);
+  }
 }
