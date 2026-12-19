@@ -56,6 +56,7 @@ export const PROJECTS: Project[] = [
     name: 'Golden Basar',
     category: 'webApps',
     technologies: ['Angular', 'TypeScript', 'Firebase'],
+    image: 'assets/img/golden-basar.webp',
     liveUrl: 'https://golden-basar.denis-bode.de',
   },
 ];
