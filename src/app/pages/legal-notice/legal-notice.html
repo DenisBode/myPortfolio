@@ -1,19 +1,20 @@
-<!-- TODO: Anschrift und Telefonnummer eintragen, bevor die Seite online geht. -->
 <article class="legal">
   <h1 class="legal__title">Impressum</h1>
 
   <h2 class="legal__heading">Angaben gemäß § 5 DDG</h2>
   <p class="legal__text">
     {{ profile.name }}<br />
-    [Straße und Hausnummer]<br />
-    [Postleitzahl und Ort]
+    {{ profile.street }}<br />
+    {{ profile.postalCodeAndCity }}
   </p>
 
   <h2 class="legal__heading">Kontakt</h2>
   <p class="legal__text">
-    E-Mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a><br />
-    Telefon: [Telefonnummer]
+    E-Mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
   </p>
+
+  <h2 class="legal__heading">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p class="legal__text">{{ profile.name }}, Anschrift wie oben</p>
 
   <h2 class="legal__heading">Haftung für Inhalte</h2>
   <p class="legal__text">

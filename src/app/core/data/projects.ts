@@ -6,8 +6,8 @@ export interface Project {
   name: string;
   category: ProjectCategory;
   technologies: string[];
-  /** Preview image, projects without one show a colored placeholder. */
-  image?: string;
+  /** Laptop picture with a screenshot of the project on its screen. */
+  image: string;
   liveUrl: string;
   /** Missing for projects whose code is not public, the card then shows a note instead of the button. */
   githubUrl?: string;

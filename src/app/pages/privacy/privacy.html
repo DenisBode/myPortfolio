@@ -5,7 +5,7 @@
   <h2 class="legal__heading">Verantwortlicher</h2>
   <p class="legal__text">
     {{ profile.name }}<br />
-    [Straße und Hausnummer], [Postleitzahl und Ort]<br />
+    {{ profile.street }}, {{ profile.postalCodeAndCity }}<br />
     E-Mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
   </p>
 

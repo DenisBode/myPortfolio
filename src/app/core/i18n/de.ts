@@ -44,7 +44,7 @@ export const DE: Translations = {
     filterLabel: 'Projekte filtern',
     previewAlt: 'Vorschau von',
     filters: { all: 'Alle', games: 'Spiele', webApps: 'Web-Apps' },
-    liveLabel: 'Live-Demo',
+    liveLabel: 'Live-Test',
     githubLabel: 'GitHub',
     privateCodeNote: 'Code nicht öffentlich',
     descriptions: {
