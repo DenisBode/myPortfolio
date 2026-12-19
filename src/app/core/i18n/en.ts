@@ -26,7 +26,7 @@ export const EN: Translations = {
   aboutMe: {
     heading: 'About me',
     intro:
-      "I'm Denis Bode, a frontend developer with practical experience from operations, projects and IT. I started out as a car mechanic, and projects, IT and information security followed later. I'm passionate about digital projects, logistics, process optimization and automation. With Angular and TypeScript, I build applications that make everyday workflows easier.",
+      "I'm Denis Bode, a frontend developer with hands-on experience in operations, projects and IT. I started out as a car mechanic, and projects, IT and information security followed later. I'm passionate about digital projects, logistics, process optimization and automation. With Angular and TypeScript, I build applications that make everyday workflows easier.",
     points: {
       location:
         "I live near Ulm, Germany. Relocating is not an option for me, but I'm very happy to work remotely.",
@@ -48,9 +48,9 @@ export const EN: Translations = {
     githubLabel: 'GitHub',
     privateCodeNote: 'Code is not public',
     descriptions: {
-      goldenBasar: 'Own development: web app built with Angular and Firebase.',
+      goldenBasar: 'Self-developed web app built with Angular and Firebase.',
       join: 'Team project: Kanban-style task manager with subtasks, contacts and drag and drop. My part: Firebase connection, login and contacts.',
-      elPolloLoco: 'Jump-and-run game in the browser: Pepe takes his hacienda back from the crazy chickens. He collects coins and bottles and faces the giant boss at the end. Playable in three languages.',
+      elPolloLoco: 'Jump-and-run game in the browser: Pepe takes his hacienda back from the crazy chickens. He collects coins and bottles and defeats the final boss at the end. Playable in three languages.',
       pokedex: 'Pokédex with live data from the PokéAPI: name search, combinable type filters and a detail view with stats, moves and evolutions.',
       pollApp: 'Create, share and evaluate polls. The data is stored in Supabase.',
     },
@@ -83,7 +83,7 @@ export const EN: Translations = {
       emailInvalid: 'Please enter a valid e-mail address.',
       messageRequired: 'Please write a message.',
       messageShort: 'The message needs at least 10 characters.',
-      privacyRequired: 'Please accept the privacy policy.',
+      privacyRequired: 'Please agree to the privacy policy.',
     },
     status: {
       sending: 'Sending your message …',
