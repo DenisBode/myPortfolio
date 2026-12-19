@@ -48,7 +48,7 @@ export const DE: Translations = {
     githubLabel: 'GitHub',
     descriptions: {
       join: 'Teamprojekt: Aufgabenverwaltung im Kanban-Stil mit Subtasks, Kontakten und Drag and Drop. Mein Anteil: Firebase-Anbindung, Login und Kontakte.',
-      elPolloLoco: 'Jump-and-Run-Spiel im Browser. Hilf dem Huhn-Jäger, Flaschen zu sammeln und den Endboss zu besiegen.',
+      elPolloLoco: 'Jump-and-Run im Browser: Pepe holt seine Hacienda von den verrückten Hühnern zurück. Er sammelt Münzen und Flaschen und besiegt am Ende den Endboss. In drei Sprachen spielbar.',
       pokedex: 'Pokémon-Datenbank mit Suche und Detailansicht, die ihre Daten live aus der PokéAPI lädt.',
       pollApp: 'Umfragen erstellen, teilen und auswerten. Die Daten liegen in Supabase.',
     },

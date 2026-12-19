@@ -27,9 +27,10 @@ export const PROJECTS: Project[] = [
     key: 'elPolloLoco',
     name: 'El Pollo Loco',
     category: 'games',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Canvas'],
+    image: 'assets/img/el-pollo-loco.webp',
     liveUrl: 'https://el-pollo-loco.denis-bode.de',
-    githubUrl: 'https://github.com/DenisBode/el-pollo-loco',
+    githubUrl: 'https://github.com/DenisBode/El-pollo-loco',
   },
   {
     key: 'pokedex',
