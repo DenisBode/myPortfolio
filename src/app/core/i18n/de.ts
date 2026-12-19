@@ -55,6 +55,15 @@ export const DE: Translations = {
       pollApp: 'Umfragen erstellen, teilen und auswerten. Die Daten liegen in Supabase.',
     },
   },
+  testimonials: {
+    heading: 'Empfehlungen',
+    items: {
+      first: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
+      second: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
+      third: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
+      fourth: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
+    },
+  },
   contact: {
     heading: 'Kontakt',
     intro:

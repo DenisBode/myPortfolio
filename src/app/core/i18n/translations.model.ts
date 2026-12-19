@@ -64,7 +64,24 @@ export interface PortfolioTexts {
   descriptions: Record<ProjectKey, string>;
 }
 
+/** Keys of the recommendations shown in the testimonials section. */
+export type TestimonialKey = 'first' | 'second' | 'third' | 'fourth';
+
+/** One recommendation: the quote, who said it and in which role. */
+export interface TestimonialText {
+  quote: string;
+  author: string;
+  role: string;
+}
+
+/** Texts used by the testimonials section. */
+export interface TestimonialsTexts {
+  heading: string;
+  items: Record<TestimonialKey, TestimonialText>;
+}
+
 /** Fields of the contact form. */
+
 export type ContactField = 'name' | 'email' | 'message' | 'privacy';
 
 /** Keys of the validation errors of the contact form. */
@@ -104,6 +121,7 @@ export interface Translations {
   aboutMe: AboutMeTexts;
   skills: SkillsTexts;
   portfolio: PortfolioTexts;
+  testimonials: TestimonialsTexts;
   contact: ContactTexts;
   footer: FooterTexts;
 }

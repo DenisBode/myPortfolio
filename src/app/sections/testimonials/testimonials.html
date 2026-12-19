@@ -1,0 +1,22 @@
+<section class="testimonials" id="testimonials" [attr.aria-label]="texts().testimonials.heading">
+  <div class="testimonials__inner" appReveal>
+    <h2 class="testimonials__heading">{{ texts().testimonials.heading }}</h2>
+    <ul class="testimonials__list">
+      @for (testimonial of testimonials; track testimonial.key) {
+        <li class="testimonials__item">
+          <figure class="testimonials__card">
+            <blockquote class="testimonials__quote">
+              {{ texts().testimonials.items[testimonial.key].quote }}
+            </blockquote>
+            <figcaption class="testimonials__author">
+              <span class="testimonials__line" aria-hidden="true"></span>
+              {{ texts().testimonials.items[testimonial.key].author }} -
+              {{ texts().testimonials.items[testimonial.key].role }}
+            </figcaption>
+          </figure>
+          <span class="testimonials__avatar" aria-hidden="true">{{ testimonial.initials }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

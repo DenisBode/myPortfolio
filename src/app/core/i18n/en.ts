@@ -55,6 +55,15 @@ export const EN: Translations = {
       pollApp: 'Create, share and evaluate polls. The data is stored in Supabase.',
     },
   },
+  testimonials: {
+    heading: 'Testimonials',
+    items: {
+      first: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },
+      second: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },
+      third: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },
+      fourth: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },
+    },
+  },
   contact: {
     heading: 'Contact',
     intro:
