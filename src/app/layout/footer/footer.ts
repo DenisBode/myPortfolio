@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { PROFILE } from '../../core/data/profile';
 import { SocialLinkKey } from '../../core/i18n/translations.model';
 import { TranslationService } from '../../core/services/translation.service';
+import { Logo } from '../logo/logo';
 
 /** An external profile link shown in the footer. */
 interface FooterSocial {
@@ -14,7 +15,7 @@ interface FooterSocial {
 /** Page footer with copyright, social profiles and the legal links. */
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink],
+  imports: [RouterLink, Logo],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })

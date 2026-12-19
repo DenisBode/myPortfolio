@@ -25,14 +25,7 @@ $transition: 100ms ease-in-out;
   }
 
   &__logo {
-    color: var(--color-text);
-    font-size: $font-size-t5;
-    font-weight: $font-weight-bold;
     text-decoration: none;
-  }
-
-  &__logo-accent {
-    color: var(--color-accent-green);
   }
 
   &__copyright {

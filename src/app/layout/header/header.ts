@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Language, NavigationLinkKey } from '../../core/i18n/translations.model';
 import { TranslationService } from '../../core/services/translation.service';
+import { Logo } from '../logo/logo';
 
 /** A link of the main navigation that scrolls to a section. */
 interface NavigationLink {
@@ -12,7 +13,7 @@ interface NavigationLink {
 /** Page header with logo, main navigation and language switch. */
 @Component({
   selector: 'app-header',
-  imports: [RouterLink],
+  imports: [RouterLink, Logo],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   host: { '(document:keydown.escape)': 'closeMenu()' },
