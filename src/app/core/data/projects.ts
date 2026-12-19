@@ -37,8 +37,9 @@ export const PROJECTS: Project[] = [
     name: 'Pokédex',
     category: 'webApps',
     technologies: ['HTML', 'CSS', 'JavaScript', 'REST-API'],
+    image: 'assets/img/pokedex.webp',
     liveUrl: 'https://pokedex.denis-bode.de',
-    githubUrl: 'https://github.com/DenisBode/pokedex',
+    githubUrl: 'https://github.com/DenisBode/Pokedex',
   },
   {
     key: 'pollApp',

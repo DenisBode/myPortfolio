@@ -49,7 +49,7 @@ export const DE: Translations = {
     descriptions: {
       join: 'Teamprojekt: Aufgabenverwaltung im Kanban-Stil mit Subtasks, Kontakten und Drag and Drop. Mein Anteil: Firebase-Anbindung, Login und Kontakte.',
       elPolloLoco: 'Jump-and-Run im Browser: Pepe holt seine Hacienda von den verrückten Hühnern zurück. Er sammelt Münzen und Flaschen und besiegt am Ende den Endboss. In drei Sprachen spielbar.',
-      pokedex: 'Pokémon-Datenbank mit Suche und Detailansicht, die ihre Daten live aus der PokéAPI lädt.',
+      pokedex: 'Pokédex mit Live-Daten aus der PokéAPI: Namenssuche, kombinierbare Typ-Filter und eine Detailansicht mit Werten, Attacken und Entwicklungen.',
       pollApp: 'Umfragen erstellen, teilen und auswerten. Die Daten liegen in Supabase.',
     },
   },
