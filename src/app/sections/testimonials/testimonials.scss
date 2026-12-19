@@ -56,11 +56,41 @@
     }
   }
 
+  // Dots replace the counter on small screens.
+  &__dots {
+    display: none;
+    gap: 0.75rem;
+
+    @include mobile {
+      display: flex;
+    }
+  }
+
+  &__dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    padding: 0;
+    border: unset;
+    border-radius: 50%;
+    background-color: $color-border-muted;
+    cursor: pointer;
+    transition: background-color 100ms ease-in-out;
+
+    &:hover,
+    &[aria-current='true'] {
+      background-color: $color-accent-green;
+    }
+  }
+
   &__counter {
     min-width: 3.5rem;
     color: $color-surface-neutral;
     font-size: $font-size-label;
     text-align: center;
+
+    @include mobile {
+      display: none;
+    }
   }
 
   &__item {
@@ -70,6 +100,8 @@
 
     @include mobile {
       flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 0;
     }
   }
 
@@ -93,11 +125,15 @@
       font-size: 6rem;
       font-weight: $font-weight-bold;
       line-height: 1;
+
+      @include mobile {
+        display: none;
+      }
     }
 
     @include mobile {
       width: 100%;
-      padding: 2rem 1.5rem;
+      padding: 3.5rem 1.5rem 2rem;
     }
   }
 
@@ -146,14 +182,13 @@
       height: 4px;
       background-color: $color-accent-violet;
       transform: translateY(-50%);
-
-      @include mobile {
-        display: none;
-      }
     }
 
+    // Mobile: the photo sits on the top edge of the card, the line stays.
     @include mobile {
+      z-index: 1;
       width: 6rem;
+      margin: 0 0 -3rem 1.5rem;
     }
   }
 }

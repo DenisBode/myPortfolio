@@ -37,6 +37,11 @@
 
   &__heading {
     @include section-heading($after: 50vw);
+
+    @include mobile {
+      margin: 0;
+      text-align: left;
+    }
   }
 
   &__list {

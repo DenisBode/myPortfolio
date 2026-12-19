@@ -20,6 +20,15 @@ $transition: 100ms ease-in-out;
 
   &__heading {
     @include section-heading($before: 6.5rem, $after: 50vw);
+
+    @include mobile {
+      margin: 0;
+      text-align: left;
+
+      &::before {
+        display: none;
+      }
+    }
   }
 
   &__filters {
@@ -70,6 +79,9 @@ $transition: 100ms ease-in-out;
     @include mobile {
       grid-template-columns: 1fr;
       gap: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid $color-border-muted;
+      border-radius: 1.5rem;
     }
 
     @media (min-width: #{$breakpoint-mobile + 1}) {

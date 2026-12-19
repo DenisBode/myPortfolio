@@ -26,6 +26,14 @@ export class Testimonials {
     this.move(1);
   }
 
+  /**
+   * Shows the recommendation at the given position.
+   * @param index Position in the list, starting at 0.
+   */
+  protected select(index: number): void {
+    this.index.set(index);
+  }
+
   private move(step: number): void {
     const count = this.testimonials.length;
     this.index.update((index) => (index + step + count) % count);

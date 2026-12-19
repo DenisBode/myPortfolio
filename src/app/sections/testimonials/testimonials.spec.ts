@@ -23,7 +23,8 @@ describe('Testimonials', () => {
   });
 
   it('should switch with the arrows and wrap around', async () => {
-    const [previous, next] = Array.from(element.querySelectorAll<HTMLButtonElement>('button'));
+    const previous = element.querySelector<HTMLButtonElement>('.testimonials__arrow')!;
+    const next = element.querySelectorAll<HTMLButtonElement>('.testimonials__arrow')[1];
     next.click();
     await fixture.whenStable();
     expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 4');
@@ -35,5 +36,11 @@ describe('Testimonials', () => {
 
   it('should show author and role below the quote', () => {
     expect(element.querySelector('figcaption')?.textContent).toContain('Team partner');
+  });
+
+  it('should jump to a recommendation with the dots', async () => {
+    element.querySelectorAll<HTMLButtonElement>('.testimonials__dot')[2].click();
+    await fixture.whenStable();
+    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('3 / 4');
   });
 });

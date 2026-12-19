@@ -59,6 +59,7 @@ export const DE: Translations = {
     heading: 'Empfehlungen',
     previous: 'Vorherige Empfehlung',
     next: 'Nächste Empfehlung',
+    showItem: 'Empfehlung anzeigen:',
     items: {
       first: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
       second: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },

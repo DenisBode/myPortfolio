@@ -24,6 +24,17 @@
         &#8592;
       </button>
       <span class="testimonials__counter">{{ index() + 1 }} / {{ testimonials.length }}</span>
+      <div class="testimonials__dots">
+        @for (testimonial of testimonials; track testimonial.key; let i = $index) {
+          <button
+            class="testimonials__dot"
+            type="button"
+            [attr.aria-label]="texts().testimonials.showItem + ' ' + (i + 1)"
+            [attr.aria-current]="i === index() ? 'true' : null"
+            (click)="select(i)"
+          ></button>
+        }
+      </div>
       <button
         class="testimonials__arrow"
         type="button"

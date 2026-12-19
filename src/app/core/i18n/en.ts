@@ -59,6 +59,7 @@ export const EN: Translations = {
     heading: 'Testimonials',
     previous: 'Previous testimonial',
     next: 'Next testimonial',
+    showItem: 'Show testimonial:',
     items: {
       first: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },
       second: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },

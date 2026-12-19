@@ -26,8 +26,26 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     transform: rotate(-6deg);
   }
 
+  // Widescreen: large soft shapes at the left and right screen edge.
+  &::after {
+    display: none;
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 28% 50% at 0% 30%, var(--color-accent-violet), transparent 70%),
+      radial-gradient(ellipse 28% 50% at 100% 65%, var(--color-accent-green), transparent 70%);
+    opacity: 0.55;
+    pointer-events: none;
+
+    @include widescreen {
+      display: block;
+    }
+  }
+
   &__inner {
     position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
@@ -36,8 +54,11 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     margin-inline: auto;
     padding: 0 $page-padding-inline 2.5rem;
 
+    // Mobile order: title, button, socials, then the portrait.
     @include mobile {
-      padding-inline: $page-padding-inline-mobile;
+      gap: 2rem;
+      justify-content: center;
+      padding: 1.5rem $page-padding-inline-mobile 2.5rem;
     }
   }
 
@@ -49,8 +70,7 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     gap: 3rem;
 
     @include mobile {
-      flex-direction: column;
-      gap: 1.5rem;
+      display: contents;
     }
   }
 
@@ -60,7 +80,17 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     width: min($portrait-width, 38vw);
 
     @include mobile {
+      order: 3;
+      align-self: center;
       width: min(100%, 22rem);
+    }
+
+    // On widescreen the shapes move to the screen edges (see .hero::after).
+    @include widescreen {
+      &::before,
+      &::after {
+        display: none;
+      }
     }
 
     &::before,
@@ -101,6 +131,10 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     flex-direction: column;
     align-items: center;
     gap: 2rem;
+
+    @include mobile {
+      order: 1;
+    }
   }
 
   &__headline {
@@ -166,6 +200,11 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     display: flex;
     align-items: center;
     gap: 1.25rem;
+
+    @include mobile {
+      order: 2;
+      justify-content: center;
+    }
   }
 
   // Runs from the socials to the left screen edge, also on wide screens.
@@ -175,6 +214,10 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     height: 2px;
     margin-left: -50vw;
     background-color: var(--color-accent-violet);
+
+    @include mobile {
+      display: none;
+    }
   }
 
   &__socials {

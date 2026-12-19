@@ -20,6 +20,13 @@ $transition: 100ms ease-in-out;
 
   &__heading {
     @include section-heading($before: 50vw);
+
+    // Mobile: lines on both sides of the heading.
+    @include mobile {
+      &::after {
+        width: 50vw;
+      }
+    }
   }
 
   &__intro {

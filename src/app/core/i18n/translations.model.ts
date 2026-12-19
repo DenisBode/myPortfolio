@@ -79,6 +79,7 @@ export interface TestimonialsTexts {
   heading: string;
   previous: string;
   next: string;
+  showItem: string;
   items: Record<TestimonialKey, TestimonialText>;
 }
 
