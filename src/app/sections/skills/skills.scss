@@ -5,7 +5,7 @@
   position: relative;
   isolation: isolate;
   overflow-x: clip;
-  scroll-margin-top: $header-height;
+  @include anchor-target;
 
   // Green shape from the design at the left edge.
   &::before {

@@ -6,7 +6,7 @@
   isolation: isolate;
   overflow: clip;
   border-bottom: $line-width solid $color-accent-green;
-  scroll-margin-top: $header-height;
+  @include anchor-target(5rem); // the form starts 5rem below the section top
 
   // Violet shape from the design at the bottom left.
   &::before {

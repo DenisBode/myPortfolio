@@ -152,6 +152,12 @@
   }
 }
 
+// Where a section lands after an anchor jump: its heading sits $anchor-gap below the fixed header.
+// $padding-top is the space above the heading inside the section.
+@mixin anchor-target($padding-top: $section-padding-block) {
+  scroll-margin-top: calc(#{$header-height} + #{$anchor-gap} - #{$padding-top});
+}
+
 // Distance between the screen edge and the content area on wide screens, 0 otherwise.
 $content-edge: max(0px, calc((100% - #{$content-max-width}) / 2));
 
