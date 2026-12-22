@@ -4,6 +4,7 @@
 .about-me {
   position: relative;
   isolation: isolate;
+  overflow-x: clip;
   scroll-margin-top: $header-height;
 
   // Violet shape from the design behind the photo.
