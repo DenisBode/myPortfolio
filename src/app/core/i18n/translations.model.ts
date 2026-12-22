@@ -134,7 +134,10 @@ export interface FooterTexts {
 export interface ProjectSwitchTexts {
   title: string;
   hint: string;
+  password: string;
+  save: string;
   close: string;
+  status: Record<'saving' | 'saved' | 'error', string>;
 }
 
 /** All translatable texts of the portfolio. */

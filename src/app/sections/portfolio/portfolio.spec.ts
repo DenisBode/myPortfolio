@@ -1,16 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { vi } from 'vitest';
 import { ProjectVisibilityService } from '../../core/services/project-visibility.service';
 import { TranslationService } from '../../core/services/translation.service';
 import { Portfolio } from './portfolio';
 
 describe('Portfolio', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   let fixture: ComponentFixture<Portfolio>;
   let element: HTMLElement;
 
   beforeEach(async () => {
-    localStorage.clear();
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     await TestBed.configureTestingModule({ imports: [Portfolio] }).compileComponents();
     TestBed.inject(TranslationService).setLanguage('en');
+    await TestBed.inject(ProjectVisibilityService).load();
     fixture = TestBed.createComponent(Portfolio);
     await fixture.whenStable();
     element = fixture.nativeElement as HTMLElement;
@@ -61,7 +65,7 @@ describe('Portfolio', () => {
   });
 
   it('should leave out a project that was switched off in the hidden menu', async () => {
-    TestBed.inject(ProjectVisibilityService).toggle('goldenBasar');
+    TestBed.inject(ProjectVisibilityService).hiddenKeys.set(['goldenBasar']);
     await fixture.whenStable();
     expect(element.querySelectorAll('.portfolio__card').length).toBe(4);
     expect(element.textContent).not.toContain('Golden Basar');

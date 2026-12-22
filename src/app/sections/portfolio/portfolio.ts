@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { PROJECTS } from '../../core/data/projects';
 import { Reveal } from '../../core/directives/reveal';
-import { ProjectFilter } from '../../core/i18n/translations.model';
+import { ProjectFilter, ProjectKey } from '../../core/i18n/translations.model';
 import { ProjectVisibilityService } from '../../core/services/project-visibility.service';
 import { TranslationService } from '../../core/services/translation.service';
 
@@ -18,9 +18,7 @@ export class Portfolio {
   protected readonly activeFilter = signal<ProjectFilter>('all');
   private readonly visibility = inject(ProjectVisibilityService);
   protected readonly visibleProjects = computed(() =>
-    PROJECTS.filter(
-      (project) => this.matchesFilter(project.category) && !this.visibility.isHidden(project.key),
-    ),
+    PROJECTS.filter((project) => this.isVisible(project.key, project.category)),
   );
 
   /**
@@ -29,6 +27,18 @@ export class Portfolio {
    */
   protected setFilter(filter: ProjectFilter): void {
     this.activeFilter.set(filter);
+  }
+
+  /**
+   * Checks whether a project is to be shown: the list of hidden projects must be known,
+   * the project must not be switched off and it must match the chosen topic.
+   * @param key The project to look at.
+   * @param category The topic of the project.
+   * @returns True when the project is shown.
+   */
+  private isVisible(key: ProjectKey, category: string): boolean {
+    const isSwitchedOn = this.visibility.isLoaded() && !this.visibility.isHidden(key);
+    return isSwitchedOn && this.matchesFilter(category);
   }
 
   /**

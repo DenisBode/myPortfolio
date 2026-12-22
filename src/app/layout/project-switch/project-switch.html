@@ -1,10 +1,12 @@
 @if (visibility.isMenuOpen()) {
   <div class="project-switch" (click)="onOverlayClick($event)">
-    <div
+    <form
       class="project-switch__dialog"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-switch-title"
+      novalidate
+      (submit)="save($event)"
     >
       <h2 class="project-switch__title" id="project-switch-title">
         {{ texts().projectSwitch.title }}
@@ -17,17 +19,46 @@
               <input
                 class="project-switch__checkbox"
                 type="checkbox"
-                [checked]="!visibility.isHidden(project.key)"
-                (change)="visibility.toggle(project.key)"
+                [checked]="!hidden().includes(project.key)"
+                (change)="toggle(project.key)"
               />
               {{ project.name }}
             </label>
           </li>
         }
       </ul>
-      <button class="project-switch__close" type="button" (click)="visibility.closeMenu()">
-        {{ texts().projectSwitch.close }}
-      </button>
-    </div>
+      <label class="project-switch__label" for="project-switch-password">
+        {{ texts().projectSwitch.password }}
+      </label>
+      <input
+        class="project-switch__password"
+        id="project-switch-password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        [value]="password()"
+        (input)="onPasswordInput($event)"
+      />
+      <p
+        class="project-switch__status"
+        role="status"
+        aria-live="polite"
+        [class.project-switch__status--error]="status() === 'error'"
+      >
+        {{ statusText() }}
+      </p>
+      <div class="project-switch__actions">
+        <button
+          class="project-switch__save"
+          type="submit"
+          [disabled]="password() === '' || status() === 'saving'"
+        >
+          {{ texts().projectSwitch.save }}
+        </button>
+        <button class="project-switch__close" type="button" (click)="close()">
+          {{ texts().projectSwitch.close }}
+        </button>
+      </div>
+    </form>
   </div>
 }

@@ -134,7 +134,14 @@ export const EN: Translations = {
   },
   projectSwitch: {
     title: 'Show and hide projects',
-    hint: 'Unticked projects are missing in the portfolio. The choice only applies to this browser.',
+    hint: 'Unticked projects are missing in the portfolio, for every visitor. Saving needs your password.',
+    password: 'Password',
+    save: 'Save',
     close: 'Close',
+    status: {
+      saving: 'Saving …',
+      saved: 'Saved. The choice now applies to every visitor.',
+      error: 'Not saved. Check the password and try again.',
+    },
   },
 };

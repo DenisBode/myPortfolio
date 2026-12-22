@@ -135,7 +135,14 @@ export const DE: Translations = {
   },
   projectSwitch: {
     title: 'Projekte ein- und ausblenden',
-    hint: 'Abgewählte Projekte fehlen im Portfolio. Die Auswahl gilt nur in diesem Browser.',
+    hint: 'Abgewählte Projekte fehlen im Portfolio, für alle Besucher. Zum Speichern brauchst du dein Passwort.',
+    password: 'Passwort',
+    save: 'Speichern',
     close: 'Schließen',
+    status: {
+      saving: 'Wird gespeichert …',
+      saved: 'Gespeichert. Die Auswahl gilt jetzt für alle Besucher.',
+      error: 'Nicht gespeichert. Prüfe das Passwort und versuche es noch einmal.',
+    },
   },
 };

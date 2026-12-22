@@ -42,6 +42,29 @@ Ohne Mailversand prüfen, ob PHP läuft und die Konfiguration gefunden wird: `GE
 405, ein POST mit ungültigen Daten 400 (ohne Konfiguration 500 „Mail is not configured“).
 `send-mail.config.example.php` kann auf dem Server gelöscht werden.
 
+## 3a. Verstecktes Projekt-Menü
+
+Fünf schnelle Klicks auf das Logo im Header öffnen ein Menü, mit dem sich Projekte für **alle Besucher**
+aus dem Portfolio schalten lassen. `project-visibility.php` speichert die Auswahl in
+`project-visibility.json` neben sich. Speichern geht nur mit Passwort.
+
+Einmalig einrichten:
+
+```powershell
+python tools/make-visibility-config.py ..\server-files
+```
+
+Das Werkzeug fragt zweimal nach dem Passwort (mindestens 10 Zeichen) und schreibt
+`project-visibility.config.php`. Darin steht nur ein gesalzener Hash, nicht das Passwort. Die Datei
+neben `project-visibility.php` auf den Server laden. Sie steht in `.gitignore` und gehört nicht ins Repository.
+
+Zu wissen:
+
+- Ausgeblendete Projekte stehen weiterhin im ausgelieferten Code der Seite. Das Menü blendet sie nur aus.
+- Ohne Konfigurationsdatei antwortet das Skript beim Speichern mit 500 „Not configured“.
+- Lokal mit `ng serve` gibt es kein PHP: Alle Projekte sind sichtbar, Speichern meldet einen Fehler.
+- Passwort ändern: Werkzeug erneut ausführen und die Datei neu hochladen.
+
 ## 4. HTTPS
 
 - Im Ionos-Kundenbereich unter **Domains & SSL** das SSL-Zertifikat für `denis-bode.de` und `www.denis-bode.de`
