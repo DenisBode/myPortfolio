@@ -2,159 +2,133 @@
 @use '../../../styles/abstracts/mixins' as *;
 
 .testimonials {
+  position: relative;
+  isolation: isolate;
   overflow-x: clip;
+
+  // Soft violet shape at the right edge.
+  &::before {
+    @include glow($color-accent-violet, 46rem);
+    top: -14rem;
+    right: max(-28rem, calc((100% - #{$content-max-width}) / 2 - 28rem));
+  }
 
   &__inner {
     box-sizing: border-box;
     max-width: $content-max-width;
     margin-inline: auto;
-    padding: 6rem $page-padding-inline 5rem;
+    padding: 5rem $page-padding-inline $section-padding-block;
 
     @include mobile {
-      padding: 3rem $page-padding-inline-mobile;
+      padding-inline: $page-padding-inline-mobile;
     }
   }
 
   // Visually hidden, the section has no visible heading in the design.
   &__heading {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    @include visually-hidden;
   }
 
-  &__controls {
+  &__slide {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
-  }
+    gap: 3rem;
 
-  &__arrow {
-    width: 3rem;
-    height: 3rem;
-    border: unset;
-    border-radius: 50%;
-    background-color: transparent;
-    box-shadow: inset 0 0 0 1px $color-accent-green;
-    color: $color-text;
-    font: inherit;
-    font-size: $font-size-subtitles;
-    cursor: pointer;
-    transition:
-      background-color 100ms ease-in-out,
-      color 100ms ease-in-out;
-
-    &:hover,
-    &:focus-visible {
-      background-color: $color-accent-green;
-      color: $color-bg;
+    // Large violet quotation mark on the top left corner of the card.
+    &::before {
+      content: '"';
+      position: absolute;
+      top: -2.5rem;
+      left: -1rem;
+      z-index: 1;
+      color: $color-accent-violet;
+      font-size: 12.5rem;
+      font-style: italic;
+      font-weight: $font-weight-bold;
+      line-height: 1;
     }
-  }
-
-  // Dots replace the counter on small screens.
-  &__dots {
-    display: none;
-    gap: 0.75rem;
-
-    @include mobile {
-      display: flex;
-    }
-  }
-
-  &__dot {
-    width: 0.75rem;
-    height: 0.75rem;
-    padding: 0;
-    border: unset;
-    border-radius: 50%;
-    background-color: $color-border-muted;
-    cursor: pointer;
-    transition: background-color 100ms ease-in-out;
-
-    &:hover,
-    &[aria-current='true'] {
-      background-color: $color-accent-green;
-    }
-  }
-
-  &__counter {
-    min-width: 3.5rem;
-    color: $color-surface-neutral;
-    font-size: $font-size-label;
-    text-align: center;
-
-    @include mobile {
-      display: none;
-    }
-  }
-
-  &__item {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
 
     @include mobile {
       flex-direction: column-reverse;
-      align-items: flex-start;
-      gap: 0;
+
+      &::before {
+        top: 11.5rem;
+        left: -0.75rem;
+        font-size: 8.75rem;
+      }
+    }
+  }
+
+  // All cards share one grid cell, so the tallest one sets the height and nothing jumps.
+  &__stack {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    margin-left: 4rem;
+
+    @include mobile {
+      width: 100%;
+      margin-left: 0;
     }
   }
 
   &__card {
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
     box-sizing: border-box;
-    flex: 1;
-    min-width: 0;
     margin: 0;
-    padding: 2.5rem 3rem;
-    border: 1px solid $color-accent-green;
-    border-radius: 2rem;
+    padding: 3.5rem clamp(2rem, 6.7vw, 6rem) 2.5rem;
+    border: $line-width solid $color-accent-green;
+    border-radius: 1.875rem;
+    background-color: $color-bg;
+    font-size: 1.25rem;
+    visibility: hidden;
 
-    // Large violet quotation mark above the top left corner.
-    &::before {
-      content: '\201C';
-      position: absolute;
-      top: -2.75rem;
-      left: 0.5rem;
-      color: $color-accent-violet;
-      font-size: 6rem;
-      font-weight: $font-weight-bold;
-      line-height: 1;
-
-      @include mobile {
-        display: none;
-      }
+    &--active {
+      visibility: visible;
     }
 
     @include mobile {
-      width: 100%;
-      padding: 3.5rem 1.5rem 2rem;
+      padding: 2.5rem 1.5rem;
+      font-size: $font-size-body;
     }
   }
 
   &__quote {
     margin: 0;
-    font-size: $font-size-body;
   }
 
   &__author {
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin-top: 1.5rem;
-    color: $color-surface-neutral;
-    font-size: $font-size-label;
+    margin-top: auto;
+    padding-top: 4.5rem;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding-top: 3rem;
+    }
   }
 
   &__line {
     flex: 1;
-    height: 1px;
+    height: 2px;
     background-color: $color-accent-violet;
+
+    @include mobile {
+      flex: none;
+      width: 3.125rem;
+    }
+  }
+
+  &__cite {
+    font-size: $font-size-body;
+    font-style: normal;
   }
 
   &__avatar {
@@ -164,12 +138,13 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 8.5rem;
+    width: clamp(11.25rem, 19vw, 16.875rem);
     aspect-ratio: 1;
-    border: 0.25rem solid $color-accent-violet;
+    border: $line-width solid $color-accent-violet;
     border-radius: 50%;
-    background-color: $color-border-muted;
-    font-size: $font-size-t5;
+    background-color: $color-bg;
+    color: $color-accent-violet;
+    font-size: 5rem;
     font-weight: $font-weight-bold;
 
     // Violet line from the photo to the right page edge.
@@ -179,16 +154,14 @@
       top: 50%;
       left: 100%;
       width: 50vw;
-      height: 4px;
+      height: $line-width;
       background-color: $color-accent-violet;
       transform: translateY(-50%);
     }
 
-    // Mobile: the photo sits on the top edge of the card, the line stays.
     @include mobile {
-      z-index: 1;
-      width: 6rem;
-      margin: 0 0 -3rem 1.5rem;
+      width: 11.25rem;
+      font-size: 3.5rem;
     }
   }
 
@@ -198,5 +171,48 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  &__arrow {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: unset;
+    border-radius: 50%;
+    background-color: transparent;
+    color: $color-accent-green;
+    font: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: box-shadow $transition;
+
+    &:hover,
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px $color-accent-green;
+    }
+  }
+
+  &__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border: unset;
+    border-radius: 50%;
+    background-color: $color-accent-violet;
+    cursor: pointer;
+    transition: background-color $transition;
+
+    &:hover,
+    &[aria-current='true'] {
+      background-color: $color-accent-green;
+    }
   }
 }

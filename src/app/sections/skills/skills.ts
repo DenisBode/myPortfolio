@@ -34,4 +34,10 @@ export class Skills {
     { name: 'Scrum', icon: 'assets/icons/scrum.svg' },
     { name: 'Material Design', icon: 'assets/icons/material-design.svg' },
   ];
+  /** Technologies shown in the bubble of the learning tile. */
+  protected readonly learning: Skill[] = [
+    { name: 'Python', icon: 'assets/icons/python.svg' },
+    { name: 'Docker', icon: 'assets/icons/docker.svg' },
+    { name: 'C#', icon: 'assets/icons/csharp.svg' },
+  ];
 }

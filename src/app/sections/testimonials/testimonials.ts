@@ -34,6 +34,10 @@ export class Testimonials {
     this.index.set(index);
   }
 
+  /**
+   * Moves forwards or backwards in the list and wraps around at both ends.
+   * @param step 1 for the next recommendation, -1 for the previous one.
+   */
   private move(step: number): void {
     const count = this.testimonials.length;
     this.index.update((index) => (index + step + count) % count);

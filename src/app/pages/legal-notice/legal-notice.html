@@ -1,40 +1,84 @@
-<article class="legal">
-  <h1 class="legal__title">Impressum</h1>
+@if (language() === 'en') {
+  <article class="legal">
+    <h1 class="legal__title">Legal notice</h1>
 
-  <h2 class="legal__heading">Angaben gemäß § 5 DDG</h2>
-  <p class="legal__text">
-    {{ profile.name }}<br />
-    {{ profile.street }}<br />
-    {{ profile.postalCodeAndCity }}
-  </p>
+    <h2 class="legal__heading">Information pursuant to § 5 DDG</h2>
+    <p class="legal__text">
+      {{ profile.name }}<br />
+      {{ profile.street }}<br />
+      {{ profile.postalCodeAndCity }}<br />
+      Germany
+    </p>
 
-  <h2 class="legal__heading">Kontakt</h2>
-  <p class="legal__text">
-    E-Mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-  </p>
+    <h2 class="legal__heading">Contact</h2>
+    <p class="legal__text">
+      E-mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    </p>
 
-  <h2 class="legal__heading">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-  <p class="legal__text">{{ profile.name }}, Anschrift wie oben</p>
+    <h2 class="legal__heading">Responsible for the content pursuant to § 18 (2) MStV</h2>
+    <p class="legal__text">{{ profile.name }}, address as above</p>
 
-  <h2 class="legal__heading">Haftung für Inhalte</h2>
-  <p class="legal__text">
-    Die Inhalte dieser Seite wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und
-    Aktualität kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich für eigene
-    Inhalte nach den allgemeinen Gesetzen verantwortlich. Werden mir Rechtsverletzungen bekannt,
-    entferne ich die betroffenen Inhalte umgehend.
-  </p>
+    <h2 class="legal__heading">Liability for content</h2>
+    <p class="legal__text">
+      The content of this site was created with care. However, I cannot guarantee that it is
+      correct, complete and up to date. As a service provider I am responsible for my own content
+      under the general laws. If I become aware of any infringement, I will remove the content
+      concerned immediately.
+    </p>
 
-  <h2 class="legal__heading">Haftung für Links</h2>
-  <p class="legal__text">
-    Diese Seite enthält Links zu externen Webseiten, zum Beispiel zu GitHub, LinkedIn und zu meinen
-    Projekten. Auf deren Inhalte habe ich keinen Einfluss. Für die Inhalte der verlinkten Seiten ist
-    immer der jeweilige Anbieter verantwortlich.
-  </p>
+    <h2 class="legal__heading">Liability for links</h2>
+    <p class="legal__text">
+      This site contains links to external websites, for example to GitHub, LinkedIn and my
+      projects. I have no influence on their content. The respective provider is always responsible
+      for the content of the linked pages.
+    </p>
 
-  <h2 class="legal__heading">Urheberrecht</h2>
-  <p class="legal__text">
-    Die Texte, Bilder und der Code dieser Seite unterliegen dem deutschen Urheberrecht. Eine
-    Verwendung außerhalb der Grenzen des Urheberrechts bedarf meiner schriftlichen Zustimmung.
-    Logos von Technologien gehören den jeweiligen Rechteinhabern.
-  </p>
-</article>
+    <h2 class="legal__heading">Copyright</h2>
+    <p class="legal__text">
+      The texts, images and code of this site are subject to German copyright law. Any use beyond
+      the limits of copyright law requires my written consent. Logos of technologies belong to their
+      respective owners.
+    </p>
+  </article>
+} @else {
+  <article class="legal">
+    <h1 class="legal__title">Impressum</h1>
+
+    <h2 class="legal__heading">Angaben gemäß § 5 DDG</h2>
+    <p class="legal__text">
+      {{ profile.name }}<br />
+      {{ profile.street }}<br />
+      {{ profile.postalCodeAndCity }}
+    </p>
+
+    <h2 class="legal__heading">Kontakt</h2>
+    <p class="legal__text">
+      E-Mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    </p>
+
+    <h2 class="legal__heading">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p class="legal__text">{{ profile.name }}, Anschrift wie oben</p>
+
+    <h2 class="legal__heading">Haftung für Inhalte</h2>
+    <p class="legal__text">
+      Die Inhalte dieser Seite wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit
+      und Aktualität kann ich jedoch keine Gewähr übernehmen. Als Diensteanbieter bin ich für eigene
+      Inhalte nach den allgemeinen Gesetzen verantwortlich. Werden mir Rechtsverletzungen bekannt,
+      entferne ich die betroffenen Inhalte umgehend.
+    </p>
+
+    <h2 class="legal__heading">Haftung für Links</h2>
+    <p class="legal__text">
+      Diese Seite enthält Links zu externen Webseiten, zum Beispiel zu GitHub, LinkedIn und zu
+      meinen Projekten. Auf deren Inhalte habe ich keinen Einfluss. Für die Inhalte der verlinkten
+      Seiten ist immer der jeweilige Anbieter verantwortlich.
+    </p>
+
+    <h2 class="legal__heading">Urheberrecht</h2>
+    <p class="legal__text">
+      Die Texte, Bilder und der Code dieser Seite unterliegen dem deutschen Urheberrecht. Eine
+      Verwendung außerhalb der Grenzen des Urheberrechts bedarf meiner schriftlichen Zustimmung.
+      Logos von Technologien gehören den jeweiligen Rechteinhabern.
+    </p>
+  </article>
+}

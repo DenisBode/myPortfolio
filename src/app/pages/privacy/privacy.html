@@ -1,93 +1,190 @@
-<article class="legal">
-  <h1 class="legal__title">Datenschutz&shy;erklärung</h1>
+@if (language() === 'en') {
+  <article class="legal">
+    <h1 class="legal__title">Privacy policy</h1>
+    <p class="legal__text">
+      This is a translation for your convenience. The German version is the authoritative one.
+    </p>
 
-  <h2 class="legal__heading">Verantwortlicher</h2>
-  <p class="legal__text">
-    {{ profile.name }}<br />
-    {{ profile.street }}, {{ profile.postalCodeAndCity }}<br />
-    E-Mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-  </p>
+    <h2 class="legal__heading">Controller</h2>
+    <p class="legal__text">
+      {{ profile.name }}<br />
+      {{ profile.street }}, {{ profile.postalCodeAndCity }}, Germany<br />
+      E-mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    </p>
 
-  <h2 class="legal__heading">Hosting</h2>
-  <p class="legal__text">
-    Diese Seite wird bei IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, gehostet. Mit dem
-    Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
-  </p>
+    <h2 class="legal__heading">Hosting</h2>
+    <p class="legal__text">
+      This site is hosted by IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Germany. A data
+      processing agreement pursuant to Art. 28 GDPR is in place with the provider.
+    </p>
 
-  <h2 class="legal__heading">Server-Logdateien</h2>
-  <p class="legal__text">
-    Beim Aufruf dieser Seite speichert der Server automatisch Daten in Logdateien:
-  </p>
-  <ul class="legal__list">
-    <li>IP-Adresse</li>
-    <li>Datum und Uhrzeit der Anfrage</li>
-    <li>aufgerufene Seite</li>
-    <li>Browsertyp und Browserversion</li>
-    <li>verwendetes Betriebssystem</li>
-    <li>Referrer-URL</li>
-  </ul>
-  <p class="legal__text">
-    Das ist technisch nötig, um die Seite auszuliefern und sicher zu betreiben (Art. 6 Abs. 1
-    lit. f DSGVO). Ich führe diese Daten nicht mit anderen Daten zusammen.
-  </p>
+    <h2 class="legal__heading">Server log files</h2>
+    <p class="legal__text">
+      When you visit this site, the server automatically stores data in log files:
+    </p>
+    <ul class="legal__list">
+      <li>IP address</li>
+      <li>date and time of the request</li>
+      <li>page requested</li>
+      <li>browser type and browser version</li>
+      <li>operating system used</li>
+      <li>referrer URL</li>
+    </ul>
+    <p class="legal__text">
+      This is technically necessary to deliver the site and to operate it securely (Art. 6 (1) (f)
+      GDPR). I do not combine this data with other data.
+    </p>
 
-  <h2 class="legal__heading">Verschlüsselung</h2>
-  <p class="legal__text">
-    Diese Seite wird verschlüsselt über HTTPS (TLS) übertragen. Das erkennst du am Schloss-Symbol
-    in der Adresszeile deines Browsers.
-  </p>
+    <h2 class="legal__heading">Encryption</h2>
+    <p class="legal__text">
+      This site is transmitted in encrypted form via HTTPS (TLS). You can recognise this by the lock
+      symbol in the address bar of your browser.
+    </p>
 
-  <h2 class="legal__heading">Cookies und Tracking</h2>
-  <p class="legal__text">
-    Diese Seite setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Die
-    Schriftart wird von meinem eigenen Server geladen, nicht von einem externen Anbieter.
-  </p>
+    <h2 class="legal__heading">Cookies and tracking</h2>
+    <p class="legal__text">
+      This site does not set any cookies and does not use any analytics or tracking services. The
+      font is loaded from my own server, not from an external provider.
+    </p>
 
-  <h2 class="legal__heading">Kontaktformular</h2>
-  <p class="legal__text">
-    Wenn du mir über das Kontaktformular schreibst, verarbeite ich die Angaben, die du eingibst:
-    deinen Namen, deine E-Mail-Adresse und deine Nachricht. Ich nutze sie nur, um deine Anfrage zu
-    beantworten. Dazu wird die Nachricht von einem Skript auf dem Server per E-Mail an mich
-    weitergeleitet. Es gibt keine Datenbank, in der die Nachrichten gespeichert werden. Rechtsgrundlage
-    ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Haken im Formular erteilst,
-    oder bei einer Anfrage zu einem Vertrag oder einer Zusammenarbeit Art. 6 Abs. 1 lit. b DSGVO.
-    Deine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen, eine kurze
-    E-Mail an mich genügt.
-  </p>
-  <p class="legal__text">
-    Ich lösche deine Angaben, sobald deine Anfrage erledigt ist und keine gesetzliche
-    Aufbewahrungspflicht besteht. Die E-Mail liegt bis dahin in meinem Postfach beim jeweiligen
-    E-Mail-Anbieter.
-  </p>
+    <h2 class="legal__heading">Contact form</h2>
+    <p class="legal__text">
+      If you write to me using the contact form, I process the details you enter: your name, your
+      e-mail address and your message. I use them only to answer your enquiry. For this purpose a
+      script on the server forwards the message to me by e-mail. There is no database in which the
+      messages are stored. The legal basis is your consent (Art. 6 (1) (a) GDPR), which you give by
+      ticking the box in the form, or Art. 6 (1) (b) GDPR for an enquiry about a contract or a
+      collaboration. You can withdraw your consent at any time with effect for the future; a short
+      e-mail to me is enough.
+    </p>
+    <p class="legal__text">
+      I delete your details as soon as your enquiry has been dealt with and there is no statutory
+      retention obligation. Until then the e-mail remains in my mailbox at the respective e-mail
+      provider.
+    </p>
 
-  <h2 class="legal__heading">Externe Links</h2>
-  <p class="legal__text">
-    Wenn du einem Link zu GitHub, LinkedIn oder einem meiner Projekte folgst, gilt ab dann die
-    Datenschutzerklärung des jeweiligen Anbieters.
-  </p>
+    <h2 class="legal__heading">External links</h2>
+    <p class="legal__text">
+      If you follow a link to GitHub, LinkedIn or one of my projects, the privacy policy of the
+      respective provider applies from then on.
+    </p>
 
-  <h2 class="legal__heading">Deine Rechte</h2>
-  <p class="legal__text">
-    Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung
-    deiner Daten sowie auf Datenübertragbarkeit und Widerspruch. Wende dich dazu an die oben
-    genannte E-Mail-Adresse.
-  </p>
-  <p class="legal__text">
-    Wenn ich Daten auf Grundlage eines berechtigten Interesses verarbeite (Art. 6 Abs. 1 lit. f
-    DSGVO), kannst du dieser Verarbeitung nach Art. 21 DSGVO aus Gründen, die sich aus deiner
-    besonderen Situation ergeben, jederzeit widersprechen.
-  </p>
+    <h2 class="legal__heading">Your rights</h2>
+    <p class="legal__text">
+      You have the right of access, rectification, erasure and restriction of the processing of your
+      data, as well as the right to data portability and the right to object. To exercise these
+      rights, please use the e-mail address given above.
+    </p>
+    <p class="legal__text">
+      If I process data on the basis of a legitimate interest (Art. 6 (1) (f) GDPR), you can object
+      to this processing at any time under Art. 21 GDPR on grounds relating to your particular
+      situation.
+    </p>
 
-  <h2 class="legal__heading">Beschwerderecht</h2>
-  <p class="legal__text">
-    Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für mich zuständig ist der
-    Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg,
-    Lautenschlagerstraße 20, 70173 Stuttgart.
-  </p>
+    <h2 class="legal__heading">Right to lodge a complaint</h2>
+    <p class="legal__text">
+      You can lodge a complaint with a data protection supervisory authority. The authority
+      responsible for me is the Landesbeauftragte für den Datenschutz und die Informationsfreiheit
+      Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart, Germany.
+    </p>
 
-  <h2 class="legal__heading">Änderungen</h2>
-  <p class="legal__text">
-    Ich passe diese Datenschutzerklärung an, wenn sich die Seite oder die rechtlichen Vorgaben
-    ändern.
-  </p>
-</article>
+    <h2 class="legal__heading">Changes</h2>
+    <p class="legal__text">
+      I will update this privacy policy when the site or the legal requirements change.
+    </p>
+  </article>
+} @else {
+  <article class="legal">
+    <h1 class="legal__title">Datenschutz&shy;erklärung</h1>
+
+    <h2 class="legal__heading">Verantwortlicher</h2>
+    <p class="legal__text">
+      {{ profile.name }}<br />
+      {{ profile.street }}, {{ profile.postalCodeAndCity }}<br />
+      E-Mail: <a class="legal__link" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+    </p>
+
+    <h2 class="legal__heading">Hosting</h2>
+    <p class="legal__text">
+      Diese Seite wird bei IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, gehostet. Mit dem
+      Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.
+    </p>
+
+    <h2 class="legal__heading">Server-Logdateien</h2>
+    <p class="legal__text">
+      Beim Aufruf dieser Seite speichert der Server automatisch Daten in Logdateien:
+    </p>
+    <ul class="legal__list">
+      <li>IP-Adresse</li>
+      <li>Datum und Uhrzeit der Anfrage</li>
+      <li>aufgerufene Seite</li>
+      <li>Browsertyp und Browserversion</li>
+      <li>verwendetes Betriebssystem</li>
+      <li>Referrer-URL</li>
+    </ul>
+    <p class="legal__text">
+      Das ist technisch nötig, um die Seite auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit.
+      f DSGVO). Ich führe diese Daten nicht mit anderen Daten zusammen.
+    </p>
+
+    <h2 class="legal__heading">Verschlüsselung</h2>
+    <p class="legal__text">
+      Diese Seite wird verschlüsselt über HTTPS (TLS) übertragen. Das erkennst du am Schloss-Symbol
+      in der Adresszeile deines Browsers.
+    </p>
+
+    <h2 class="legal__heading">Cookies und Tracking</h2>
+    <p class="legal__text">
+      Diese Seite setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste. Die
+      Schriftart wird von meinem eigenen Server geladen, nicht von einem externen Anbieter.
+    </p>
+
+    <h2 class="legal__heading">Kontaktformular</h2>
+    <p class="legal__text">
+      Wenn du mir über das Kontaktformular schreibst, verarbeite ich die Angaben, die du eingibst:
+      deinen Namen, deine E-Mail-Adresse und deine Nachricht. Ich nutze sie nur, um deine Anfrage zu
+      beantworten. Dazu wird die Nachricht von einem Skript auf dem Server per E-Mail an mich
+      weitergeleitet. Es gibt keine Datenbank, in der die Nachrichten gespeichert werden.
+      Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du mit dem Haken im
+      Formular erteilst, oder bei einer Anfrage zu einem Vertrag oder einer Zusammenarbeit Art. 6
+      Abs. 1 lit. b DSGVO. Deine Einwilligung kannst du jederzeit mit Wirkung für die Zukunft
+      widerrufen, eine kurze E-Mail an mich genügt.
+    </p>
+    <p class="legal__text">
+      Ich lösche deine Angaben, sobald deine Anfrage erledigt ist und keine gesetzliche
+      Aufbewahrungspflicht besteht. Die E-Mail liegt bis dahin in meinem Postfach beim jeweiligen
+      E-Mail-Anbieter.
+    </p>
+
+    <h2 class="legal__heading">Externe Links</h2>
+    <p class="legal__text">
+      Wenn du einem Link zu GitHub, LinkedIn oder einem meiner Projekte folgst, gilt ab dann die
+      Datenschutzerklärung des jeweiligen Anbieters.
+    </p>
+
+    <h2 class="legal__heading">Deine Rechte</h2>
+    <p class="legal__text">
+      Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung
+      deiner Daten sowie auf Datenübertragbarkeit und Widerspruch. Wende dich dazu an die oben
+      genannte E-Mail-Adresse.
+    </p>
+    <p class="legal__text">
+      Wenn ich Daten auf Grundlage eines berechtigten Interesses verarbeite (Art. 6 Abs. 1 lit. f
+      DSGVO), kannst du dieser Verarbeitung nach Art. 21 DSGVO aus Gründen, die sich aus deiner
+      besonderen Situation ergeben, jederzeit widersprechen.
+    </p>
+
+    <h2 class="legal__heading">Beschwerderecht</h2>
+    <p class="legal__text">
+      Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für mich zuständig ist der
+      Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg,
+      Lautenschlagerstraße 20, 70173 Stuttgart.
+    </p>
+
+    <h2 class="legal__heading">Änderungen</h2>
+    <p class="legal__text">
+      Ich passe diese Datenschutzerklärung an, wenn sich die Seite oder die rechtlichen Vorgaben
+      ändern.
+    </p>
+  </article>
+}

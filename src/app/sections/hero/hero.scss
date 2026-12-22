@@ -1,9 +1,7 @@
 @use '../../../styles/abstracts/variables' as *;
 @use '../../../styles/abstracts/mixins' as *;
 
-// Values measured roughly in Figma, to be checked in the inspector
-$transition: 100ms ease-in-out;
-$portrait-width: 34rem;
+$portrait-width: 32.5rem; // 520px
 $glow-blur: 5rem;
 $font-size-m-role: 1.5rem; // 24px, estimated
 $font-size-m-greeting: 1.5rem; // 24px, estimated
@@ -52,13 +50,13 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     max-width: $content-max-width;
     min-height: calc(100dvh - #{$header-height});
     margin-inline: auto;
-    padding: 0 $page-padding-inline 2.5rem;
+    padding: 0 $page-padding-inline;
 
     // Mobile order: title, button, socials, then the portrait.
     @include mobile {
       gap: 2rem;
       justify-content: center;
-      padding: 1.5rem $page-padding-inline-mobile 2.5rem;
+      padding: 1.5rem $page-padding-inline-mobile 0;
     }
   }
 
@@ -130,7 +128,7 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: 1.5rem;
 
     @include mobile {
       order: 1;
@@ -140,16 +138,30 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
   &__headline {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 1.5rem;
+
+    @include phone {
+      gap: 0.5rem;
+    }
   }
 
   &__greeting {
-    font-size: clamp(1.5rem, 4.4vw, $font-size-t3);
+    font-size: clamp(1.875rem, 3.2vw, 2.875rem);
+    line-height: 1;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
 
+    // "I am" is shorter than "Ich bin", so it is larger to match the height of name and role.
+    &:lang(en) {
+      font-size: clamp(2.75rem, 4.75vw, $font-size-t3);
+    }
+
     @include mobile {
       font-size: $font-size-m-greeting;
+
+      &:lang(en) {
+        font-size: 2.25rem;
+      }
     }
   }
 
@@ -177,29 +189,14 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
   }
 
   &__button {
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    background-color: var(--color-accent-green);
-    color: var(--color-bg);
-    font-size: $font-size-subtitles;
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-      background-color $transition,
-      color $transition,
-      transform $transition;
-
-    &:hover {
-      background-color: var(--color-accent-violet);
-      color: var(--color-text);
-      transform: scale(1.12);
-    }
+    @include button-green;
   }
 
   &__contact {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 2rem;
+    padding-block: 3rem;
 
     @include mobile {
       order: 2;
@@ -211,9 +208,9 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
   &__line {
     flex-shrink: 0;
     width: 50vw;
-    height: 2px;
+    height: $line-width;
     margin-left: -50vw;
-    background-color: var(--color-accent-green);
+    background-color: var(--color-accent-violet);
 
     @include mobile {
       display: none;
@@ -222,7 +219,7 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
 
   &__socials {
     display: flex;
-    gap: 1rem;
+    gap: 2rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -252,9 +249,9 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
   &__scroll {
     position: absolute;
     right: $page-padding-inline;
-    bottom: 5.5rem;
+    bottom: 8.5rem;
     color: var(--color-text);
-    font-size: $font-size-subtitles;
+    font-size: 1.125rem;
     text-decoration: none;
     writing-mode: vertical-rl;
     cursor: pointer;

@@ -6,6 +6,7 @@ export const DE: Translations = {
     aboutMe: 'Über mich',
     skills: 'Skills',
     portfolio: 'Portfolio',
+    contact: 'Kontakt',
     mainNavigation: 'Hauptnavigation',
     languageSwitch: 'Sprache wählen',
     openMenu: 'Menü öffnen',
@@ -30,8 +31,7 @@ export const DE: Translations = {
     points: {
       location:
         'Ich lebe in der Nähe von Ulm. Ein Umzug kommt für mich nicht infrage, remote arbeite ich dafür sehr gern.',
-      openness:
-        'Ich bin absolut offen für Neues, ob Technologien, Werkzeuge oder Arbeitsweisen.',
+      openness: 'Ich bin absolut offen für Neues, ob Technologien, Werkzeuge oder Arbeitsweisen.',
       problemSolving:
         'Ich analysiere und strukturiere ein Problem, verstehe den Prozess dahinter und optimiere ihn Schritt für Schritt.',
     },
@@ -40,6 +40,8 @@ export const DE: Translations = {
     heading: 'Skills',
     intro:
       'Ich arbeite in Projekten mit Frontend-Technologien wie HTML, CSS, JavaScript und TypeScript. Dabei bin ich offen dafür, Neues zu lernen und mich auf neue Technologien einzustellen.',
+    learning: 'Lerne ständig dazu',
+    learningBubble: 'Ich bilde mich kontinuierlich weiter',
     ctaBefore: 'Suchst du einen ',
     ctaHighlight: 'anderen Skill',
     ctaAfter: '?',
@@ -59,8 +61,10 @@ export const DE: Translations = {
     descriptions: {
       goldenBasar: 'Eigenentwicklung: Web-App mit Angular und Firebase.',
       join: 'Teamprojekt: Aufgabenverwaltung im Kanban-Stil mit Subtasks, Kontakten und Drag and Drop. Mein Anteil: Firebase-Anbindung, Login und Kontakte.',
-      elPolloLoco: 'Jump-and-Run im Browser: Pepe holt seine Hacienda von den verrückten Hühnern zurück. Er sammelt Münzen und Flaschen und besiegt am Ende den Endboss. In drei Sprachen spielbar.',
-      pokedex: 'Pokédex mit Live-Daten aus der PokéAPI: Namenssuche, kombinierbare Typ-Filter und eine Detailansicht mit Werten, Attacken und Entwicklungen.',
+      elPolloLoco:
+        'Jump-and-Run im Browser: Pepe holt seine Hacienda von den verrückten Hühnern zurück. Er sammelt Münzen und Flaschen und besiegt am Ende den Endboss. In drei Sprachen spielbar.',
+      pokedex:
+        'Pokédex mit Live-Daten aus der PokéAPI: Namenssuche, kombinierbare Typ-Filter und eine Detailansicht mit Werten, Attacken und Entwicklungen.',
       pollApp: 'Umfragen erstellen, teilen und auswerten. Die Daten liegen in Supabase.',
     },
   },
@@ -129,5 +133,10 @@ export const DE: Translations = {
     legalNotice: 'Impressum',
     privacy: 'Datenschutz',
     scrollToTop: 'Nach oben',
+  },
+  projectSwitch: {
+    title: 'Projekte ein- und ausblenden',
+    hint: 'Abgewählte Projekte fehlen im Portfolio. Die Auswahl gilt nur in diesem Browser.',
+    close: 'Schließen',
   },
 };

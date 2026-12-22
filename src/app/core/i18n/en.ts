@@ -6,6 +6,7 @@ export const EN: Translations = {
     aboutMe: 'About me',
     skills: 'Skills',
     portfolio: 'Portfolio',
+    contact: 'Contact',
     mainNavigation: 'Main navigation',
     languageSwitch: 'Choose language',
     openMenu: 'Open menu',
@@ -40,6 +41,8 @@ export const EN: Translations = {
     heading: 'Skills',
     intro:
       'I work on projects with frontend technologies such as HTML, CSS, JavaScript and TypeScript. I am open to learning new things and adapting to new technologies.',
+    learning: 'Continually learning',
+    learningBubble: 'I keep expanding my skills',
     ctaBefore: 'Looking for ',
     ctaHighlight: 'another skill',
     ctaAfter: '?',
@@ -48,8 +51,7 @@ export const EN: Translations = {
   },
   portfolio: {
     heading: 'Portfolio',
-    subtitle:
-      'A selection of my work. Try out the projects and see my skills in action.',
+    subtitle: 'A selection of my work. Try out the projects and see my skills in action.',
     filterLabel: 'Filter projects',
     previewAlt: 'Preview of',
     filters: { all: 'All', games: 'Games', webApps: 'Web apps' },
@@ -59,8 +61,10 @@ export const EN: Translations = {
     descriptions: {
       goldenBasar: 'Self-developed web app built with Angular and Firebase.',
       join: 'Team project: Kanban-style task manager with subtasks, contacts and drag and drop. My part: Firebase connection, login and contacts.',
-      elPolloLoco: 'Jump-and-run game in the browser: Pepe takes his hacienda back from the crazy chickens. He collects coins and bottles and defeats the final boss at the end. Playable in three languages.',
-      pokedex: 'Pokédex with live data from the PokéAPI: name search, combinable type filters and a detail view with stats, moves and evolutions.',
+      elPolloLoco:
+        'Jump-and-run game in the browser: Pepe takes his hacienda back from the crazy chickens. He collects coins and bottles and defeats the final boss at the end. Playable in three languages.',
+      pokedex:
+        'Pokédex with live data from the PokéAPI: name search, combinable type filters and a detail view with stats, moves and evolutions.',
       pollApp: 'Create, share and evaluate polls. The data is stored in Supabase.',
     },
   },
@@ -90,7 +94,7 @@ export const EN: Translations = {
       },
       fourth: {
         quote:
-          'Working with Denis on our joint project at the Developer Akademie was intense and a lot of fun! Whether we were planning a clean structure together, dividing up tasks or reviewing each other\'s code, Denis could always be counted on. He has a real talent for planning and made sure that we had a clear structure from the start. He was always very interested in other people\'s code, asked questions and thought along. The whole team benefited from that. He always implemented his own part cleanly and quickly. A committed, reliable developer whom I can warmly recommend to any team.',
+          "Working with Denis on our joint project at the Developer Akademie was intense and a lot of fun! Whether we were planning a clean structure together, dividing up tasks or reviewing each other's code, Denis could always be counted on. He has a real talent for planning and made sure that we had a clear structure from the start. He was always very interested in other people's code, asked questions and thought along. The whole team benefited from that. He always implemented his own part cleanly and quickly. A committed, reliable developer whom I can warmly recommend to any team.",
         author: 'Nick Balzer',
         role: 'Team partner',
       },
@@ -120,8 +124,7 @@ export const EN: Translations = {
     status: {
       sending: 'Sending your message …',
       success: 'Thank you! Your message has arrived and I will get back to you.',
-      error:
-        'Sorry, that did not work. Please try again later or write to me directly by e-mail.',
+      error: 'Sorry, that did not work. Please try again later or write to me directly by e-mail.',
     },
   },
   footer: {
@@ -129,5 +132,10 @@ export const EN: Translations = {
     legalNotice: 'Legal notice',
     privacy: 'Privacy policy',
     scrollToTop: 'Back to top',
+  },
+  projectSwitch: {
+    title: 'Show and hide projects',
+    hint: 'Unticked projects are missing in the portfolio. The choice only applies to this browser.',
+    close: 'Close',
   },
 };

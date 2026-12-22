@@ -57,7 +57,9 @@ describe('Contact', () => {
     await type('#contact-name', 'Denis');
     await type('#contact-email', 'denis@example.de');
     await type('#contact-message', 'Hello, I have a question.');
-    const checkbox = element.querySelector<HTMLInputElement>('#contact-privacy') as HTMLInputElement;
+    const checkbox = element.querySelector<HTMLInputElement>(
+      '#contact-privacy',
+    ) as HTMLInputElement;
     checkbox.checked = true;
     checkbox.dispatchEvent(new Event('change'));
     await fixture.whenStable();

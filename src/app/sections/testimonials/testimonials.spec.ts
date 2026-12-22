@@ -5,6 +5,11 @@ import { Testimonials } from './testimonials';
 describe('Testimonials', () => {
   let fixture: ComponentFixture<Testimonials>;
   let element: HTMLElement;
+  const activeCard = () => element.querySelector('.testimonials__card--active');
+  const activeDot = () =>
+    Array.from(element.querySelectorAll('.testimonials__dot')).findIndex(
+      (dot) => dot.getAttribute('aria-current') === 'true',
+    );
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [Testimonials] }).compileComponents();
@@ -18,11 +23,16 @@ describe('Testimonials', () => {
     expect(element.querySelector('h2')?.textContent).toContain('Testimonials');
   });
 
-  it('should show the recommendation with author and role', () => {
-    expect(element.querySelectorAll('.testimonials__card').length).toBe(1);
-    expect(element.querySelector('blockquote')?.textContent).toContain('Developer Akademie');
-    expect(element.querySelector('figcaption')?.textContent).toContain('Richard Loesener');
-    expect(element.querySelector('figcaption')?.textContent).toContain('Team partner');
+  it('should render every recommendation but show only one', () => {
+    expect(element.querySelectorAll('.testimonials__card').length).toBe(4);
+    expect(element.querySelectorAll('.testimonials__card--active').length).toBe(1);
+    expect(element.querySelectorAll('.testimonials__card[aria-hidden="true"]').length).toBe(3);
+  });
+
+  it('should show the first recommendation with author and role', () => {
+    expect(activeCard()?.querySelector('blockquote')?.textContent).toContain('Developer Akademie');
+    expect(activeCard()?.querySelector('figcaption')?.textContent).toContain('Richard Loesener');
+    expect(activeCard()?.querySelector('figcaption')?.textContent).toContain('Team partner');
   });
 
   it('should show the portrait in the circle', () => {
@@ -34,23 +44,23 @@ describe('Testimonials', () => {
     const [previous, next] = Array.from(
       element.querySelectorAll<HTMLButtonElement>('.testimonials__arrow'),
     );
-    const author = () => element.querySelector('figcaption')?.textContent;
     next.click();
     await fixture.whenStable();
-    expect(author()).toContain('Sebastian Dymarz');
-    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 4');
+    expect(activeCard()?.textContent).toContain('Sebastian Dymarz');
+    expect(activeDot()).toBe(1);
     previous.click();
     previous.click();
     await fixture.whenStable();
-    expect(author()).toContain('Nick Balzer');
+    expect(activeCard()?.textContent).toContain('Nick Balzer');
     next.click();
     await fixture.whenStable();
-    expect(author()).toContain('Richard Loesener');
+    expect(activeCard()?.textContent).toContain('Richard Loesener');
   });
 
   it('should jump to a recommendation with the dots', async () => {
     element.querySelectorAll<HTMLButtonElement>('.testimonials__dot')[2].click();
     await fixture.whenStable();
-    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('3 / 4');
+    expect(activeCard()?.textContent).toContain('Simon Wilmink');
+    expect(activeDot()).toBe(2);
   });
 });

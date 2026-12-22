@@ -1,8 +1,16 @@
 <section class="portfolio" id="portfolio">
   <div class="portfolio__inner">
     <h2 class="portfolio__heading" appReveal="fade">{{ texts().portfolio.heading }}</h2>
-    <p class="portfolio__subtitle" appReveal="fade" [revealDelay]="100">{{ texts().portfolio.subtitle }}</p>
-    <div class="portfolio__filters" appReveal [revealDelay]="150" role="group" [attr.aria-label]="texts().portfolio.filterLabel">
+    <p class="portfolio__subtitle" appReveal="fade" [revealDelay]="100">
+      {{ texts().portfolio.subtitle }}
+    </p>
+    <div
+      class="portfolio__filters"
+      appReveal
+      [revealDelay]="150"
+      role="group"
+      [attr.aria-label]="texts().portfolio.filterLabel"
+    >
       @for (filter of filters; track filter) {
         <button
           class="portfolio__filter"

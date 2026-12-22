@@ -21,7 +21,8 @@
       transform: none;
     }
 
-    &--visible {
+    // Doubled class: it has to win over the direction rules above.
+    &.reveal--visible {
       opacity: 1;
       transform: none;
     }

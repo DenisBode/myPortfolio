@@ -4,44 +4,54 @@
 // Shared layout of the legal notice and the privacy policy.
 .legal {
   box-sizing: border-box;
-  max-width: 50rem;
+  max-width: calc(51.25rem + 2 * #{$page-padding-inline});
   min-height: 100vh;
   margin-inline: auto;
-  padding: ($header-height + 3rem) $page-padding-inline 5rem;
+  padding: ($header-height + 4rem) $page-padding-inline $section-padding-block;
 
   @include mobile {
     padding-inline: $page-padding-inline-mobile;
   }
 
   &__title {
-    margin: 0 0 2rem;
-    font-size: $font-size-t4;
-    overflow-wrap: anywhere;
+    @include section-heading($before: 6.5rem, $after: 50vw);
+    margin-bottom: 3rem;
+    color: $color-accent-green;
+    font-size: clamp(2.25rem, 4.5vw, 4rem);
 
+    // Long words must be allowed to break on small screens, so there are no lines there.
     @include mobile {
+      width: auto;
       font-size: 2rem;
+      overflow-wrap: anywhere;
+
+      &::before,
+      &::after {
+        display: none;
+      }
     }
   }
 
   &__heading {
-    margin: 2.5rem 0 0.75rem;
-    font-size: $font-size-subtitles;
+    margin: 2rem 0 0.75rem;
+    color: $color-accent-violet;
+    font-size: clamp(1.5rem, 3vw, 2rem);
   }
 
   &__text {
-    margin: 0;
+    margin: 0 0 0.75rem;
     font-size: $font-size-body;
     line-height: 1.5;
   }
 
   &__list {
-    margin: 0.5rem 0;
-    padding-left: 1.5rem;
+    margin: 0 0 0.75rem;
+    padding-left: 1.25rem;
     font-size: $font-size-body;
     line-height: 1.5;
   }
 
   &__link {
-    color: $color-accent-green;
+    color: $color-accent-violet;
   }
 }

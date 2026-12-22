@@ -12,6 +12,29 @@
   }
 }
 
+@mixin phone {
+  @media (max-width: $breakpoint-phone) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $breakpoint-mobile + 1) {
+    @content;
+  }
+}
+
+// Hides an element visually but keeps it for screen readers.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 // Centered section heading with violet lines running from it to the page edge.
 // $before / $after: length of the line left / right of the heading (0 = none).
 @mixin section-heading($before: 0, $after: 0) {
@@ -25,7 +48,7 @@
     content: '';
     position: absolute;
     top: 50%;
-    height: 4px;
+    height: $line-width;
     background-color: $color-accent-violet;
     transform: translateY(-50%);
   }
@@ -39,4 +62,83 @@
     left: calc(100% + 2rem);
     width: $after;
   }
+}
+
+// Shared look of all buttons and button-like links.
+@mixin button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0.75rem 1.875rem;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  color: $color-text;
+  font: inherit;
+  font-size: $font-size-subtitles;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform $transition,
+    background-color $transition,
+    border-color $transition,
+    color $transition;
+
+  @media (max-width: $breakpoint-small) {
+    padding: 0.625rem 1.25rem;
+    font-size: 1.125rem;
+    white-space: nowrap;
+  }
+}
+
+// Green call to action that turns violet and grows a little.
+@mixin button-green {
+  @include button;
+  background-color: $color-accent-green;
+  box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+  color: $color-bg;
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    background-color: $color-accent-violet;
+    color: $color-text;
+    transform: scale(1.12);
+  }
+}
+
+// Violet button that turns green.
+@mixin button-violet {
+  @include button;
+  background-color: $color-accent-violet;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-accent-green;
+    color: $color-bg;
+  }
+}
+
+// Button with a green outline that fills on hover.
+@mixin button-outline {
+  @include button;
+  border-color: $color-accent-green;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-accent-green;
+    color: $color-bg;
+  }
+}
+
+// Soft colored shape behind a section. The section needs position: relative and isolation: isolate.
+@mixin glow($color, $size) {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: $size;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, $color, transparent);
+  opacity: 0.4;
+  pointer-events: none;
 }

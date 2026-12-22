@@ -121,6 +121,10 @@ export class Contact {
     if (isSent) this.resetForm(form);
   }
 
+  /**
+   * Empties the form and hides all errors again.
+   * @param form The form that was sent.
+   */
   private resetForm(form: HTMLFormElement): void {
     form.reset();
     this.values.set(EMPTY_VALUES);

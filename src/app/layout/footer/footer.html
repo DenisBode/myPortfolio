@@ -1,25 +1,22 @@
 <footer class="footer">
-  <div class="footer__top">
-    <a
-      class="footer__top-link"
-      routerLink="/"
-      fragment="hero"
-      [attr.aria-label]="texts().footer.scrollToTop"
-    >
-      &#8593;
-    </a>
-  </div>
   <div class="footer__inner">
-    <a class="footer__logo" routerLink="/" fragment="hero" [attr.aria-label]="name">
-      <app-logo />
-    </a>
+    <div class="footer__brand">
+      <a class="footer__logo" routerLink="/" fragment="hero" [attr.aria-label]="name">
+        <app-logo />
+      </a>
+      <nav [attr.aria-label]="texts().footer.legalNavigation">
+        <ul class="footer__list">
+          <li>
+            <a class="footer__link" routerLink="/impressum">{{ texts().footer.legalNotice }}</a>
+          </li>
+          <li>
+            <a class="footer__link" routerLink="/datenschutz">{{ texts().footer.privacy }}</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
 
-    <p class="footer__copyright">© {{ year }} {{ name }}</p>
-
-    <nav class="footer__legal" [attr.aria-label]="texts().footer.legalNavigation">
-      <a class="footer__link" routerLink="/impressum">{{ texts().footer.legalNotice }}</a>
-      <a class="footer__link" routerLink="/datenschutz">{{ texts().footer.privacy }}</a>
-    </nav>
+    <p class="footer__copyright">© {{ name }} {{ year }}</p>
 
     <ul class="footer__socials">
       @for (social of socials; track social.key) {
@@ -27,8 +24,8 @@
           <a
             class="footer__social"
             [href]="social.href"
-            target="_blank"
-            rel="noopener noreferrer"
+            [attr.target]="social.isExternal ? '_blank' : null"
+            [attr.rel]="social.isExternal ? 'noopener noreferrer' : null"
             [attr.aria-label]="texts().hero.socialLabels[social.key]"
           >
             <img [src]="social.icon" alt="" width="30" height="30" />

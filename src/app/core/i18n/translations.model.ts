@@ -2,13 +2,14 @@
 export type Language = 'de' | 'en';
 
 /** Keys of the links shown in the main navigation. */
-export type NavigationLinkKey = 'aboutMe' | 'skills' | 'portfolio';
+export type NavigationLinkKey = 'aboutMe' | 'skills' | 'portfolio' | 'contact';
 
 /** Texts used by the header and the main navigation. */
 export interface NavigationTexts {
   aboutMe: string;
   skills: string;
   portfolio: string;
+  contact: string;
   mainNavigation: string;
   languageSwitch: string;
   openMenu: string;
@@ -42,6 +43,8 @@ export interface AboutMeTexts {
 export interface SkillsTexts {
   heading: string;
   intro: string;
+  learning: string;
+  learningBubble: string;
   ctaBefore: string;
   ctaHighlight: string;
   ctaAfter: string;
@@ -128,6 +131,13 @@ export interface FooterTexts {
   scrollToTop: string;
 }
 
+/** Texts of the hidden menu that switches projects on and off. */
+export interface ProjectSwitchTexts {
+  title: string;
+  hint: string;
+  close: string;
+}
+
 /** All translatable texts of the portfolio. */
 export interface Translations {
   navigation: NavigationTexts;
@@ -138,4 +148,5 @@ export interface Translations {
   testimonials: TestimonialsTexts;
   contact: ContactTexts;
   footer: FooterTexts;
+  projectSwitch: ProjectSwitchTexts;
 }

@@ -7,7 +7,10 @@ describe('Skills', () => {
   let element: HTMLElement;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({ imports: [Skills], providers: [provideRouter([])] }).compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [Skills],
+      providers: [provideRouter([])],
+    }).compileComponents();
     TestBed.inject(TranslationService).setLanguage('en');
     const fixture = TestBed.createComponent(Skills);
     await fixture.whenStable();
@@ -22,14 +25,24 @@ describe('Skills', () => {
     expect(element.querySelector('h2')?.textContent).toContain('Skills');
   });
 
-  it('should show a tile with icon and name for every skill', () => {
+  it('should show a tile for every skill plus the learning tile', () => {
     const items = element.querySelectorAll('.skills__item');
-    expect(items.length).toBe(14);
-    expect(element.querySelectorAll('.skills__icon').length).toBe(14);
+    expect(items.length).toBe(15);
+    expect(element.querySelectorAll('.skills__icon').length).toBe(15);
+    expect(element.querySelector('.skills__item--learning')?.textContent).toContain(
+      'Continually learning',
+    );
   });
 
   it('should offer a button that leads to the contact section', () => {
     const button = element.querySelector('.skills__button');
     expect(button?.textContent).toContain('Get in touch');
+  });
+
+  it('should name what is being learned in the bubble of the learning tile', () => {
+    const bubble = element.querySelector('.skills__bubble');
+    expect(bubble?.textContent).toContain('Python');
+    expect(bubble?.textContent).toContain('Docker');
+    expect(bubble?.textContent).toContain('C#');
   });
 });

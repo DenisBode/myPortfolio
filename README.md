@@ -1,59 +1,75 @@
-# Portfolio
+# Portfolio – Denis Bode
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+My personal portfolio website as a frontend developer, built with Angular.
 
-## Development server
+**Live:** https://denis-bode.de
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- Single-page layout with the sections Hero, About me, Skills, Portfolio, Testimonials and Contact
+- German / English language switch (starts with the browser language), including the legal pages
+- Responsive design down to 320 px with a slide-in menu on small screens and a widescreen layout from 1440 px
+- Portfolio with topic filter, live links and GitHub links
+- Contact form with its own validation on blur, sent by a small PHP script on the server
+- Elements fade in on scroll (own directive, respects `prefers-reduced-motion`)
+- Legal notice and privacy policy
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech stack
 
-## Code scaffolding
+- Angular 22 (standalone components, signals, new control flow)
+- TypeScript
+- SCSS in the 7-1 pattern, BEM class names
+- PHP (mail delivery of the contact form)
+- Vitest (unit tests)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Projects shown
 
-```bash
-ng generate component component-name
-```
+| Project | Tech | Live |
+| --- | --- | --- |
+| Join | HTML, CSS, JavaScript, Firebase | https://join.denis-bode.de |
+| El Pollo Loco | HTML, CSS, JavaScript, Canvas | https://elpolloloco.denis-bode.de |
+| Pokédex | HTML, CSS, JavaScript, REST API | https://pokedex.denis-bode.de |
+| PollApp | Angular, TypeScript, Supabase | https://pollapp.denis-bode.de |
+| Golden Basar | Angular, TypeScript, Firebase | https://golden-basar.denis-bode.de |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Getting started
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+Then open http://localhost:4200. The contact form needs PHP and therefore only works on the server.
 
-For end-to-end (e2e) testing, run:
+## Tests
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Build and deployment
 
-## Additional Resources
+```bash
+npm run build
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The output is in `dist/portfolio/browser`. [DEPLOY.md](DEPLOY.md) describes the upload to the web server,
+the mail configuration and the checks after the upload.
+
+## Project structure
+
+```
+src/app/
+  core/       data, texts (de.ts, en.ts), services, directives, validation
+  layout/     header, footer, logo
+  pages/      home, legal notice, privacy policy
+  sections/   hero, about-me, skills, portfolio, testimonials, contact
+src/styles/   global SCSS in the 7-1 pattern
+public/       images, icons, .htaccess, send-mail.php
+```
+
+## Contact
+
+- Website: https://denis-bode.de
+- LinkedIn: https://www.linkedin.com/in/denis-sven-bode-981b4223b
+- GitHub: https://github.com/DenisBode

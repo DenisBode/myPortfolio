@@ -2,40 +2,72 @@
 @use '../../../styles/abstracts/mixins' as *;
 
 .about-me {
+  position: relative;
+  isolation: isolate;
   scroll-margin-top: $header-height;
 
+  // Soft violet shape behind the photo.
+  &::before {
+    @include glow($color-accent-violet, 46rem);
+    top: -5rem;
+    right: max(-12.5rem, calc((100% - #{$content-max-width}) / 2 - 12.5rem));
+  }
+
   &__inner {
-    box-sizing: border-box;
-    max-width: $content-max-width;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 3rem;
-    min-height: 100vh;
+    gap: 4rem;
+    box-sizing: border-box;
+    max-width: $content-max-width;
     margin-inline: auto;
-    padding: 5rem $page-padding-inline;
+    padding: $section-padding-block $page-padding-inline;
 
     @include mobile {
-      flex-direction: column;
-      align-items: stretch;
-      min-height: auto;
-      padding: 3rem $page-padding-inline-mobile;
+      flex-direction: column-reverse;
+      padding-inline: $page-padding-inline-mobile;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    max-width: 29.375rem;
+  }
+
+  // The photo with the green line that runs to the right screen edge.
+  &__photo-wrap {
+    position: relative;
+    flex-shrink: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      width: 50vw;
+      height: $line-width;
+      background-color: $color-accent-green;
+
+      @include mobile {
+        display: none;
+      }
+    }
+
+    // The phone layout of the design has no second photo.
+    @include phone {
+      display: none;
     }
   }
 
   &__photo {
     box-sizing: border-box;
-    flex-shrink: 0;
-    width: min(26rem, 35vw);
+    width: clamp(15rem, 31vw, 28.125rem);
     aspect-ratio: 1;
     overflow: hidden;
-    border: 0.25rem solid $color-accent-green;
+    border: $line-width solid $color-accent-green;
     border-radius: 50%;
-
-    @include mobile {
-      align-self: center;
-      width: min(18rem, 100%);
-    }
   }
 
   &__portrait {
@@ -44,47 +76,42 @@
     height: 100%;
     object-fit: cover;
     object-position: 50% 0;
-    // Nahaufnahme: Platzhalter, bis ein eigenes zweites Foto vorliegt
+    // Close-up of the hero photo until there is a second photo.
     transform: scale(1.7);
     transform-origin: 50% 12%;
   }
 
   &__heading {
     margin: 0;
+    white-space: nowrap;
   }
 
   &__intro {
-    max-width: 28rem;
-    margin: 2rem 0 0;
+    margin: 0;
     font-size: $font-size-body;
-
-    @include mobile {
-      font-size: $font-size-m-body;
-    }
   }
 
   &__points {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    max-width: 28rem;
-    margin: 2rem 0 0;
+    gap: 1.75rem;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
   &__point {
     display: flex;
-    align-items: flex-start;
-    gap: 1rem;
+    align-items: center;
+    gap: 1.5rem;
   }
 
   &__icon {
     flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
     object-fit: contain;
-    transition: transform 100ms ease-in-out;
+    transition: transform $transition;
   }
 
   &__point:hover &__icon {
@@ -94,9 +121,5 @@
   &__point-text {
     margin: 0;
     font-size: $font-size-body;
-
-    @include mobile {
-      font-size: $font-size-m-body;
-    }
   }
 }

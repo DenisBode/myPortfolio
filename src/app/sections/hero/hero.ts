@@ -24,7 +24,17 @@ export class Hero {
   protected readonly profile = PROFILE;
   protected readonly socialLinks: SocialLink[] = [
     { key: 'github', href: PROFILE.githubUrl, icon: 'assets/icons/github.svg', isExternal: true },
-    { key: 'mail', href: `mailto:${PROFILE.email}`, icon: 'assets/icons/mail.svg', isExternal: false },
-    { key: 'linkedin', href: PROFILE.linkedinUrl, icon: 'assets/icons/linkedin.svg', isExternal: true },
+    {
+      key: 'mail',
+      href: `mailto:${PROFILE.email}`,
+      icon: 'assets/icons/mail.svg',
+      isExternal: false,
+    },
+    {
+      key: 'linkedin',
+      href: PROFILE.linkedinUrl,
+      icon: 'assets/icons/linkedin.svg',
+      isExternal: true,
+    },
   ];
 }

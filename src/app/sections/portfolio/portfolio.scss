@@ -1,39 +1,44 @@
 @use '../../../styles/abstracts/variables' as *;
 @use '../../../styles/abstracts/mixins' as *;
 
-$transition: 100ms ease-in-out;
-
 .portfolio {
+  position: relative;
+  isolation: isolate;
   overflow-x: clip;
   scroll-margin-top: $header-height;
+
+  // Soft green shape at the top left, violet one further down.
+  &::before {
+    @include glow($color-accent-green, 46rem);
+    top: -6rem;
+    left: max(-25rem, calc((100% - #{$content-max-width}) / 2 - 25rem));
+  }
+
+  &::after {
+    @include glow($color-accent-violet, 46rem);
+    top: 45%;
+    left: max(-22rem, calc((100% - #{$content-max-width}) / 2 - 22rem));
+  }
 
   &__inner {
     box-sizing: border-box;
     max-width: $content-max-width;
     margin-inline: auto;
-    padding: 5rem $page-padding-inline;
+    padding: $section-padding-block $page-padding-inline;
 
     @include mobile {
-      padding: 3rem $page-padding-inline-mobile;
+      padding-inline: $page-padding-inline-mobile;
     }
   }
 
   &__heading {
     @include section-heading($before: 6.5rem, $after: 50vw);
-
-    @include mobile {
-      margin: 0;
-      text-align: left;
-
-      &::before {
-        display: none;
-      }
-    }
+    white-space: nowrap;
   }
 
   &__subtitle {
     max-width: 36rem;
-    margin: 1.5rem auto 0;
+    margin: 2.5rem auto 0;
     font-size: $font-size-body;
     text-align: center;
   }
@@ -41,8 +46,9 @@ $transition: 100ms ease-in-out;
   &__filters {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 1rem;
-    margin-top: 2rem;
+    margin-top: 2.5rem;
   }
 
   &__filter {
@@ -69,8 +75,8 @@ $transition: 100ms ease-in-out;
   &__list {
     display: flex;
     flex-direction: column;
-    gap: 3rem;
-    margin: 3rem 0 0;
+    gap: $section-padding-block;
+    margin: 5rem 0 0;
     padding: 0;
     list-style: none;
   }
@@ -81,41 +87,25 @@ $transition: 100ms ease-in-out;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 3rem;
+    gap: 5rem;
 
     @include mobile {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      border: 1px solid $color-border-muted;
-      border-radius: 1.5rem;
-    }
-
-    @media (min-width: #{$breakpoint-mobile + 1}) {
-      &:nth-child(odd) {
-        .portfolio__preview {
-          grid-column: 1;
-          grid-row: 1;
-          justify-self: end;
-        }
-
-        .portfolio__body {
-          grid-column: 2;
-          grid-row: 1;
-          justify-self: start;
-          text-align: left;
-        }
-
-        .portfolio__links {
-          justify-content: flex-start;
-        }
-      }
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
     }
   }
 
   &__preview {
     justify-self: start;
     min-width: 0;
+
+    @include desktop {
+      .portfolio__card:nth-child(odd) & {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: end;
+      }
+    }
 
     @include mobile {
       grid-row: 1;
@@ -126,22 +116,30 @@ $transition: 100ms ease-in-out;
   &__image {
     display: block;
     width: 100%;
-    max-width: 33.5rem;
+    max-width: 30rem;
     height: auto;
   }
 
   &__body {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.5rem;
     justify-self: end;
-    max-width: 30rem;
+    max-width: 31.25rem;
     text-align: right;
 
+    @include desktop {
+      .portfolio__card:nth-child(odd) & {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: start;
+        text-align: left;
+      }
+    }
+
     @include mobile {
-      justify-self: stretch;
-      max-width: none;
-      text-align: left;
+      justify-self: center;
+      text-align: center;
     }
   }
 
@@ -168,52 +166,35 @@ $transition: 100ms ease-in-out;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 1.5rem;
-    margin-top: 0.5rem;
+    gap: 1.5rem 4rem;
+    margin-top: 1rem;
+
+    @include desktop {
+      .portfolio__card:nth-child(odd) & {
+        justify-content: flex-start;
+      }
+    }
 
     @include mobile {
-      justify-content: flex-start;
+      justify-content: center;
+      gap: 1.5rem;
     }
   }
 
   &__private {
     color: $color-surface-neutral;
-    font-size: $font-size-label;
+    font-size: $font-size-body;
   }
 
   &__link {
-    padding: 0.625rem 2rem;
-    border: 1px solid transparent;
-    border-radius: 0.5rem;
-    color: $color-text;
-    font-size: $font-size-subtitles;
-    text-decoration: none;
     white-space: nowrap;
-    transition:
-      background-color $transition,
-      border-color $transition,
-      color $transition;
 
     &--live {
-      background-color: $color-accent-violet;
-      border-color: $color-accent-violet;
-
-      &:hover,
-      &:focus-visible {
-        background-color: $color-accent-green;
-        border-color: $color-accent-green;
-        color: $color-bg;
-      }
+      @include button-violet;
     }
 
     &--github {
-      border-color: $color-accent-green;
-
-      &:hover,
-      &:focus-visible {
-        background-color: $color-accent-green;
-        color: $color-bg;
-      }
+      @include button-outline;
     }
   }
 }

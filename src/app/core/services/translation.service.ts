@@ -11,6 +11,7 @@ export class TranslationService {
   readonly language = signal<Language>(this.detectLanguage());
   readonly texts = computed<Translations>(() => TRANSLATIONS[this.language()]);
 
+  /** Keeps the lang attribute of the page in step with the chosen language. */
   constructor() {
     effect(() => {
       document.documentElement.lang = this.language();

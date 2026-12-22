@@ -24,10 +24,13 @@ describe('Footer', () => {
     expect(links[1].getAttribute('href')).toBe('/datenschutz');
   });
 
-  it('should link only GitHub and LinkedIn', () => {
-    const socials = element.querySelectorAll<HTMLAnchorElement>('.footer__social');
-    expect(socials.length).toBe(2);
-    socials.forEach((social) => expect(social.href.startsWith('https://')).toBe(true));
+  it('should link only GitHub, e-mail and LinkedIn', () => {
+    const socials = Array.from(element.querySelectorAll<HTMLAnchorElement>('.footer__social'));
+    expect(socials.length).toBe(3);
+    expect(socials[1].getAttribute('href')).toMatch(/^mailto:/);
+    const external = socials.filter((social) => social.target === '_blank');
+    expect(external.length).toBe(2);
+    external.forEach((social) => expect(social.href.startsWith('https://')).toBe(true));
   });
 
   it('should show the copyright with the name', () => {

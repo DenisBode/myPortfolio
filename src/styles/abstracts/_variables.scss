@@ -4,9 +4,9 @@ $color-footer: #141d2f;
 $color-text: #ffffff;
 $color-accent-green: #70e61c;
 $color-accent-violet: #9747ff;
-$color-surface-neutral: #b6b6b6;
+$color-surface-neutral: #b2b2b2;
 $color-border-muted: #414856;
-$color-error: #ff6b6b; // validation errors, not part of the Figma palette
+$color-error: #ff6b6b; // validation errors, light enough to be readable on the dark background
 
 // Typography
 $font-family-base: 'Poppins', sans-serif;
@@ -25,20 +25,26 @@ $font-size-t4: 2.8125rem; // 45px
 $font-size-t5: 2rem; // 32px, Bold: "Looking for another skill"
 $font-size-subtitles: 1.4375rem; // 23px, navigation, buttons, e-mail, scroll down
 $font-size-body: 1rem; // 16px
-$font-size-label: 0.875rem; // 14px
 $font-size-role: 3.625rem; // 58px, Regular: FRONTEND DEVELOPER
 
 // Font sizes mobile
 $font-size-m-name: 2.75rem; // 44px, Bold: Dominik Roth
-$font-size-m-h2: 2.8125rem; // 45px, Bold: About me, My skills
+$font-size-m-h2: 3rem; // 48px, smallest size of the section headings
 $font-size-m-body: 1rem; // 16px
 
-// Breakpoints (assumption, to be checked against Figma)
-$breakpoint-mobile: 768px;
+// Breakpoints
+$breakpoint-mobile: 900px; // below: one column and burger menu
+$breakpoint-phone: 600px; // below: phone layout details
+$breakpoint-small: 400px; // below: smaller buttons
 $breakpoint-widescreen: 1440px; // from Figma: widescreen layout starts here
 
 // Layout
 $content-max-width: 90rem; // 1440px
-$header-height: 6.25rem; // 100px
-$page-padding-inline: 6.25rem; // 100px
-$page-padding-inline-mobile: 1.25rem; // 20px
+$header-height: 6.4375rem; // 103px
+$page-padding-inline: 6rem; // 96px
+$page-padding-inline-mobile: 1.5rem; // 24px
+$section-padding-block: 7.5rem; // 120px
+$line-width: 4px; // decorative lines
+
+// Motion
+$transition: 125ms ease;

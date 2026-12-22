@@ -11,6 +11,33 @@
           <span class="skills__name">{{ skill.name }}</span>
         </li>
       }
+      <li
+        class="skills__item skills__item--learning"
+        tabindex="0"
+        aria-describedby="skills-learning-bubble"
+        appReveal
+        [revealDelay]="skills.length * 60"
+      >
+        <img
+          class="skills__icon"
+          src="assets/icons/continuous-learning.svg"
+          alt=""
+          width="64"
+          height="64"
+        />
+        <span class="skills__name">{{ texts().skills.learning }}</span>
+        <div class="skills__bubble" id="skills-learning-bubble" role="tooltip">
+          <p class="skills__bubble-text">{{ texts().skills.learningBubble }}</p>
+          <ul class="skills__bubble-list">
+            @for (skill of learning; track skill.name) {
+              <li class="skills__bubble-item">
+                <img class="skills__bubble-icon" [src]="skill.icon" alt="" width="40" height="40" />
+                <span>{{ skill.name }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </li>
     </ul>
     <div class="skills__cta" appReveal="right" [revealDelay]="150">
       <h3 class="skills__cta-title">
