@@ -12,7 +12,7 @@ export const PROFILE: Profile = {
   name: 'Denis Bode',
   street: 'Buchenweg 2',
   postalCodeAndCity: '89179 Beimerstetten',
-  email: 'denis.bode@gmx.de',
+  email: 'info@denis-bode.de',
   githubUrl: 'https://github.com/DenisBode',
   linkedinUrl: 'https://www.linkedin.com/in/denis-sven-bode-981b4223b',
 };
