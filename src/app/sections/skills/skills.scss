@@ -13,7 +13,7 @@
     top: 12.5rem;
     left: calc(#{$content-edge} - 38.75rem);
 
-    @include mobile {
+    @include laptop {
       top: 40%;
       left: -27.5rem;
       width: 37.5rem;
@@ -34,14 +34,17 @@
     margin-inline: auto;
     padding: $section-padding-block $page-padding-inline;
 
-    // Mobile: heading, icons, call to action, everything centered.
-    @include mobile {
+    // Laptop and smaller: heading, icons, call to action, everything centered.
+    @include laptop {
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
         'intro'
         'list'
         'cta';
       gap: 3rem;
+    }
+
+    @include mobile {
       padding-inline: $page-padding-inline-mobile;
     }
   }
@@ -54,7 +57,7 @@
     gap: 1.5rem;
     text-align: right;
 
-    @include mobile {
+    @include laptop {
       align-items: center;
       text-align: center;
     }
@@ -100,18 +103,20 @@
   &__list {
     grid-area: list;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.5rem clamp(1rem, 4vw, 4rem);
+    // Nine skills plus the learning tile: two full rows of five.
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2.5rem clamp(0.5rem, 1.5vw, 2rem);
     margin: 0;
     padding: 0;
     list-style: none;
 
     @include mobile {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2rem;
+      gap: 2rem 1rem;
     }
 
+    // Phone: three columns, the learning tile sits alone in the last row (see below).
     @include phone {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem 0.5rem;
     }
   }
@@ -157,17 +162,22 @@
     color: $color-accent-violet;
     font-weight: $font-weight-bold;
     cursor: help;
+
+    // Tenth tile on a three column grid: centered in the last row.
+    @include phone {
+      grid-column: 2;
+    }
   }
 
   // White speech bubble above the learning tile, shown on hover and keyboard focus.
   &__bubble {
     position: absolute;
+    right: 0;
     bottom: calc(100% + 1rem);
-    left: 50%;
     z-index: 1;
     box-sizing: border-box;
     width: max-content;
-    max-width: 17.5rem;
+    max-width: min(17.5rem, calc(100vw - 3rem));
     padding: 1rem 1.5rem;
     border-radius: 1.25rem;
     background-color: $color-text;
@@ -176,35 +186,33 @@
     text-align: center;
     opacity: 0;
     visibility: hidden;
-    transform: translate(-50%, 0.5rem);
+    transform: translateY(0.5rem);
     transition:
       opacity 125ms,
       transform 125ms,
       visibility 125ms;
     pointer-events: none;
 
-    // Small arrow pointing down to the tile.
+    // Small arrow pointing down to the tile, which is in the last column: the bubble opens to the left.
     &::after {
       content: '';
       position: absolute;
       top: 100%;
-      left: 50%;
+      right: 2rem;
       border: 0.625rem solid transparent;
       border-top-color: $color-text;
-      transform: translateX(-50%);
     }
 
-    // The tile is in the last column on small screens: keep the bubble inside the page.
-    @include mobile {
-      right: 0;
-      left: auto;
-      max-width: 15rem;
-      transform: translateY(0.5rem);
+    // Phone: the tile is centered in the last row, so the bubble is centered too.
+    @include phone {
+      right: auto;
+      left: 50%;
+      transform: translate(-50%, 0.5rem);
 
       &::after {
-        right: 2rem;
-        left: auto;
-        transform: none;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
       }
     }
   }
@@ -213,10 +221,10 @@
   &__item--learning:focus-visible &__bubble {
     opacity: 1;
     visibility: visible;
-    transform: translate(-50%, 0);
+    transform: none;
 
-    @include mobile {
-      transform: none;
+    @include phone {
+      transform: translate(-50%, 0);
     }
   }
 

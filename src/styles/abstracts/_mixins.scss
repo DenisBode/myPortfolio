@@ -6,6 +6,12 @@
   }
 }
 
+@mixin laptop {
+  @media (max-width: $breakpoint-laptop) {
+    @content;
+  }
+}
+
 @mixin compact {
   @media (max-width: $breakpoint-compact) {
     @content;

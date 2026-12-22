@@ -27,8 +27,8 @@ describe('Skills', () => {
 
   it('should show a tile for every skill plus the learning tile', () => {
     const items = element.querySelectorAll('.skills__item');
-    expect(items.length).toBe(15);
-    expect(element.querySelectorAll('.skills__icon').length).toBe(15);
+    expect(items.length).toBe(10);
+    expect(element.querySelectorAll('.skills__icon').length).toBe(10);
     expect(element.querySelector('.skills__item--learning')?.textContent).toContain(
       'Continually learning',
     );
