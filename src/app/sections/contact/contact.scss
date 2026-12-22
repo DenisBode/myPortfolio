@@ -152,8 +152,8 @@
     font-size: $font-size-body;
     line-height: 1.25rem;
 
-    // Long messages wrap on small screens: keep room for two lines.
-    @include mobile {
+    // Long messages wrap while the form is narrow: keep room for two lines.
+    @include compact {
       min-height: 2.5rem;
     }
   }

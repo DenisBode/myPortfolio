@@ -33,6 +33,7 @@ $font-size-m-h2: 3rem; // 48px, smallest size of the section headings
 $font-size-m-body: 1rem; // 16px
 
 // Breakpoints
+$breakpoint-compact: 1200px; // below: the contact form is narrow, error texts may wrap
 $breakpoint-mobile: 900px; // below: one column and burger menu
 $breakpoint-phone: 600px; // below: phone layout details
 $breakpoint-small: 400px; // below: smaller buttons
