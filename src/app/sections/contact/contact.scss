@@ -134,7 +134,13 @@
       caret-color: $color-text;
     }
 
+    // A field that was left keeps its colour: green when it is correct, red when it is not.
+    &--valid {
+      border-color: $color-accent-green;
+    }
+
     &--invalid,
+    &--invalid:hover,
     &--invalid:focus-visible {
       border-color: $color-error;
     }
@@ -179,6 +185,10 @@
 
     &:hover {
       background-color: color-mix(in srgb, $color-accent-green, transparent 75%);
+    }
+
+    &--invalid {
+      border-color: $color-error;
     }
 
     &:checked::after {

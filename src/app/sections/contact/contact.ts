@@ -133,6 +133,15 @@ export class Contact {
   }
 
   /**
+   * Tells whether a field was visited and is correct, so that it stays green after the focus left.
+   * @param field The field to look at.
+   * @returns True when the field was left and has no error.
+   */
+  protected isFieldValid(field: ContactField): boolean {
+    return this.touched()[field] && this.currentErrors()[field] === null;
+  }
+
+  /**
    * Gives the text that tells the visitor how sending went.
    * @returns The translated feedback, empty while nothing was sent.
    */
