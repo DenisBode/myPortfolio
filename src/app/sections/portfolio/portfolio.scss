@@ -7,17 +7,28 @@
   overflow-x: clip;
   scroll-margin-top: $header-height;
 
-  // Soft green shape at the top left, violet one further down.
+  // Shapes from the design: green at the top left, violet further down.
   &::before {
-    @include glow($color-accent-green, 46rem);
-    top: -6rem;
-    left: max(-25rem, calc((100% - #{$content-max-width}) / 2 - 25rem));
+    @include shadow-shape('shadow-green-skills-portfolio.svg', 56.25rem, '898 / 976');
+    top: -6.25rem;
+    left: calc(#{$content-edge} - 25rem);
+
+    @include mobile {
+      top: 2.5rem;
+      left: -29.375rem;
+      width: 37.5rem;
+    }
   }
 
   &::after {
-    @include glow($color-accent-violet, 46rem);
+    @include shadow-shape('shadow-violet-portfolio.svg', 51.875rem, '827 / 934');
     top: 45%;
-    left: max(-22rem, calc((100% - #{$content-max-width}) / 2 - 22rem));
+    left: calc(#{$content-edge} - 21.875rem);
+
+    @include mobile {
+      left: -25rem;
+      width: 37.5rem;
+    }
   }
 
   &__inner {

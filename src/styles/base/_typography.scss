@@ -22,8 +22,7 @@ h1 {
   }
 }
 
+// Section headings shrink with the screen, from 90px down to 48px.
 h2 {
-  @include mobile {
-    font-size: $font-size-m-h2;
-  }
+  font-size: clamp($font-size-m-h2, 6.5vw, $font-size-t2);
 }

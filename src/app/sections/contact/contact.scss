@@ -8,11 +8,17 @@
   border-bottom: $line-width solid $color-accent-green;
   scroll-margin-top: $header-height;
 
-  // Soft violet shape at the bottom left.
+  // Violet shape from the design at the bottom left.
   &::before {
-    @include glow($color-accent-violet, 56rem);
-    bottom: -22rem;
-    left: max(-28rem, calc((100% - #{$content-max-width}) / 2 - 28rem));
+    @include shadow-shape('shadow-violet-contact.svg', 67.5rem, '1083 / 939');
+    bottom: -18.75rem;
+    left: calc(#{$content-edge} - 28.125rem);
+
+    @include mobile {
+      bottom: -13.75rem;
+      left: -20.625rem;
+      width: 43.75rem;
+    }
   }
 
   &__inner {

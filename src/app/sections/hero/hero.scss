@@ -2,7 +2,6 @@
 @use '../../../styles/abstracts/mixins' as *;
 
 $portrait-width: 32.5rem; // 520px
-$glow-blur: 5rem;
 $font-size-m-role: 1.5rem; // 24px, estimated
 $font-size-m-greeting: 1.5rem; // 24px, estimated
 
@@ -91,27 +90,29 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
       }
     }
 
+    // Blurred shapes from the design behind the portrait.
     &::before,
     &::after {
       content: '';
       position: absolute;
-      width: 60%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      filter: blur($glow-blur);
-      opacity: 0.7;
+      background: center / contain no-repeat;
+      pointer-events: none;
     }
 
     &::before {
-      bottom: 15%;
-      left: -10%;
-      background-color: var(--color-accent-violet);
+      bottom: -5%;
+      left: -35%;
+      width: 80%;
+      aspect-ratio: 541 / 794;
+      background-image: url('/assets/img/shadow-violet-hero.svg');
     }
 
     &::after {
-      top: 25%;
-      right: -10%;
-      background-color: var(--color-accent-green);
+      top: 5%;
+      right: -40%;
+      width: 90%;
+      aspect-ratio: 597 / 689;
+      background-image: url('/assets/img/shadow-green-hero.svg');
     }
   }
 

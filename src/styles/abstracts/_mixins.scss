@@ -130,15 +130,17 @@
   }
 }
 
-// Soft colored shape behind a section. The section needs position: relative and isolation: isolate.
-@mixin glow($color, $size) {
+// Distance between the screen edge and the content area on wide screens, 0 otherwise.
+$content-edge: max(0px, calc((100% - #{$content-max-width}) / 2));
+
+// Blurred colored shape from the design behind a section.
+// The section needs position: relative and isolation: isolate.
+@mixin shadow-shape($file, $width, $ratio) {
   content: '';
   position: absolute;
   z-index: -1;
-  width: $size;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, $color, transparent);
-  opacity: 0.4;
+  width: $width;
+  aspect-ratio: #{$ratio};
+  background: url('/assets/img/#{$file}') center / contain no-repeat;
   pointer-events: none;
 }

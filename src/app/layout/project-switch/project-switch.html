@@ -1,0 +1,33 @@
+@if (visibility.isMenuOpen()) {
+  <div class="project-switch" (click)="onOverlayClick($event)">
+    <div
+      class="project-switch__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-switch-title"
+    >
+      <h2 class="project-switch__title" id="project-switch-title">
+        {{ texts().projectSwitch.title }}
+      </h2>
+      <p class="project-switch__hint">{{ texts().projectSwitch.hint }}</p>
+      <ul class="project-switch__list">
+        @for (project of projects; track project.key) {
+          <li>
+            <label class="project-switch__item">
+              <input
+                class="project-switch__checkbox"
+                type="checkbox"
+                [checked]="!visibility.isHidden(project.key)"
+                (change)="visibility.toggle(project.key)"
+              />
+              {{ project.name }}
+            </label>
+          </li>
+        }
+      </ul>
+      <button class="project-switch__close" type="button" (click)="visibility.closeMenu()">
+        {{ texts().projectSwitch.close }}
+      </button>
+    </div>
+  </div>
+}

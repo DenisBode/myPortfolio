@@ -1,17 +1,27 @@
 <section class="testimonials" id="testimonials" [attr.aria-label]="texts().testimonials.heading">
   <div class="testimonials__inner" appReveal>
     <h2 class="testimonials__heading">{{ texts().testimonials.heading }}</h2>
-    <div class="testimonials__item" aria-live="polite">
-      <figure class="testimonials__card">
-        <blockquote class="testimonials__quote">
-          {{ texts().testimonials.items[current().key].quote }}
-        </blockquote>
-        <figcaption class="testimonials__author">
-          <span class="testimonials__line" aria-hidden="true"></span>
-          {{ texts().testimonials.items[current().key].author }} -
-          {{ texts().testimonials.items[current().key].role }}
-        </figcaption>
-      </figure>
+    <div class="testimonials__slide">
+      <div class="testimonials__stack">
+        @for (testimonial of testimonials; track testimonial.key; let i = $index) {
+          <figure
+            class="testimonials__card"
+            [class.testimonials__card--active]="i === index()"
+            [attr.aria-hidden]="i === index() ? null : 'true'"
+          >
+            <blockquote class="testimonials__quote">
+              {{ texts().testimonials.items[testimonial.key].quote }}
+            </blockquote>
+            <figcaption class="testimonials__author">
+              <span class="testimonials__line" aria-hidden="true"></span>
+              <cite class="testimonials__cite">
+                {{ texts().testimonials.items[testimonial.key].author }} -
+                {{ texts().testimonials.items[testimonial.key].role }}
+              </cite>
+            </figcaption>
+          </figure>
+        }
+      </div>
       <span class="testimonials__avatar" aria-hidden="true">
         @if (current().photo; as photo) {
           <img
@@ -37,18 +47,15 @@
         >
           &#8592;
         </button>
-        <span class="testimonials__counter">{{ index() + 1 }} / {{ testimonials.length }}</span>
-        <div class="testimonials__dots">
-          @for (testimonial of testimonials; track testimonial.key; let i = $index) {
-            <button
-              class="testimonials__dot"
-              type="button"
-              [attr.aria-label]="texts().testimonials.showItem + ' ' + (i + 1)"
-              [attr.aria-current]="i === index() ? 'true' : null"
-              (click)="select(i)"
-            ></button>
-          }
-        </div>
+        @for (testimonial of testimonials; track testimonial.key; let i = $index) {
+          <button
+            class="testimonials__dot"
+            type="button"
+            [attr.aria-label]="texts().testimonials.showItem + ' ' + (i + 1)"
+            [attr.aria-current]="i === index() ? 'true' : null"
+            (click)="select(i)"
+          ></button>
+        }
         <button
           class="testimonials__arrow"
           type="button"

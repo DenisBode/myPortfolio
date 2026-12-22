@@ -6,11 +6,17 @@
   isolation: isolate;
   overflow-x: clip;
 
-  // Soft violet shape at the right edge.
+  // Violet shape from the design at the right edge.
   &::before {
-    @include glow($color-accent-violet, 46rem);
-    top: -14rem;
-    right: max(-28rem, calc((100% - #{$content-max-width}) / 2 - 28rem));
+    @include shadow-shape('shadow-violet-about-me.svg', 56.25rem, '740 / 736');
+    top: -13.75rem;
+    right: calc(#{$content-edge} - 35rem);
+
+    @include mobile {
+      top: -11.25rem;
+      right: -23.75rem;
+      width: 37.5rem;
+    }
   }
 
   &__inner {

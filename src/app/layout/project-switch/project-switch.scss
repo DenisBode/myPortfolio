@@ -1,0 +1,70 @@
+@use '../../../styles/abstracts/variables' as *;
+@use '../../../styles/abstracts/mixins' as *;
+
+// Dark overlay with the dialog in the middle, above the fixed header.
+.project-switch {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $page-padding-inline-mobile;
+  background-color: rgb(0 0 0 / 70%);
+
+  &__dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-sizing: border-box;
+    width: min(100%, 28rem);
+    max-height: 100%;
+    padding: 2rem;
+    overflow-y: auto;
+    border: $line-width solid $color-accent-green;
+    border-radius: 1.875rem;
+    background-color: $color-bg;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: $font-size-t5;
+  }
+
+  &__hint {
+    margin: 0;
+    color: $color-surface-neutral;
+    font-size: $font-size-body;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: $font-size-subtitles;
+    cursor: pointer;
+  }
+
+  &__checkbox {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: $color-accent-green;
+    cursor: pointer;
+  }
+
+  &__close {
+    @include button-green;
+    align-self: center;
+  }
+}

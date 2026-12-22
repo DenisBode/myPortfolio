@@ -7,11 +7,17 @@
   overflow-x: clip;
   scroll-margin-top: $header-height;
 
-  // Soft green shape at the left edge.
+  // Green shape from the design at the left edge.
   &::before {
-    @include glow($color-accent-green, 46rem);
+    @include shadow-shape('shadow-green-skills-portfolio.svg', 56.25rem, '898 / 976');
     top: 12.5rem;
-    left: max(-30rem, calc((100% - #{$content-max-width}) / 2 - 30rem));
+    left: calc(#{$content-edge} - 38.75rem);
+
+    @include mobile {
+      top: 40%;
+      left: -27.5rem;
+      width: 37.5rem;
+    }
   }
 
   &__inner {

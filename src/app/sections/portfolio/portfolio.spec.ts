@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ProjectVisibilityService } from '../../core/services/project-visibility.service';
 import { TranslationService } from '../../core/services/translation.service';
 import { Portfolio } from './portfolio';
 
@@ -7,6 +8,7 @@ describe('Portfolio', () => {
   let element: HTMLElement;
 
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({ imports: [Portfolio] }).compileComponents();
     TestBed.inject(TranslationService).setLanguage('en');
     fixture = TestBed.createComponent(Portfolio);
@@ -56,5 +58,12 @@ describe('Portfolio', () => {
     const links = element.querySelectorAll<HTMLAnchorElement>('.portfolio__link');
     expect(links.length).toBe(9);
     links.forEach((link) => expect(link.href.startsWith('https://')).toBe(true));
+  });
+
+  it('should leave out a project that was switched off in the hidden menu', async () => {
+    TestBed.inject(ProjectVisibilityService).toggle('goldenBasar');
+    await fixture.whenStable();
+    expect(element.querySelectorAll('.portfolio__card').length).toBe(4);
+    expect(element.textContent).not.toContain('Golden Basar');
   });
 });

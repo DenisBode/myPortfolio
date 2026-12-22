@@ -6,11 +6,15 @@
   isolation: isolate;
   scroll-margin-top: $header-height;
 
-  // Soft violet shape behind the photo.
+  // Violet shape from the design behind the photo.
   &::before {
-    @include glow($color-accent-violet, 46rem);
+    @include shadow-shape('shadow-violet-about-me.svg', 46.25rem, '740 / 736');
     top: -5rem;
-    right: max(-12.5rem, calc((100% - #{$content-max-width}) / 2 - 12.5rem));
+    right: calc(#{$content-edge} - 12.5rem);
+
+    @include mobile {
+      display: none;
+    }
   }
 
   &__inner {
