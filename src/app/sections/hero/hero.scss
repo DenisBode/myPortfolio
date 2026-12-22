@@ -2,6 +2,8 @@
 @use '../../../styles/abstracts/mixins' as *;
 
 $portrait-width: 32.5rem; // 520px
+$portrait-ratio: 0.8; // image 800 x 1000
+$contact-block-height: 9rem; // socials row with its padding, plus some air
 $font-size-m-role: 1.5rem; // 24px, estimated
 $font-size-m-greeting: 1.5rem; // 24px, estimated
 
@@ -52,10 +54,17 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     padding: 0 $page-padding-inline;
 
     // Mobile order: title, button, socials, then the portrait.
+    // The portrait takes the remaining height, so the hero always fits the screen.
     @include mobile {
       gap: 2rem;
-      justify-content: center;
+      height: calc(100dvh - #{$header-height});
+      min-height: 0;
       padding: 1.5rem $page-padding-inline-mobile 0;
+
+      @include short-landscape {
+        gap: 0;
+        padding-top: 0.5rem;
+      }
     }
   }
 
@@ -68,18 +77,40 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
 
     @include mobile {
       display: contents;
+
+      // Sideways: portrait and text side by side, socials below.
+      @include short-landscape {
+        display: flex;
+        gap: 2rem;
+      }
     }
   }
 
   &__portrait {
     position: relative;
     flex-shrink: 0;
-    width: min($portrait-width, 38vw);
+    // Limited by width and by the screen height (header and socials row stay visible).
+    width: min(
+      $portrait-width,
+      38vw,
+      calc((100dvh - #{$header-height} - #{$contact-block-height}) * #{$portrait-ratio})
+    );
 
     @include mobile {
+      flex: 1 1 0;
       order: 3;
       align-self: center;
-      width: min(100%, 22rem);
+      width: auto;
+      min-height: 8rem;
+      max-width: min(100%, 22rem);
+      aspect-ratio: 4 / 5;
+
+      @include short-landscape {
+        flex: none;
+        order: 0;
+        width: calc((100dvh - #{$header-height} - 6.5rem) * #{$portrait-ratio});
+        min-height: 0;
+      }
     }
 
     // On widescreen the shapes move to the screen edges (see .hero::after).
@@ -123,6 +154,10 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     width: 100%;
     height: auto;
     object-fit: contain;
+
+    @include mobile {
+      height: 100%;
+    }
   }
 
   &__intro {
@@ -211,6 +246,10 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     @include mobile {
       order: 2;
       justify-content: center;
+
+      @include short-landscape {
+        padding-block: 0.5rem;
+      }
     }
   }
 

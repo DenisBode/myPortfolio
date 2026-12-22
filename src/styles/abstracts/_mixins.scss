@@ -24,6 +24,13 @@
   }
 }
 
+// Phones held sideways: very little height, so content moves side by side.
+@mixin short-landscape {
+  @media (max-height: $breakpoint-short-height) and (orientation: landscape) {
+    @content;
+  }
+}
+
 @mixin desktop {
   @media (min-width: $breakpoint-mobile + 1) {
     @content;
