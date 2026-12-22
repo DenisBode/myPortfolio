@@ -7,7 +7,9 @@ describe('Logo', () => {
     const fixture = TestBed.createComponent(Logo);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.textContent?.trim()).toBe('Denis');
+    // The i is written without its dot, the dot is drawn as a violet square.
+    expect(element.textContent?.trim()).toBe('Denıs');
+    expect(element.querySelector('.logo__i')).toBeTruthy();
     expect(element.querySelector('.logo__accent')?.textContent).toBe('s');
   });
 });

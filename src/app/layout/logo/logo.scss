@@ -5,6 +5,22 @@
   font-weight: $font-weight-bold;
 }
 
+.logo__i {
+  position: relative;
+
+  // Violet square instead of the dot on the i, as in the design.
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.22em;
+    left: 50%;
+    width: 0.19em;
+    height: 0.19em;
+    background-color: $color-accent-violet;
+    transform: translateX(-50%);
+  }
+}
+
 .logo__accent {
   color: $color-accent-green;
 }
