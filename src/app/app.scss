@@ -1,0 +1,12 @@
+// Page shell: the footer sits at the bottom of the screen when the content is short.
+// Only when the content is taller than the screen, the page scrolls.
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1 0 auto;
+}

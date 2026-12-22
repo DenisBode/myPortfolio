@@ -12,7 +12,6 @@ app-privacy {
 .legal {
   box-sizing: border-box;
   max-width: calc(51.25rem + 2 * #{$page-padding-inline});
-  min-height: 100vh;
   margin-inline: auto;
   padding: ($header-height + 4rem) $page-padding-inline $section-padding-block;
 
