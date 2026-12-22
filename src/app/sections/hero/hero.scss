@@ -62,10 +62,10 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     margin-inline: auto;
     padding: 0 $page-padding-inline;
 
-    // Mobile order: title, button, socials, then the portrait.
+    // Mobile order as in the design: portrait, title with button, then the socials.
     // The portrait takes the remaining height, so the hero always fits the screen.
     @include mobile {
-      gap: 2rem;
+      gap: 1.25rem;
       height: calc(100dvh - #{$header-height});
       min-height: 0;
       padding: 1.5rem $page-padding-inline-mobile 0;
@@ -107,7 +107,7 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
 
     @include mobile {
       flex: 1 1 0;
-      order: 3;
+      order: 0;
       align-self: center;
       width: auto;
       min-height: 8rem;
@@ -252,12 +252,15 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     gap: 2rem;
     padding-block: 3rem;
 
+    // Mobile: the line runs from the screen edge to the icons, as in the design.
     @include mobile {
       order: 2;
-      justify-content: center;
+      gap: 1.5rem;
+      padding: 0 2.5rem 1.5rem 0;
 
       @include short-landscape {
-        padding-block: 0.5rem;
+        justify-content: center;
+        padding: 0.5rem 0;
       }
     }
   }
@@ -271,7 +274,13 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     background-color: var(--color-accent-violet);
 
     @include mobile {
-      display: none;
+      flex: 1;
+      width: auto;
+      margin-left: -$page-padding-inline-mobile;
+
+      @include short-landscape {
+        display: none;
+      }
     }
   }
 
