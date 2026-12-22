@@ -124,7 +124,7 @@ export const EN: Translations = {
     status: {
       sending: 'Sending your message …',
       success: 'Thank you! Your message has arrived and I will get back to you.',
-      error: 'Sorry, that did not work. Please try again later or write to me directly by e-mail.',
+      error: 'Sorry, that did not work. Please try again later or write to me directly by e-mail:',
     },
   },
   footer: {

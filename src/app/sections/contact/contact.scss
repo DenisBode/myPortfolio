@@ -228,14 +228,36 @@
     }
   }
 
+  // The address in the error text: the way to reach me when the form does not work.
+  &__fallback {
+    color: $color-text;
+    text-decoration: underline;
+
+    &:hover,
+    &:focus-visible {
+      color: $color-accent-green;
+    }
+  }
+
   &__submit {
     @include button-green;
     align-self: center;
 
+    // Form not complete yet: grey as in the design, but a click still shows what is missing.
+    &--inactive,
+    &--inactive:hover:not(:disabled),
+    &--inactive:focus-visible:not(:disabled) {
+      background-color: $color-surface-neutral;
+      box-shadow: none;
+      color: $color-bg;
+      transform: none;
+    }
+
+    // While the message is on its way.
     &:disabled {
       background-color: $color-surface-neutral;
       box-shadow: none;
-      cursor: not-allowed;
+      cursor: wait;
     }
   }
 

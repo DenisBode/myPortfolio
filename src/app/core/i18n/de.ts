@@ -125,7 +125,7 @@ export const DE: Translations = {
       sending: 'Deine Nachricht wird gesendet …',
       success: 'Danke! Deine Nachricht ist angekommen, ich melde mich bei dir.',
       error:
-        'Das hat leider nicht geklappt. Bitte versuche es später noch einmal oder schreib mir direkt per E-Mail.',
+        'Das hat leider nicht geklappt. Bitte versuche es später noch einmal oder schreib mir direkt per E-Mail:',
     },
   },
   footer: {

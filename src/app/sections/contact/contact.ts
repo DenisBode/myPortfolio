@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContactErrorKey, ContactField } from '../../core/i18n/translations.model';
+import { PROFILE } from '../../core/data/profile';
 import { Reveal } from '../../core/directives/reveal';
 import { ContactService } from '../../core/services/contact.service';
 import { TranslationService } from '../../core/services/translation.service';
@@ -31,6 +32,19 @@ const UNTOUCHED: Record<ContactField, boolean> = {
   message: false,
   privacy: false,
 };
+const ALL_TOUCHED: Record<ContactField, boolean> = {
+  name: true,
+  email: true,
+  message: true,
+  privacy: true,
+};
+/** The fields in the order they appear in the form, with the id of their input. */
+const FIELD_IDS: [ContactField, string][] = [
+  ['name', 'contact-name'],
+  ['email', 'contact-email'],
+  ['message', 'contact-message'],
+  ['privacy', 'contact-privacy'],
+];
 
 /** Section with the contact form. Errors show up once a field was left. */
 @Component({
@@ -41,6 +55,7 @@ const UNTOUCHED: Record<ContactField, boolean> = {
 })
 export class Contact {
   protected readonly texts = inject(TranslationService).texts;
+  protected readonly email = PROFILE.email;
   protected readonly status = signal<SendStatus>('idle');
   protected readonly values = signal<ContactValues>(EMPTY_VALUES);
   protected readonly touched = signal<Record<ContactField, boolean>>(UNTOUCHED);
@@ -66,6 +81,7 @@ export class Contact {
   protected onInput(field: 'name' | 'email' | 'message', event: Event): void {
     const target = event.target as HTMLInputElement | HTMLTextAreaElement;
     this.values.update((values) => ({ ...values, [field]: target.value }));
+    this.hideSuccess();
   }
 
   /**
@@ -76,6 +92,7 @@ export class Contact {
     const target = event.target as HTMLInputElement;
     this.values.update((values) => ({ ...values, privacy: target.checked }));
     this.touch('privacy');
+    this.hideSuccess();
   }
 
   /**
@@ -107,11 +124,13 @@ export class Contact {
 
   /**
    * Sends the message when the form is valid and clears the form after success.
+   * An incomplete form shows all its errors instead and jumps to the first wrong field.
    * @param event The submit event of the form.
    */
   protected async onSubmit(event: Event): Promise<void> {
     event.preventDefault();
-    if (!this.isValid() || this.status() === 'sending') return;
+    if (this.status() === 'sending') return;
+    if (!this.isValid()) return this.showAllErrors();
     const form = event.target as HTMLFormElement;
     const website = String(new FormData(form).get('website') ?? '');
     this.status.set('sending');
@@ -119,6 +138,19 @@ export class Contact {
     const isSent = await this.contactService.send({ name, email, message, website });
     this.status.set(isSent ? 'success' : 'error');
     if (isSent) this.resetForm(form);
+  }
+
+  /** Shows the errors of every field and puts the cursor into the first wrong one. */
+  private showAllErrors(): void {
+    this.touched.set(ALL_TOUCHED);
+    const errors = this.currentErrors();
+    const [, id] = FIELD_IDS.find(([field]) => errors[field]) ?? [];
+    if (id) document.getElementById(id)?.focus();
+  }
+
+  /** Removes the thank-you message as soon as the visitor starts a new message. */
+  private hideSuccess(): void {
+    if (this.status() === 'success') this.status.set('idle');
   }
 
   /**

@@ -109,7 +109,8 @@
         <button
           class="contact__submit"
           type="submit"
-          [disabled]="!isValid() || status() === 'sending'"
+          [class.contact__submit--inactive]="!isValid()"
+          [disabled]="status() === 'sending'"
         >
           {{ texts().contact.submit }}
         </button>
@@ -120,6 +121,9 @@
           [class.contact__feedback--error]="status() === 'error'"
         >
           {{ feedbackText() }}
+          @if (status() === 'error') {
+            <a class="contact__fallback" [href]="'mailto:' + email">{{ email }}</a>
+          }
         </p>
       </form>
     </div>

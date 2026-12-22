@@ -44,8 +44,9 @@ describe('Contact', () => {
     expect(link.hasAttribute('target')).toBe(false);
   });
 
-  it('should keep the send button disabled and show no errors at first', () => {
-    expect(submitButton().disabled).toBe(true);
+  it('should show the send button as inactive and no errors at first', () => {
+    expect(submitButton().classList).toContain('contact__submit--inactive');
+    expect(submitButton().disabled).toBe(false);
     expect(element.querySelector('#contact-name-error')?.textContent?.trim()).toBe('');
   });
 
@@ -76,13 +77,28 @@ describe('Contact', () => {
     await fixture.whenStable();
   }
 
-  it('should enable the send button only when everything is valid', async () => {
+  it('should show the send button as active only when everything is valid', async () => {
     await type('#contact-name', 'Denis');
     await type('#contact-email', 'denis@example.de');
     await type('#contact-message', 'Hello, I have a question.');
-    expect(submitButton().disabled).toBe(true);
+    expect(submitButton().classList).toContain('contact__submit--inactive');
     await fillValidForm();
-    expect(submitButton().disabled).toBe(false);
+    expect(submitButton().classList).not.toContain('contact__submit--inactive');
+  });
+
+  it('should show every error and focus the first wrong field when sent empty', async () => {
+    await submit();
+    expect(send).not.toHaveBeenCalled();
+    ['name', 'email', 'message', 'privacy'].forEach((field) => {
+      expect(element.querySelector(`#contact-${field}-error`)?.textContent?.trim()).not.toBe('');
+    });
+    expect(document.activeElement?.id).toBe('contact-name');
+  });
+
+  it('should focus the first field that is still wrong', async () => {
+    await type('#contact-name', 'Denis');
+    await submit();
+    expect(document.activeElement?.id).toBe('contact-email');
   });
 
   it('should send the message and confirm it', async () => {
@@ -96,14 +112,28 @@ describe('Contact', () => {
       website: '',
     });
     expect(element.querySelector('.contact__feedback')?.textContent).toContain('Thank you');
-    expect(submitButton().disabled).toBe(true);
+    expect(submitButton().classList).toContain('contact__submit--inactive');
   });
 
-  it('should show an error and keep the input when sending fails', async () => {
+  it('should remove the thank-you message when a new message is started', async () => {
+    send.mockResolvedValue(true);
+    await fillValidForm();
+    await submit();
+    await type('#contact-name', 'Denis');
+    expect(element.querySelector('.contact__feedback')?.textContent?.trim()).toBe('');
+  });
+
+  it('should show an error with the e-mail address and keep the input when sending fails', async () => {
     send.mockResolvedValue(false);
     await fillValidForm();
     await submit();
-    expect(element.querySelector('.contact__feedback')?.textContent).toContain('did not work');
-    expect(submitButton().disabled).toBe(false);
+    const feedback = element.querySelector('.contact__feedback') as HTMLElement;
+    expect(feedback.textContent).toContain('did not work');
+    expect(feedback.querySelector('a')?.getAttribute('href')).toBe('mailto:info@denis-bode.de');
+    expect(submitButton().classList).not.toContain('contact__submit--inactive');
+  });
+
+  it('should not show the e-mail address while nothing went wrong', () => {
+    expect(element.querySelector('.contact__fallback')).toBeNull();
   });
 });
