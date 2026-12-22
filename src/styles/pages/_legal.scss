@@ -20,7 +20,7 @@ app-privacy {
   }
 
   &__title {
-    @include section-heading($before: 6.5rem, $after: 50vw);
+    @include section-heading($before: 50vw, $after: 50vw);
     margin-bottom: 3rem;
     color: $color-accent-green;
     font-size: clamp(2.25rem, 4.5vw, 4rem);

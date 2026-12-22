@@ -16,22 +16,22 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
   padding-top: $header-height;
   overflow: hidden;
 
-  // Flat ellipse at the bottom. Its shape depends on the width only (not on the hero height),
-  // so it never turns into an egg on tall screens.
+  // Flat ellipse at the bottom. It is sized by the screen height (the hero is as high as the screen)
+  // with a fixed ratio: it never turns into an egg, and the visible arc stays the same height
+  // (a quarter of the screen) on every device instead of sinking when the screen gets narrower.
   &::before {
     content: '';
     position: absolute;
-    right: -20%;
-    bottom: 0;
-    left: -20%;
-    aspect-ratio: $ellipse-ratio;
+    bottom: -45%;
+    left: 50%;
+    // Never narrower than the screen, so the ends of the ellipse are not visible on very wide windows.
+    width: max(calc(70vh * #{$ellipse-ratio}), 140%);
+    width: max(calc(70dvh * #{$ellipse-ratio}), 140%);
+    height: 70vh;
+    height: 70dvh;
     border-radius: 50%;
     background-color: color-mix(in srgb, var(--color-bg), white 6%);
-    transform: translateY(64%) rotate(-6deg);
-
-    @include mobile {
-      transform: translateY(50%) rotate(-6deg);
-    }
+    transform: translateX(-50%) rotate(-6deg);
   }
 
   // Widescreen: large soft shapes at the left and right screen edge.
