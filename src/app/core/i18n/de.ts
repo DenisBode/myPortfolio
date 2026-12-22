@@ -82,6 +82,12 @@ export const DE: Translations = {
         author: 'Sebastian Dymarz',
         role: 'Teampartner',
       },
+      third: {
+        quote:
+          'Ich habe gemeinsam mit Denis am Join-Projekt gearbeitet. Er hat sich von Anfang an sehr gut ins Team eingebracht, viel Verantwortung übernommen und einen großen Teil der Planung mitgestaltet. Dabei hat er das Team oft mit angeleitet und immer wieder gute Lösungsansätze eingebracht. Besonders hervorzuheben ist seine hilfsbereite Art. Er hat andere Teammitglieder unterstützt und dafür gesorgt, dass wir als Team gut zusammenarbeiten und gemeinsam vorankommen konnten. Ich habe Denis als engagierten, zuverlässigen und lösungsorientierten Teamplayer kennengelernt und würde jederzeit wieder gerne mit ihm zusammenarbeiten.',
+        author: 'Simon Wilmink',
+        role: 'Teampartner',
+      },
     },
   },
   contact: {

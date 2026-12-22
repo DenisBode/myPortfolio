@@ -82,6 +82,12 @@ export const EN: Translations = {
         author: 'Sebastian Dymarz',
         role: 'Team partner',
       },
+      third: {
+        quote:
+          'I worked with Denis on the Join project. From the very beginning he contributed very well to the team, took on a lot of responsibility and helped shape a large part of the planning. He often guided the team and repeatedly came up with good approaches to solutions. His helpful nature deserves special mention. He supported other team members and made sure that we worked well together as a team and could make progress together. I got to know Denis as a committed, reliable and solution-oriented team player and would gladly work with him again at any time.',
+        author: 'Simon Wilmink',
+        role: 'Team partner',
+      },
     },
   },
   contact: {

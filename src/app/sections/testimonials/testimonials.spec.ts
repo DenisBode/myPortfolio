@@ -34,21 +34,23 @@ describe('Testimonials', () => {
     const [previous, next] = Array.from(
       element.querySelectorAll<HTMLButtonElement>('.testimonials__arrow'),
     );
+    const author = () => element.querySelector('figcaption')?.textContent;
     next.click();
     await fixture.whenStable();
-    expect(element.querySelector('figcaption')?.textContent).toContain('Sebastian Dymarz');
-    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 2');
-    next.click();
-    await fixture.whenStable();
-    expect(element.querySelector('figcaption')?.textContent).toContain('Richard Loesener');
+    expect(author()).toContain('Sebastian Dymarz');
+    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 3');
+    previous.click();
     previous.click();
     await fixture.whenStable();
-    expect(element.querySelector('figcaption')?.textContent).toContain('Sebastian Dymarz');
+    expect(author()).toContain('Simon Wilmink');
+    next.click();
+    await fixture.whenStable();
+    expect(author()).toContain('Richard Loesener');
   });
 
   it('should jump to a recommendation with the dots', async () => {
-    element.querySelectorAll<HTMLButtonElement>('.testimonials__dot')[1].click();
+    element.querySelectorAll<HTMLButtonElement>('.testimonials__dot')[2].click();
     await fixture.whenStable();
-    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 2');
+    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('3 / 3');
   });
 });
