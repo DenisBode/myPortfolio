@@ -131,7 +131,6 @@ export const DE: Translations = {
   footer: {
     legalNavigation: 'Rechtliches',
     legalNotice: 'Impressum',
-    privacy: 'Datenschutz',
     scrollToTop: 'Nach oben',
   },
   projectSwitch: {

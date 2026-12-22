@@ -127,7 +127,6 @@ export interface ContactTexts {
 export interface FooterTexts {
   legalNavigation: string;
   legalNotice: string;
-  privacy: string;
   scrollToTop: string;
 }
 

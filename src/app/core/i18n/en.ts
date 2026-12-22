@@ -130,7 +130,6 @@ export const EN: Translations = {
   footer: {
     legalNavigation: 'Legal',
     legalNotice: 'Legal notice',
-    privacy: 'Privacy policy',
     scrollToTop: 'Back to top',
   },
   projectSwitch: {

@@ -17,11 +17,10 @@ describe('Footer', () => {
     element = fixture.nativeElement as HTMLElement;
   });
 
-  it('should link to the legal notice and the privacy policy', () => {
+  it('should link to the legal notice, as in the design', () => {
     const links = element.querySelectorAll<HTMLAnchorElement>('.footer__link');
-    expect(links.length).toBe(2);
+    expect(links.length).toBe(1);
     expect(links[0].getAttribute('href')).toBe('/impressum');
-    expect(links[1].getAttribute('href')).toBe('/datenschutz');
   });
 
   it('should link only GitHub, e-mail and LinkedIn', () => {
