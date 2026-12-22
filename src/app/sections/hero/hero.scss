@@ -174,6 +174,11 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
     @include mobile {
       font-size: $font-size-m-name;
     }
+
+    // Keep name and greeting inside the page padding on very small screens.
+    @include phone {
+      font-size: min(11.5vw, #{$font-size-m-name});
+    }
   }
 
   &__role {
@@ -186,6 +191,10 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
 
     @include mobile {
       font-size: $font-size-m-role;
+    }
+
+    @include phone {
+      font-size: min(6.4vw, #{$font-size-m-role});
     }
   }
 
