@@ -88,6 +88,12 @@ export const DE: Translations = {
         author: 'Simon Wilmink',
         role: 'Teampartner',
       },
+      fourth: {
+        quote:
+          'Die Zusammenarbeit mit Denis an unserem gemeinsamen Projekt bei der Developer Akademie war intensiv und hat großen Spaß gemacht! Ob wir zusammen eine saubere Struktur geplant, Aufgaben aufgeteilt oder uns gegenseitig den Code gereviewt haben, auf Denis war immer Verlass. Er hat ein echtes Talent fürs Planen und hat so dafür gesorgt, dass wir von Anfang an eine klare Struktur hatten. Er hat sich immer stark für den Code der anderen interessiert, nachgefragt und mitgedacht. Davon hat das ganze Team profitiert. Seinen eigenen Teil hat er stets sauber und schnell umgesetzt. Ein engagierter, zuverlässiger Entwickler, den ich jedem Team wärmstens empfehlen kann.',
+        author: 'Nick Balzer',
+        role: 'Teampartner',
+      },
     },
   },
   contact: {

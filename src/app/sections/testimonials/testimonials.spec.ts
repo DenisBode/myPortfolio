@@ -38,11 +38,11 @@ describe('Testimonials', () => {
     next.click();
     await fixture.whenStable();
     expect(author()).toContain('Sebastian Dymarz');
-    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 3');
+    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 4');
     previous.click();
     previous.click();
     await fixture.whenStable();
-    expect(author()).toContain('Simon Wilmink');
+    expect(author()).toContain('Nick Balzer');
     next.click();
     await fixture.whenStable();
     expect(author()).toContain('Richard Loesener');
@@ -51,6 +51,6 @@ describe('Testimonials', () => {
   it('should jump to a recommendation with the dots', async () => {
     element.querySelectorAll<HTMLButtonElement>('.testimonials__dot')[2].click();
     await fixture.whenStable();
-    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('3 / 3');
+    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('3 / 4');
   });
 });

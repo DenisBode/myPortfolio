@@ -88,6 +88,12 @@ export const EN: Translations = {
         author: 'Simon Wilmink',
         role: 'Team partner',
       },
+      fourth: {
+        quote:
+          'Working with Denis on our joint project at the Developer Akademie was intense and a lot of fun! Whether we were planning a clean structure together, dividing up tasks or reviewing each other\'s code, Denis could always be counted on. He has a real talent for planning and made sure that we had a clear structure from the start. He was always very interested in other people\'s code, asked questions and thought along. The whole team benefited from that. He always implemented his own part cleanly and quickly. A committed, reliable developer whom I can warmly recommend to any team.',
+        author: 'Nick Balzer',
+        role: 'Team partner',
+      },
     },
   },
   contact: {

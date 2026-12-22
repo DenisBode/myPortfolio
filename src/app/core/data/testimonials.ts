@@ -14,4 +14,5 @@ export const TESTIMONIALS: Testimonial[] = [
   { key: 'first', initials: 'RL', photo: 'assets/img/testimonial-richard-loesener.webp' },
   { key: 'second', initials: 'SD', photo: 'assets/img/testimonial-sebastian-dymarz.webp' },
   { key: 'third', initials: 'SW', photo: 'assets/img/testimonial-simon-wilmink.webp' },
+  { key: 'fourth', initials: 'NB' },
 ];
