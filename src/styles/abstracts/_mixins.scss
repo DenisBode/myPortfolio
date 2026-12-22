@@ -111,10 +111,13 @@
 }
 
 // Green call to action that turns violet and grows a little.
+// The dark ring keeps it apart from the green shapes behind some sections.
 @mixin button-green {
   @include button;
   background-color: $color-accent-green;
-  box-shadow: 0 4px 4px rgb(0 0 0 / 25%);
+  box-shadow:
+    0 4px 4px rgb(0 0 0 / 25%),
+    0 0 0 0.125rem $color-bg;
   color: $color-bg;
 
   &:hover:not(:disabled),
