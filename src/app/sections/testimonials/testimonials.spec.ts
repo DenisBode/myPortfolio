@@ -30,7 +30,25 @@ describe('Testimonials', () => {
     expect(photo?.getAttribute('src')).toContain('testimonial-richard-loesener.webp');
   });
 
-  it('should hide the arrows while there is only one recommendation', () => {
-    expect(element.querySelector('.testimonials__controls')).toBeNull();
+  it('should switch with the arrows and wrap around', async () => {
+    const [previous, next] = Array.from(
+      element.querySelectorAll<HTMLButtonElement>('.testimonials__arrow'),
+    );
+    next.click();
+    await fixture.whenStable();
+    expect(element.querySelector('figcaption')?.textContent).toContain('Sebastian Dymarz');
+    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 2');
+    next.click();
+    await fixture.whenStable();
+    expect(element.querySelector('figcaption')?.textContent).toContain('Richard Loesener');
+    previous.click();
+    await fixture.whenStable();
+    expect(element.querySelector('figcaption')?.textContent).toContain('Sebastian Dymarz');
+  });
+
+  it('should jump to a recommendation with the dots', async () => {
+    element.querySelectorAll<HTMLButtonElement>('.testimonials__dot')[1].click();
+    await fixture.whenStable();
+    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 2');
   });
 });

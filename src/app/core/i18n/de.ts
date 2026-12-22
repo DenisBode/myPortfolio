@@ -76,6 +76,12 @@ export const DE: Translations = {
         author: 'Richard Loesener',
         role: 'Teampartner',
       },
+      second: {
+        quote:
+          'Denis war in der Gruppenarbeit sehr engagiert und hat gerne Aufgaben übernommen. Im Austausch stand er immer mit Ideen und Fachkompetenz zur Seite. Bei Terminen und Absprachen konnte man sich immer auf seine Zuverlässigkeit verlassen. Es ist eine Freude mit ihm zusammen zu arbeiten.',
+        author: 'Sebastian Dymarz',
+        role: 'Teampartner',
+      },
     },
   },
   contact: {

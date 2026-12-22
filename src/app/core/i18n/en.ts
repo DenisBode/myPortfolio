@@ -76,6 +76,12 @@ export const EN: Translations = {
         author: 'Richard Loesener',
         role: 'Team partner',
       },
+      second: {
+        quote:
+          'Denis was very committed in the group project and gladly took on tasks. In our exchange he was always there with ideas and expertise. When it came to appointments and agreements, you could always count on him to be reliable. It is a pleasure to work with him.',
+        author: 'Sebastian Dymarz',
+        role: 'Team partner',
+      },
     },
   },
   contact: {
