@@ -1,25 +1,6 @@
 @use '../../../styles/abstracts/variables' as *;
 @use '../../../styles/abstracts/mixins' as *;
 
-// The icon jumps up and settles a little higher than it started.
-@keyframes skills-hop {
-  0% {
-    transform: translateY(0) scale(1);
-  }
-
-  40% {
-    transform: translateY(-0.9rem) scale(1.1);
-  }
-
-  70% {
-    transform: translateY(-0.2rem) scale(1.1);
-  }
-
-  100% {
-    transform: translateY(-0.5rem) scale(1.1);
-  }
-}
-
 .skills {
   overflow-x: clip;
   scroll-margin-top: $header-height;
@@ -126,7 +107,7 @@
     width: 4rem;
     height: 4rem;
     object-fit: contain;
-    transition: transform 100ms ease-in-out;
+    transition: transform 125ms;
 
     @include mobile {
       width: 3rem;
@@ -134,12 +115,9 @@
     }
   }
 
+  // The icon lifts a little while the pointer is on it, nothing more.
   &__item:hover &__icon {
-    transform: translateY(-0.5rem) scale(1.1);
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: skills-hop 300ms ease-out;
-    }
+    transform: translateY(-0.5rem);
   }
 
   &__name {
