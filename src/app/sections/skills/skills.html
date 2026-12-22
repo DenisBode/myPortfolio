@@ -1,18 +1,18 @@
 <section class="skills" id="skills">
-  <div class="skills__inner" appReveal>
-    <div class="skills__intro">
+  <div class="skills__inner">
+    <div class="skills__intro" appReveal="right">
       <h2 class="skills__heading">{{ texts().skills.heading }}</h2>
       <p class="skills__text">{{ texts().skills.intro }}</p>
     </div>
     <ul class="skills__list">
-      @for (skill of skills; track skill.name) {
-        <li class="skills__item">
+      @for (skill of skills; track skill.name; let i = $index) {
+        <li class="skills__item" appReveal [revealDelay]="i * 60">
           <img class="skills__icon" [src]="skill.icon" alt="" width="64" height="64" />
           <span class="skills__name">{{ skill.name }}</span>
         </li>
       }
     </ul>
-    <div class="skills__cta">
+    <div class="skills__cta" appReveal="right" [revealDelay]="150">
       <h3 class="skills__cta-title">
         {{ texts().skills.ctaBefore
         }}<span class="skills__cta-highlight">{{ texts().skills.ctaHighlight }}</span

@@ -3,3 +3,8 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
 }
+
+// Elements that slide in from the side must not widen the page before they are visible.
+main {
+  overflow-x: clip;
+}

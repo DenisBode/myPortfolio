@@ -1,8 +1,8 @@
 <section class="portfolio" id="portfolio">
-  <div class="portfolio__inner" appReveal>
-    <h2 class="portfolio__heading">{{ texts().portfolio.heading }}</h2>
-    <p class="portfolio__subtitle">{{ texts().portfolio.subtitle }}</p>
-    <div class="portfolio__filters" role="group" [attr.aria-label]="texts().portfolio.filterLabel">
+  <div class="portfolio__inner">
+    <h2 class="portfolio__heading" appReveal="fade">{{ texts().portfolio.heading }}</h2>
+    <p class="portfolio__subtitle" appReveal="fade" [revealDelay]="100">{{ texts().portfolio.subtitle }}</p>
+    <div class="portfolio__filters" appReveal [revealDelay]="150" role="group" [attr.aria-label]="texts().portfolio.filterLabel">
       @for (filter of filters; track filter) {
         <button
           class="portfolio__filter"
@@ -16,7 +16,7 @@
     </div>
     <ul class="portfolio__list">
       @for (project of visibleProjects(); track project.key) {
-        <li class="portfolio__card">
+        <li class="portfolio__card" appReveal>
           <div class="portfolio__body">
             <h3 class="portfolio__title">{{ project.name }}</h3>
             <p class="portfolio__technologies">{{ project.technologies.join(' | ') }}</p>

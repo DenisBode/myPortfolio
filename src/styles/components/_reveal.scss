@@ -1,12 +1,25 @@
-// Sections fade in when they scroll into view (see the Reveal directive).
+// Elements fade in when they scroll into view (see the Reveal directive).
+// data-reveal sets the direction they slide in from, --reveal-delay staggers neighbours.
 // Visitors who asked their system for less motion see everything right away.
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
     transform: translateY(1.5rem);
     transition:
-      opacity 600ms ease-out,
-      transform 600ms ease-out;
+      opacity 600ms ease-out var(--reveal-delay, 0ms),
+      transform 600ms ease-out var(--reveal-delay, 0ms);
+
+    &[data-reveal='left'] {
+      transform: translateX(-2rem);
+    }
+
+    &[data-reveal='right'] {
+      transform: translateX(2rem);
+    }
+
+    &[data-reveal='fade'] {
+      transform: none;
+    }
 
     &--visible {
       opacity: 1;

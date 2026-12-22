@@ -1,6 +1,6 @@
 <section class="about-me" id="about-me">
-  <div class="about-me__inner" appReveal>
-    <div class="about-me__content">
+  <div class="about-me__inner">
+    <div class="about-me__content" appReveal="left">
       <h2 class="about-me__heading">{{ texts().aboutMe.heading }}</h2>
       <p class="about-me__intro">{{ texts().aboutMe.intro }}</p>
       <ul class="about-me__points">
@@ -12,7 +12,7 @@
         }
       </ul>
     </div>
-    <div class="about-me__photo">
+    <div class="about-me__photo" appReveal="right">
       <img
         class="about-me__portrait"
         src="assets/img/hero-portrait.webp"

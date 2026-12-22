@@ -6,6 +6,12 @@ import { Reveal } from './reveal';
 @Component({ imports: [Reveal], template: '<div appReveal class="box"></div>' })
 class Host {}
 
+@Component({
+  imports: [Reveal],
+  template: '<div appReveal="left" [revealDelay]="120" class="box"></div>',
+})
+class DirectedHost {}
+
 describe('Reveal', () => {
   afterEach(() => vi.unstubAllGlobals());
 
@@ -35,5 +41,22 @@ describe('Reveal', () => {
     callback([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver);
     await fixture.whenStable();
     expect(box?.classList.contains('reveal--visible')).toBe(true);
+  });
+
+  it('should slide in from below by default', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined);
+    const fixture = TestBed.createComponent(Host);
+    await fixture.whenStable();
+    const box = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.box');
+    expect(box?.getAttribute('data-reveal')).toBe('up');
+  });
+
+  it('should use the given direction and delay', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined);
+    const fixture = TestBed.createComponent(DirectedHost);
+    await fixture.whenStable();
+    const box = (fixture.nativeElement as HTMLElement).querySelector<HTMLElement>('.box');
+    expect(box?.getAttribute('data-reveal')).toBe('left');
+    expect(box?.style.getPropertyValue('--reveal-delay')).toBe('120ms');
   });
 });

@@ -31,7 +31,15 @@ return [
 ];
 ```
 
-Die Adresse sollte ein Postfach der Domain sein, sonst lehnt Ionos den Absender oft ab.
+Die Adresse dient als Empfänger **und** als Absender. Sie muss zur Domain gehören
+(zum Beispiel `kontakt@denis-bode.de`, als Postfach oder als Weiterleitung auf ein anderes Postfach), sonst
+lehnt Ionos den Absender oft ab oder die Mail landet im Spam.
+
+Das Skript braucht **PHP 8.1 oder neuer**. Im Ionos-Kundenbereich beim Hosting-Paket die PHP-Version
+auf 8.2 oder höher stellen.
+
+Ohne Mailversand prüfen, ob PHP läuft und die Konfiguration gefunden wird: `GET /send-mail.php` liefert
+405, ein POST mit ungültigen Daten 400 (ohne Konfiguration 500 „Mail is not configured“).
 `send-mail.config.example.php` kann auf dem Server gelöscht werden.
 
 ## 4. HTTPS
@@ -126,5 +134,4 @@ hat bewusst keinen GitHub-Button, weil der Code nicht öffentlich ist.
 - Kontaktformular absenden: Erfolgsmeldung erscheint, die Mail kommt an (auch den Spam-Ordner ansehen).
 - Alle Live-Links und GitHub-Links in den Projektkarten öffnen.
 - Keine Fehler in der Browser-Konsole, kein horizontales Scrollen bei 320 px.
-- Platzhalter ersetzt: E-Mail in `src/app/core/data/profile.ts`, Anschrift und Telefon im Impressum
-  und in der Datenschutzerklärung.
+- Testimonials: Erlaubnis für Zitat, Namen und Foto liegt vor (Foto für Nick Balzer fehlt noch).
