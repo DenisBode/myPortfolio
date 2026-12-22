@@ -3,6 +3,7 @@
 
 $portrait-width: 32.5rem; // 520px
 $portrait-ratio: 0.8; // image 800 x 1000
+$ellipse-ratio: 3.2; // width to height of the background ellipse, as on a 1440 x 900 screen
 $contact-block-height: 9rem; // socials row with its padding, plus some air
 $font-size-m-role: 1.5rem; // 24px, estimated
 $font-size-m-greeting: 1.5rem; // 24px, estimated
@@ -15,14 +16,22 @@ $font-size-m-greeting: 1.5rem; // 24px, estimated
   padding-top: $header-height;
   overflow: hidden;
 
+  // Flat ellipse at the bottom. Its shape depends on the width only (not on the hero height),
+  // so it never turns into an egg on tall screens.
   &::before {
     content: '';
     position: absolute;
-    inset: auto -20% -45% -20%;
-    height: 70%;
+    right: -20%;
+    bottom: 0;
+    left: -20%;
+    aspect-ratio: $ellipse-ratio;
     border-radius: 50%;
     background-color: color-mix(in srgb, var(--color-bg), white 6%);
-    transform: rotate(-6deg);
+    transform: translateY(64%) rotate(-6deg);
+
+    @include mobile {
+      transform: translateY(50%) rotate(-6deg);
+    }
   }
 
   // Widescreen: large soft shapes at the left and right screen edge.
