@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
+import { ContactFocusService } from '../../core/services/contact-focus.service';
 import { ContactService } from '../../core/services/contact.service';
 import { TranslationService } from '../../core/services/translation.service';
 import { Contact } from './contact';
@@ -131,6 +132,30 @@ describe('Contact', () => {
     expect(feedback.textContent).toContain('did not work');
     expect(feedback.querySelector('a')?.getAttribute('href')).toBe('mailto:info@denis-bode.de');
     expect(submitButton().classList).not.toContain('contact__submit--inactive');
+  });
+
+  it('should empty the form and hide all errors when a contact link asks for it', async () => {
+    await type('#contact-name', 'D');
+    await type('#contact-email', 'denis@');
+    await submit();
+    expect(element.querySelector('#contact-name-error')?.textContent?.trim()).not.toBe('');
+    TestBed.inject(ContactFocusService).requestClear();
+    await fixture.whenStable();
+    expect(element.querySelector<HTMLInputElement>('#contact-name')?.value).toBe('');
+    expect(element.querySelector<HTMLInputElement>('#contact-email')?.value).toBe('');
+    ['name', 'email', 'message', 'privacy'].forEach((field) => {
+      expect(element.querySelector(`#contact-${field}-error`)?.textContent?.trim()).toBe('');
+    });
+  });
+
+  it('should also remove a failure message when the form is emptied', async () => {
+    send.mockResolvedValue(false);
+    await fillValidForm();
+    await submit();
+    expect(element.querySelector('.contact__fallback')).toBeTruthy();
+    TestBed.inject(ContactFocusService).requestClear();
+    await fixture.whenStable();
+    expect(element.querySelector('.contact__feedback')?.textContent?.trim()).toBe('');
   });
 
   it('should not show the e-mail address while nothing went wrong', () => {

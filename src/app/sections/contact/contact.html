@@ -13,7 +13,13 @@
         </p>
       </div>
 
-      <form class="contact__form" appReveal="right" novalidate (submit)="onSubmit($event)">
+      <form
+        #contactForm
+        class="contact__form"
+        appReveal="right"
+        novalidate
+        (submit)="onSubmit($event)"
+      >
         <div class="contact__field">
           <label class="contact__label" for="contact-name">{{ texts().contact.labels.name }}</label>
           <input

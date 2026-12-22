@@ -44,6 +44,16 @@ describe('Hero', () => {
     expect(goToForm).toHaveBeenCalledTimes(2);
   });
 
+  it('should lead the "Let\'s talk" button to the contact form', () => {
+    const goToForm = vi.spyOn(TestBed.inject(ContactFocusService), 'goToForm').mockResolvedValue();
+    const button = element.querySelector<HTMLAnchorElement>('.hero__button')!;
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    button.dispatchEvent(click);
+    expect(button.getAttribute('href')).toBe('/#contact');
+    expect(click.defaultPrevented).toBe(true);
+    expect(goToForm).toHaveBeenCalledOnce();
+  });
+
   it('should leave the profile links alone', () => {
     const goToForm = vi.spyOn(TestBed.inject(ContactFocusService), 'goToForm').mockResolvedValue();
     const github = element.querySelectorAll<HTMLAnchorElement>('.hero__social')[0];

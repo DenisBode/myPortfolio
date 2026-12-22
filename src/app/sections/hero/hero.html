@@ -20,7 +20,9 @@
             <p class="hero__role">{{ texts().hero.role }}</p>
           </div>
         </div>
-        <a class="hero__button" routerLink="/" fragment="contact">{{ texts().hero.button }}</a>
+        <a class="hero__button" href="/#contact" (click)="openForm($event)">{{
+          texts().hero.button
+        }}</a>
       </div>
     </div>
 

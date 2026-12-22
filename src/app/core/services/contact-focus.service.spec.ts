@@ -28,6 +28,15 @@ describe('ContactFocusService', () => {
     expect(document.activeElement).toBe(input);
   });
 
+  it('should ask the form to empty itself every time', async () => {
+    vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const service = TestBed.inject(ContactFocusService);
+    expect(service.clearRequests()).toBe(0);
+    await service.goToForm();
+    await service.goToForm();
+    expect(service.clearRequests()).toBe(2);
+  });
+
   it('should scroll itself when the address is already the contact section', async () => {
     vi.spyOn(router, 'url', 'get').mockReturnValue('/#contact');
     const navigate = vi.spyOn(router, 'navigate');

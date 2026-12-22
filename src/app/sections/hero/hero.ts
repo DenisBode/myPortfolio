@@ -36,9 +36,10 @@ export class Hero {
   ];
 
   /**
-   * Leads the mail links to the contact form instead of opening a mail program.
+   * Leads the "Let's talk" button and the mail links to the empty contact form instead of
+   * opening a mail program.
    * @param event The click on the link.
-   * @param social The link that was clicked, or undefined for the e-mail address.
+   * @param social The social link that was clicked, or undefined for the button and the address.
    */
   protected openForm(event: Event, social?: SocialLink): void {
     if (social && social.key !== 'mail') return;

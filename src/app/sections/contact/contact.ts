@@ -1,8 +1,18 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContactErrorKey, ContactField } from '../../core/i18n/translations.model';
 import { PROFILE } from '../../core/data/profile';
 import { Reveal } from '../../core/directives/reveal';
+import { ContactFocusService } from '../../core/services/contact-focus.service';
 import { ContactService } from '../../core/services/contact.service';
 import { TranslationService } from '../../core/services/translation.service';
 import {
@@ -60,6 +70,8 @@ export class Contact {
   protected readonly values = signal<ContactValues>(EMPTY_VALUES);
   protected readonly touched = signal<Record<ContactField, boolean>>(UNTOUCHED);
   private readonly contactService = inject(ContactService);
+  private readonly contactFocus = inject(ContactFocusService);
+  private readonly form = viewChild<ElementRef<HTMLFormElement>>('contactForm');
   protected readonly isValid = computed(() =>
     Object.values(this.currentErrors()).every((error) => error === null),
   );
@@ -72,6 +84,13 @@ export class Contact {
       privacy: validatePrivacy(privacy),
     };
   });
+
+  /** Empties the form whenever a contact link asks for it. */
+  constructor() {
+    effect(() => {
+      if (this.contactFocus.clearRequests() > 0) untracked(() => this.clearForm());
+    });
+  }
 
   /**
    * Stores what the visitor typed into a text field.
@@ -146,6 +165,14 @@ export class Contact {
     const errors = this.currentErrors();
     const [, id] = FIELD_IDS.find(([field]) => errors[field]) ?? [];
     if (id) document.getElementById(id)?.focus();
+  }
+
+  /** Empties the form and removes errors and messages, unless a message is just being sent. */
+  private clearForm(): void {
+    const form = this.form()?.nativeElement;
+    if (!form || this.status() === 'sending') return;
+    this.resetForm(form);
+    this.status.set('idle');
   }
 
   /** Removes the thank-you message as soon as the visitor starts a new message. */
