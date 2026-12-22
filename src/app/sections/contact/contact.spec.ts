@@ -38,6 +38,12 @@ describe('Contact', () => {
     expect(element.querySelector('#contact')).toBeTruthy();
   });
 
+  it('should open the privacy policy in the same tab', () => {
+    const link = element.querySelector<HTMLAnchorElement>('.contact__privacy-link')!;
+    expect(link.getAttribute('href')).toBe('/datenschutz');
+    expect(link.hasAttribute('target')).toBe(false);
+  });
+
   it('should keep the send button disabled and show no errors at first', () => {
     expect(submitButton().disabled).toBe(true);
     expect(element.querySelector('#contact-name-error')?.textContent?.trim()).toBe('');

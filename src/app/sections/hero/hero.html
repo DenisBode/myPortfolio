@@ -34,13 +34,14 @@
               [attr.target]="social.isExternal ? '_blank' : null"
               [attr.rel]="social.isExternal ? 'noopener noreferrer' : null"
               [attr.aria-label]="texts().hero.socialLabels[social.key]"
+              (click)="openForm($event, social)"
             >
               <img [src]="social.icon" alt="" width="30" height="30" />
             </a>
           </li>
         }
       </ul>
-      <a class="hero__email" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+      <a class="hero__email" href="/#contact" (click)="openForm($event)">{{ profile.email }}</a>
     </div>
 
     <a class="hero__scroll" routerLink="/" fragment="about-me">

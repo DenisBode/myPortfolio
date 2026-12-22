@@ -24,6 +24,7 @@
             [attr.target]="social.isExternal ? '_blank' : null"
             [attr.rel]="social.isExternal ? 'noopener noreferrer' : null"
             [attr.aria-label]="texts().hero.socialLabels[social.key]"
+            (click)="openForm($event, social)"
           >
             <img [src]="social.icon" alt="" width="30" height="30" />
           </a>

@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PROFILE } from '../../core/data/profile';
 import { SocialLinkKey } from '../../core/i18n/translations.model';
+import { ContactFocusService } from '../../core/services/contact-focus.service';
 import { TranslationService } from '../../core/services/translation.service';
 import { Logo } from '../logo/logo';
 
@@ -24,14 +25,10 @@ export class Footer {
   protected readonly texts = inject(TranslationService).texts;
   protected readonly name = PROFILE.name;
   protected readonly year = new Date().getFullYear();
+  private readonly contactFocus = inject(ContactFocusService);
   protected readonly socials: FooterSocial[] = [
     { key: 'github', href: PROFILE.githubUrl, icon: 'assets/icons/github.svg', isExternal: true },
-    {
-      key: 'mail',
-      href: `mailto:${PROFILE.email}`,
-      icon: 'assets/icons/mail.svg',
-      isExternal: false,
-    },
+    { key: 'mail', href: '/#contact', icon: 'assets/icons/mail.svg', isExternal: false },
     {
       key: 'linkedin',
       href: PROFILE.linkedinUrl,
@@ -39,4 +36,15 @@ export class Footer {
       isExternal: true,
     },
   ];
+
+  /**
+   * Leads the mail link to the contact form instead of opening a mail program.
+   * @param event The click on the link.
+   * @param social The link that was clicked.
+   */
+  protected openForm(event: Event, social: FooterSocial): void {
+    if (social.key !== 'mail') return;
+    event.preventDefault();
+    void this.contactFocus.goToForm();
+  }
 }
