@@ -70,10 +70,12 @@ export const EN: Translations = {
     next: 'Next testimonial',
     showItem: 'Show testimonial:',
     items: {
-      first: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },
-      second: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },
-      third: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },
-      fourth: { quote: 'Placeholder: feedback from a joint project will appear here soon.', author: 'First Last', role: 'Team partner' },
+      first: {
+        quote:
+          'I had the pleasure of working with Denis Bode on a group project at the Developer Akademie. He impressed me with a very structured way of working, a high pace and clean, well-thought-out implementations. When additional tasks came up in the team at short notice, he immediately took responsibility and was a great support for the entire project. I am happy to recommend him and would work with him again at any time.',
+        author: 'Richard Loesener',
+        role: 'Team partner',
+      },
     },
   },
   contact: {

@@ -12,37 +12,52 @@
           {{ texts().testimonials.items[current().key].role }}
         </figcaption>
       </figure>
-      <span class="testimonials__avatar" aria-hidden="true">{{ current().initials }}</span>
-    </div>
-    <div class="testimonials__controls">
-      <button
-        class="testimonials__arrow"
-        type="button"
-        [attr.aria-label]="texts().testimonials.previous"
-        (click)="previous()"
-      >
-        &#8592;
-      </button>
-      <span class="testimonials__counter">{{ index() + 1 }} / {{ testimonials.length }}</span>
-      <div class="testimonials__dots">
-        @for (testimonial of testimonials; track testimonial.key; let i = $index) {
-          <button
-            class="testimonials__dot"
-            type="button"
-            [attr.aria-label]="texts().testimonials.showItem + ' ' + (i + 1)"
-            [attr.aria-current]="i === index() ? 'true' : null"
-            (click)="select(i)"
-          ></button>
+      <span class="testimonials__avatar" aria-hidden="true">
+        @if (current().photo; as photo) {
+          <img
+            class="testimonials__photo"
+            [src]="photo"
+            alt=""
+            width="400"
+            height="400"
+            loading="lazy"
+          />
+        } @else {
+          {{ current().initials }}
         }
-      </div>
-      <button
-        class="testimonials__arrow"
-        type="button"
-        [attr.aria-label]="texts().testimonials.next"
-        (click)="next()"
-      >
-        &#8594;
-      </button>
+      </span>
     </div>
+    @if (testimonials.length > 1) {
+      <div class="testimonials__controls">
+        <button
+          class="testimonials__arrow"
+          type="button"
+          [attr.aria-label]="texts().testimonials.previous"
+          (click)="previous()"
+        >
+          &#8592;
+        </button>
+        <span class="testimonials__counter">{{ index() + 1 }} / {{ testimonials.length }}</span>
+        <div class="testimonials__dots">
+          @for (testimonial of testimonials; track testimonial.key; let i = $index) {
+            <button
+              class="testimonials__dot"
+              type="button"
+              [attr.aria-label]="texts().testimonials.showItem + ' ' + (i + 1)"
+              [attr.aria-current]="i === index() ? 'true' : null"
+              (click)="select(i)"
+            ></button>
+          }
+        </div>
+        <button
+          class="testimonials__arrow"
+          type="button"
+          [attr.aria-label]="texts().testimonials.next"
+          (click)="next()"
+        >
+          &#8594;
+        </button>
+      </div>
+    }
   </div>
 </section>

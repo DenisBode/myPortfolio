@@ -70,10 +70,12 @@ export const DE: Translations = {
     next: 'Nächste Empfehlung',
     showItem: 'Empfehlung anzeigen:',
     items: {
-      first: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
-      second: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
-      third: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
-      fourth: { quote: 'Platzhalter: Hier steht bald das Feedback aus einem gemeinsamen Projekt.', author: 'Vorname Nachname', role: 'Team Partner' },
+      first: {
+        quote:
+          'Ich hatte das Vergnügen, mit Denis Bode im Rahmen eines Gruppenprojekts an der Developer Akademie zusammenzuarbeiten. Er überzeugte mich durch eine sehr strukturierte Arbeitsweise, ein hohes Arbeitstempo und saubere, durchdachte Umsetzungen. Als im Team kurzfristig zusätzliche Aufgaben anfielen, übernahm er sofort Verantwortung und war eine große Stütze für das gesamte Projekt. Ich empfehle ihn sehr gerne weiter und würde jederzeit wieder mit ihm zusammenarbeiten.',
+        author: 'Richard Loesener',
+        role: 'Teampartner',
+      },
     },
   },
   contact: {

@@ -18,29 +18,19 @@ describe('Testimonials', () => {
     expect(element.querySelector('h2')?.textContent).toContain('Testimonials');
   });
 
-  it('should show only one recommendation at a time', () => {
+  it('should show the recommendation with author and role', () => {
     expect(element.querySelectorAll('.testimonials__card').length).toBe(1);
-  });
-
-  it('should switch with the arrows and wrap around', async () => {
-    const previous = element.querySelector<HTMLButtonElement>('.testimonials__arrow')!;
-    const next = element.querySelectorAll<HTMLButtonElement>('.testimonials__arrow')[1];
-    next.click();
-    await fixture.whenStable();
-    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('2 / 4');
-    previous.click();
-    previous.click();
-    await fixture.whenStable();
-    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('4 / 4');
-  });
-
-  it('should show author and role below the quote', () => {
+    expect(element.querySelector('blockquote')?.textContent).toContain('Developer Akademie');
+    expect(element.querySelector('figcaption')?.textContent).toContain('Richard Loesener');
     expect(element.querySelector('figcaption')?.textContent).toContain('Team partner');
   });
 
-  it('should jump to a recommendation with the dots', async () => {
-    element.querySelectorAll<HTMLButtonElement>('.testimonials__dot')[2].click();
-    await fixture.whenStable();
-    expect(element.querySelector('.testimonials__counter')?.textContent).toContain('3 / 4');
+  it('should show the portrait in the circle', () => {
+    const photo = element.querySelector<HTMLImageElement>('.testimonials__photo');
+    expect(photo?.getAttribute('src')).toContain('testimonial-richard-loesener.webp');
+  });
+
+  it('should hide the arrows while there is only one recommendation', () => {
+    expect(element.querySelector('.testimonials__controls')).toBeNull();
   });
 });

@@ -3,14 +3,13 @@ import { TestimonialKey } from '../i18n/translations.model';
 /** A recommendation shown in the testimonials section. */
 export interface Testimonial {
   key: TestimonialKey;
-  /** Initials shown in the round placeholder until a real photo exists. */
+  /** Initials shown in the round placeholder when there is no photo. */
   initials: string;
+  /** Path of the portrait shown in the circle, if there is one. */
+  photo?: string;
 }
 
-/** Placeholder recommendations, to be replaced once the real feedback arrives. */
+/** Recommendations of people the author worked with. Add an entry and its texts to show more. */
 export const TESTIMONIALS: Testimonial[] = [
-  { key: 'first', initials: 'AB' },
-  { key: 'second', initials: 'CD' },
-  { key: 'third', initials: 'EF' },
-  { key: 'fourth', initials: 'GH' },
+  { key: 'first', initials: 'RL', photo: 'assets/img/testimonial-richard-loesener.webp' },
 ];

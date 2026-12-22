@@ -72,7 +72,7 @@ export interface PortfolioTexts {
 }
 
 /** Keys of the recommendations shown in the testimonials section. */
-export type TestimonialKey = 'first' | 'second' | 'third' | 'fourth';
+export type TestimonialKey = 'first';
 
 /** One recommendation: the quote, who said it and in which role. */
 export interface TestimonialText {
